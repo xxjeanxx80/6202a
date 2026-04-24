@@ -1,0 +1,275 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>	
+<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+<!--							<table class="table3 pt80 ">-->
+<!--								<tr>-->
+<!--									<th  class="table_title1_th2" >其他</th>-->
+<!--								</tr>-->
+<!--							</table>-->
+<!--							<table class="table3 pt80 border_top  ">-->
+<!--								<tr class="table_title1_td t_gray border_top">-->
+<!--									<td class="t_center"><input type="button"id="b_test" class="button2" value="一键体检">  &lt;!&ndash; class="button_white_tblack"&ndash;&gt;</td>									-->
+<!--								</tr>		-->
+<!--							</table>-->
+							<table class="table3 pt80 mt80">
+								<tr>
+									<th  class="table_title1_th2 wp10">启动DDNS功能:</th>
+									<th class="table_title1_th2 wp20">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" name="ddnsEnbl" id="DDNSCfgEnabled_Value" />
+												<label for="DDNSCfgEnabled_Value"><em></em></label>
+											</li>
+										</ul>
+									</th>
+								</tr>
+								<tr class="table_title1_td dmzdisplay">
+									<td >账号列表：</td>
+									<td ><select name="DDNSList" id="DDNSList_select" onchange="ddnsListChange(this.value)">
+									<option value='32' >添加花生壳ddns账号</option></select>
+									</td>
+								</tr>
+								<tr class="table_title1_td dmzdisplay">
+									<td >服务器：</td>
+									<td ><input type="text"  name='DDNSProvider' id="DDNSProvider_text" class="input_text1" disabled="true" value="phddns60.oray.net"></td>
+								</tr>
+								<tr class="table_title1_td dmzdisplay">
+									<td >端口号：</td>
+									<td ><input type="text"  name='DDNSServicePort' id="ServicePort_text" class="input_text1" disabled="true" value="6060"> (1 ~ 65535)</td>
+								</tr>
+								<tr class="table_title1_td dmzdisplay">
+									<td >用户名：</td>
+									<td ><input type="text"  name='DDNSFirns' id="DDNSUsername_text" class="input_text1"></td>
+								</tr>
+								<tr class="table_title1_td dmzdisplay">
+									<td >密码：</td>
+									<td ><input type="password"  name='DDNSUfxxbtwi' id="DDNSPassword_password" class="input_text1"></td>
+								</tr>
+								<tr class="table_title1_td dmzdisplay" style="display:none;">
+									<td >路径：</td>
+									<td ><input type="text"  name='DDNSfullpath' id="DDNSfullpath_text" class="input_text1"></td>
+								</tr>
+								<!--<tr class="table_title1_td dmzdisplay">-->
+									<!--<td >网络连接：</td>-->
+									<!--<td ><select name="DDNSWANInterface" id="DDNSWANInterface_select"></select></td>-->
+								<!--</tr>-->
+								<!--<tr class="table_title1_td dmzdisplay">-->
+									<!--<td >域：</td>-->
+									<!--<td ><input type="text"  name='DDNSDomainName' id="DDNSDomainName_text" class="input_text1"></td>-->
+								<!--</tr>-->
+								<!--<tr class="table_title1_td dmzdisplay">-->
+									<!--<td >主机名：</td>-->
+									<!--<td ><input type="text"  name='DDNSHostName' id="DDNSHostName_text" class="input_text1"></td>-->
+								<!--</tr>-->
+								<tr class="table_title1_td t_gray">
+									<td class="t_center"><input type="button" id="Btn_Submit_utton" class="button2" value="保 存"></td>
+									<td class="t_center"><input type="button" id="Btn_Cancel_button" class="button2" value="删 除" onclick="btnDelete(this)" /></td>
+								</tr>
+							</table>
+							<table class="table1  border_top">
+								<tr><td class="t_gray"><font id="nm_wifi_dualfrequency_desc">ALG：用来保证应用层协议在NAT环境下能够正常运行，用户如无特殊需求，建议不做修改。</font></td></tr>
+							</table>
+							<table class="table3">
+								<tr class="table_title1_td">
+									<td  class="">启用H.323</td>
+									<td class=" ">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" id="AlgH323Enabled" name="H323Enable_checkbox" />
+												<label for="AlgH323Enabled"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td">
+									<td  class=" ">启用RTSP</td>
+									<td class=" ">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" id="AlgRtspEnabled" name="RTSPEnable_checkbox" />
+												<label for="AlgRtspEnabled"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td">
+									<td  class="">启用L2TP</td>
+									<td class="">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" id="AlgL2tpEnabled" name="L2TPEnable_checkbox" />
+												<label for="AlgL2tpEnabled"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td">
+									<td  class=" ">启用IPSEC</td>
+									<td class=" ">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" id="AlgIpsecEnabled" name="IPSECEnable_checkbox" />
+												<label for="AlgIpsecEnabled"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td">
+									<td  class=" ">启用SIP</td>
+									<td class=" ">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" id="AlgSipEnabled" name="SIPEnable_checkbox" />
+												<label for="AlgSipEnabled"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td">
+									<td  class=" ">启用FTP</td>
+									<td class=" ">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" id="AlgFtpEnabled" name="FTPEnable_checkbox" />
+												<label for="AlgFtpEnabled"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td">
+									<td  class=" ">启用PPTP</td>
+									<td class="">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" id="AlgPptpEnabled" name="PPTPEnable_checkbox" />
+												<label for="AlgPptpEnabled"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td t_gray">
+									<td colspan="2" class="t_center"><input type="button" id="SaveApply_button" class="button2" value="保 存"></td>
+								</tr>
+							</table>
+							<table class="table1  border_top">
+								<tr><td class="t_gray"><font id="nm_wifi_dualfrequency_desc">切换2.4G和5G无线抗干扰和TWT时，可能存在：自动切换信号源时无线网络会短暂中断，甚至频繁掉线等问题。</font></td></tr>
+							</table>
+							<table class="table3">
+								<tr class="table_title1_td">
+									<td  class="  ">2.4G 抗干扰加强</td>
+									<td>
+										<ul class="Switch right">
+											<li>
+												<input type="checkbox" name="enable2g" id="enhance2g"  />
+												<label for="enhance2g"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td">
+									<td  class="  ">5G 抗干扰加强</td>
+									<td>
+										<ul class="Switch right">
+											<li>
+												<input type="checkbox" name="enable2g" id="enhance5g"  />
+												<label for="enhance5g"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr>
+									<td  class="  ">2.4G TWT 使能</td>
+									<td>
+										<ul class="Switch right">
+											<li>
+												<input type="checkbox" name="twt2g" id="twt2g"  />
+												<label for="twt2g"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td">
+									<td  class="  ">5G TWT 使能</td>
+									<td>
+										<ul class="Switch right">
+											<li>
+												<input type="checkbox" name="twt5g" id="twt5g"  />
+												<label for="twt5g"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<tr class="table_title1_td t_gray">
+									<td colspan="2" class="t_center"><input type="button" id="SaveApply1_button" class="button2" value="保 存"></td>
+								</tr>
+							</table>
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="./ujs/adv_others.js"></script>
+<!-----------popup start--------------->
+<a id="a_test" rel="leanModal" class="hidden"  name="d_test" href="#d_test"></a>
+	<div id="d_test" class="dialog" >
+<!--		<table class="dialogbox" >-->
+<!--			<tr>-->
+<!--				<td class="dialog_th wp30">一键体检</td>-->
+<!--				<td class="wp40"><font id="status" >发现0个故障，6个提醒，建议马上修复</font></td>-->
+<!--				<td class="wp30 t_center"><img id="ing_img" src="uimage/ing.gif" width="90" height="90" border="0" alt=""></td>-->
+<!--			</tr>-->
+<!--		</table>-->
+<!--		<table class="dialogbox" >-->
+<!--			<tr><td colspan=2 class="t_left pl30 border_bottom dialog_td">故障检测</td></tr>-->
+<!--			<tr>-->
+<!--				<td class="pl60 dialog_td">WAN故障检测</td>-->
+<!--				<td class="pl60 dialog_td">-->
+<!--					<font id="WanStatusOK" class="t_green">正常</font><font id="WanStatusFail" class="t_red">异常</font>-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="pl60 dialog_td">上网状态监测</td>-->
+<!--				<td class="pl60 dialog_td">-->
+<!--					<font id="NetStatusOK" class="t_green">正常</font><font id="NetStatusFail" class="t_red">异常</font>-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--			<tr><td colspan=2 class="t_left pl30  dialog_td">系统提醒</td></tr>-->
+<!--			<tr>-->
+<!--				<td class="pl60 dialog_td">无线状态检测</td>-->
+<!--				<td class="pl60 dialog_td"></font></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="pl60 dialog_td"><font id="2gPswdStatus" class="t_blue">2.4G密码:安全中</font></td>-->
+<!--				<td class="pl60 dialog_td"><input type="button" class="button1" value="立即修改"></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="pl60 dialog_td"><font id="5gPswdStatus" class="t_blue">5G密码:安全中</font></td>-->
+<!--				<td class="pl60 dialog_td"><input type="button" class="button1" value="立即修改"></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="pl60 dialog_td">路由器密码检测</td>-->
+<!--				<td class="pl60 dialog_td"></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="pl60 dialog_td"><font id="RouterPswdStatus" class="t_blue">路由器密码:安全弱</font></td>-->
+<!--				<td class="pl60 dialog_td"><input type="button" class="button1" value="立即修改"></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="pl60 dialog_td">固件版本检测</td>-->
+<!--				<td class="pl60 dialog_td"></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="pl60 dialog_td"><font id="swVersionStatus" class="t_blue">已是最新版本，无需修改</font></td>-->
+<!--				<td class="pl60 dialog_td"><input type="button" class="button1 hidden" value="升级"></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td" colspan=2>-->
+<!--					<input type="button" value="确认" id="do" class="button4">-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--		</table>-->
+	</div>
+
+<!-----------popup end--------------->
+</body>
+</html>

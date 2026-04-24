@@ -1,0 +1,14 @@
+{
+"ipv4AddressList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv4Address.{i}., -a, --JSON)%>],
+"routerIPv4ForwardingList":[<%ejGetOther(fileInfo, -m, -p, Device.Routing.Router.{i}.IPv4Forwarding.{i}., -a, --JSON)%>],
+"dnsClientList":[<%ejGetOther(fileInfo, -m, -p, Device.DNS.Client., -a, --JSON)%>],
+"wanInfo":[<%ejGetOther(fileInfo, -m, -p, Device.WanInfo.{i}., -a, --JSON)%>],
+"EthernetInterfaceStats":[<%ejGetOther(fileInfo, -m, -p, Device.Ethernet.Interface.{i}.Stats., -k,BytesSent,-k,BytesReceived, --JSON)%>],
+"GetHostDownUpData" : ["<%ejGetOther(getHostDownUpData)%>"],
+"WlanChan":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.Radio.{i}.,
+-k,AutoChannelSupported, -k,AutoChannelEnable,
+-k,SupportedChannelBandwidth, -k,TransmitPower,
+-k,Channel, -k,Name,
+-k,X_BROADCOM_COM_WlObssCoex,-k,Enable,
+--JSON)%>]
+}

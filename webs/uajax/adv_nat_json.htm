@@ -1,0 +1,6 @@
+{
+    "dmzCfg":[<%ejGetOther(fileInfo, -m, -p, Device.X_BROADCOM_COM_SecDmzHostCfg., -a, --JSON)%>],
+    "PortForward" :[<%ejGetOther(fileInfo, -m, -p, Device.NAT.PortMapping.{i}., -a, --JSON)%>],
+    "ipInterfaceList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}., -a, --JSON)%>],
+    "nat": "<%ejGetOther(sysInfo, enblNat)%>"
+}

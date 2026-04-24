@@ -1,0 +1,186 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>	
+<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+							<!-- <table class="table3">
+								<tr class="table_title1_th2 t_left">					
+									<th class=" table_title1_th wp40">路由器带宽限制</th>
+									<th class=" table_title1_th wp30"><font id="spped_u" class="left f30 lh140"></font><div class="w40px left"><span id="spped_u_mbps">Mbps</span><br>上行速度限制</div></th>
+									<th class=" table_title1_th" ><font id="spped_d" class="left f30 lh140"></font><div class="w40px left"><span id="spped_d_mbps">Mbps</span><br>下行速度限制</div></th>
+								</tr>	
+								<tr class="table_title1_td1">					
+									<td class="t_center"><input type="button" id="b_setSpeed" class="button5" value="限速设置"></td>
+									<td></td>
+								</tr>
+							</table> -->
+							
+							<table class="table3">
+								<tr>
+									<th  class="table_title1_th2 wp25">终端设备限速</th>
+									<!--<th class="t_left">	-->
+										<!--<input type="button" id="b_setWiFiQos" class="button2" value="限速设置">-->
+									<!--</th>-->
+								</tr>	
+								<tr>
+									<td class="table_title1_td" colspan=2>
+										<table class="table3">
+											<tr class="border_bottom table_title1_td">
+												<th class="t_left wp20">设备名称</th>
+												<th class="wp20">设备信息</th>
+	<!--											<th class="wp20">当前速度</th>  -->
+												<th class="wp20">速度值</th>
+												<th class="wp20">设置</th>
+											</tr>											
+										</table>
+										<table class="table3" id="tb_wifi_qos">
+											
+										</table>											
+									</td>										
+								</tr>								
+							</table>
+
+							<!--<table class="table3 pt80 mt80">-->
+								<!--<tr>-->
+									<!--<th  class="table_title1_th2 wp25">访客Wi-Fi限速</th>-->
+									<!--<th class="t_left">	-->
+										<!--<input type="button" id="b_setGuestQos" class="button2" value="编辑">&nbsp;-->
+									<!--</th>-->
+								<!--</tr>	-->
+								<!--<tr>-->
+									<!--<td class=" table_title1_th wp30">-->
+										<!--<font id="spped_u_guest" class="left f30 lh140">20</font><div class="w40px left"><span id="spped_u_guest_mbps">Mbps</span><br>最高上传速度</div>-->
+									<!--</td>-->
+									<!--<td class=" table_title1_th" >-->
+										<!--<font id="spped_d_guest" class="left f30 lh140">50</font><div class="w40px left"><span id="spped_d_guest_mbps">Mbps</span><br>最高下载速度</div>-->
+									<!--</td>-->
+								<!--</tr>-->
+								<!--<tr>-->
+									<!--<td class=" table_title1_th wp30">-->
+										<!--&nbsp;-->
+									<!--</td>-->
+									<!--<td class=" table_title1_th" >-->
+										<!---->
+									<!--</td>-->
+								<!--</tr>-->
+							<!--</table>-->
+
+
+							<!--<table class="table3 pt80 border_top mt80" >-->
+								<!--<tr>-->
+									<!--<th colspan=4 class="table_title1_th2 wp40">QoS智能分配</th>-->
+									<!--<th>										-->
+									<!--</th>-->
+								<!--</tr>	-->
+								<!--<tr>-->
+									<!--<td class="table_title1_td t_center wp50"><input type="button" id="qosautomode" name="qosmode" class="button2" value="自动模式"></td>-->
+									<!--<td class="t_center "><input type="button" class="button2_gray" id="qosgamemode"  name="qosmode" value="游戏优先"></td>-->
+								<!--</tr>-->
+								<!--</tr>-->
+									<!--<td class="t_center "><input type="button" class="button2_gray" id="qosnetmode"  name="qosmode" value="网络优先"></td>-->
+									<!--<td class="t_center "><input type="button" class="button2_gray" id="qosvideomode"  name="qosmode"  value="视频优先"></td>-->
+								<!--</tr>-->
+							<!--</table>-->
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="./ujs/adv_qos.js"></script>
+<!-----------popup start--------------->
+<a id="a_setSpeed" rel="leanModal" class="hidden"  name="d_setSpeed" href="#d_setSpeed"></a>
+	<div id="d_setSpeed" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th" colspan=2>手工设置外网带宽</th></tr>
+			<tr>
+				<td class="t_center dialog_td wp40">&nbsp;</td>
+				<td class="t_left dialog_td pl30"></td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td wp40">上传</td>
+				<td class="t_left dialog_td pl30"><input type="text" id="upspeed" class="input_text1 mr20">Mbps</td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td wp40">下载</td>
+				<td class="t_left dialog_td pl30"><input type="text" id="downspeed" class="input_text1 mr20">Mbps</td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td wp40">&nbsp;</td>
+				<td class="t_left dialog_td pl30"></td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td wp40" colspan=2>
+					<input type="button" id="saveSpeed" class="button7" value="确认">
+				</td>
+			</tr>
+		</table>
+	</div>
+
+<a id="a_setWiFiQos" rel="leanModal" class="hidden"  name="d_setWiFiQos" href="#d_setWiFiQos"></a>
+	<div id="d_setWiFiQos" class="dialog" >
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th" >家庭Wi-Fi限速设置</th></tr>
+			<tr>
+				<td class="t_center dialog_td ">
+					<table class="table3">
+						<tr class="dialog_td">
+							<td class="wp20">设备名称</td>
+							<td class="wp20">设备信息</td>
+							<td class="wp20">当前网速</td>
+							<td class="wp20">上传</td>
+							<td class="wp20">下载</td>
+						</tr>
+					</table>
+					<table class="table3" id="table_wifi_set">
+					<!-- device1 start-->
+						<!--<tr class="table_title1_td5">-->
+							<!--<td  rowspan=2 class="wp20">AAAA</td>-->
+							<!--<td class="wp20">192.168.1.100</td>-->
+							<!--<td class="wp20"><span><div class="smallicons up "></div></span> 45Kbps</td>-->
+							<!--<td  rowspan=2 class="wp20"><input type="text" class="input_text3" id="mac1_up">Mbps</td>-->
+							<!--<td  rowspan=2 class="wp20"><input type="text" class="input_text3" id="mac1_down">Mbps</td>-->
+						<!--</tr>-->
+						<!--<tr class="table_title1_td5 border_bottom">-->
+							<!--<td class="wp20">11:11:22:22:33:33</td>-->
+							<!--<td class="wp20"><span><div class="smallicons down "></div></span>45Kbps</td>-->
+						<!--</tr>-->
+					<!-- device1 end-->
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td wp40" >
+					<input type="button" id="saveWifiSpeed" class="button7" value="确认">
+				</td>
+			</tr>
+		</table>
+	</div>
+
+<a id="a_setGuestQos" rel="leanModal" class="hidden"  name="d_setGuestQos" href="#d_setGuestQos"></a>
+	<div id="d_setGuestQos" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th" colspan=2>访客限速</th></tr>
+			<tr>
+				<td class="t_center dialog_td wp30">&nbsp;</td>
+				<td class="t_left dialog_td pl30"></td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td wp40">上传</td>
+				<td class="t_left dialog_td pl30"><input type="text" id="guestUpspeed" class="input_text1 mr20">Mbps</td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td wp40">下载</td>
+				<td class="t_left dialog_td pl30"><input type="text" id="guestDownspeed" class="input_text1 mr20">Mbps</td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td wp40">&nbsp;</td>
+				<td class="t_left dialog_td pl30"></td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td wp40" colspan=2>
+					<input type="button" id="saveGuestSpeed" class="button7" value="确认">
+				</td>
+			</tr>
+		</table>
+	</div>
+<!-----------popup end--------------->
+</body>
+</html>

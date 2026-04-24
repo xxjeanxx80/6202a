@@ -1,0 +1,14 @@
+{
+"deviceInfoList":[ <%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.,-k, Manufacturer, -k, ProductClass, -k, ManufacturerOUI, -k, SerialNumber, -k, HardwareVersion, -k, SoftwareVersion,--JSON)%>],
+"lanInfo":[ <%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Server.Pool.1.,-k, IPRouters,--JSON)%>],
+"memInfo":[<%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.MemoryStatus., -k, Total, -k, Free,--JSON)%>],
+"cpuInfo":[{<%ejGetOther(cpuinfo)%>}],
+"EthernetInterfaceStats":[<%ejGetOther(fileInfo, -m, -p, Device.Ethernet.Interface.{i}.Stats., -k,BytesSent,-k,BytesReceived, --JSON)%>],
+"WlanChan":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.Radio.{i}.,-k,Enable, --JSON)%>],
+"WanDownloadRate" : ["<%ejGetOther(getWanDownRate)%>"],
+"GetHostDownUpData" : ["<%ejGetOther(getHostDownUpData)%>"],
+"RePeaterRate" : ["<%ejGetOther(getRePeaterRate)%>"],
+"baseMac":["<%ejGetOther(baseMac)%>"],
+"WlanRepeater" : [<%ejGetOther(fileInfo, -m, -p, Device.WiFi.RePeater.,-k, Enable, --JSON)%>],
+"EthernetInterface":[<%ejGetOther(fileInfo, -m, -p, Device.Ethernet.Interface.{i}., -a, --JSON)%>]
+}

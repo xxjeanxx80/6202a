@@ -1,0 +1,211 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+<style type="text/css">
+
+div{
+	width:99%;
+	#border:1px solid #fff;
+
+}
+.d_title > font{
+	display:block;
+}
+
+.d_password{
+	margin-top:35px;
+	height:45px;
+	font-size: 20px;
+}
+.d_username{
+	font-size: 20px;
+}
+
+.d_flag{
+	margin-top:20px;
+}
+
+#welcome{
+	color:#ffffff;
+	font-size:40px;
+}
+
+#description{
+	color:#504B4D;
+	font-size:20px;
+	margin:40px auto;
+	margin-bottom:10px;
+}
+
+#qrcode{
+	margin:20px auto;
+	width:250px;
+	height:261px;
+	border:0; 
+}
+
+.form{
+	width:250px;
+}
+
+#inputpassword{
+	width:340px;
+	height:40px;
+	margin:30px auto;
+
+}
+
+#password{
+	line-height: 30px;
+	width: 280px;
+	height: 40px;
+	border: 0;
+	outline: none;
+	padding-left: 10px;
+	padding-right: 10px;
+	/* float: left; */
+	margin-left: 33px;
+}
+
+#commit{
+	float:center;
+	border:0;
+	outline:none;
+	width:40px;
+	height:40px;
+	background:#ffffff;
+	margin-left:0;
+	float:left;
+}
+#username{
+	line-height:30px;
+	width:280px;
+	height:40px;
+	border:0;
+	outline:none;
+	padding-left:10px;
+	padding-right:10px;
+	/* float:left; */
+	margin-left: 25px;
+}
+/***********************/
+.docancel{
+	z-index: 1;
+    position: absolute;
+    right: 35px;
+	color:gray;
+    top: 13px;
+    height: 20px;
+    width: 20px;
+	cursor: pointer;	
+	background:url('uimage/cancel.jpg') no-repeat right top;
+	display:none;
+   
+}
+
+.docommit{
+	z-index: 1;
+    position: absolute;
+    right: 11px;
+    top: 14px;
+    height: 18px;
+    width: 18px;
+	cursor: pointer;
+	background:#ffffff url('uimage/gt.jpg') no-repeat right top;
+}
+
+.btn {
+	height: 30px;
+	cursor: pointer;
+	width: 75px;
+	margin-left: 140px;
+}
+
+#showpassword{
+	top: -3px;
+	left: 300px;
+	z-index: 100;
+	width: 30px;
+	height: 20px;
+	border: 0;
+	position: absolute;
+}
+/*body{*/
+	/*background:url("uimage/index.jpg")  no-repeat top left ;*/
+	/*background-size:100%;*/
+/*}*/
+.login_logo_cm{
+	text-align: left;
+}
+.login_logo_cm>img{
+	width: 140px;
+	height: 42px;
+	margin: 10px 0 0 20px;
+}
+</style>
+</head>
+<body class="center middle">
+	<div class="login_logo_cm"><img src="uimage/login_logo_cm.png" alt=""/></div>
+	<div class="d_frame" id="index" style="display:none">
+		<div class="d_title wholeline">
+			<font id="welcome" class="wholeline" id="_L_indexnew_welcom">欢迎使用 TIANYI 路由器</font>
+<!--			<font id="description" class="wholeline" id = "_L_indexnew_description">下载APP&nbsp;管理路由器</font>-->
+		</div>
+
+		<div class="clean"></div>
+		<div class="d_qrcode wholeline">
+			<img id="qrcode" src="uimage/tianyi.png" alt="">
+		</div>
+
+		<div class="clean"></div>
+		<div class="d_username wholeline">
+			<div class="">
+				<span>用户名</span>
+				<span class="inputUser">
+					<input type="username" name="username" id="username" >
+				</span>
+			</div>
+		</div>
+		<div class="d_password wholeline">
+			<form id="cfgForm" class="hidden">
+			</form>	
+			<div class="">
+				<span>密码</span>
+				<span class="inputPswd relative" id="password2gshow">
+					<input type="password" name="password" id="password" required="required" autocomplete="off" placeholder="                           请输入管理员密码">
+					<img src="uimage/close-eye.png" id="showpassword" for="#password1">
+				</span>
+			</div>
+		</div>
+
+		<div class="clean"></div>
+		<div class="d_flag wholeline">
+			<label class="checkbox_div">
+				  <input type="checkbox" style="width: 20px;height: 20px;" class="indexnew_checkbox"/>
+				  <span id="_L_indexnew_savePassword" >记住密码</span>
+			</label>
+			<span class="">
+			   <input type="submit" class="btn" name="save" id="docommit" value="登录" >
+			</span>
+		</div>
+	</div>
+
+<a id="go" rel="leanModal" class="hidden"  name="warning" href="#warning"></a>
+	<div id="warning" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><td class="t_center" id="_L_indexnew_loginMsg">设置中</td></tr>
+		</table>
+	</div>
+
+<%ejGetOther(htmlElementNew, lang)%>
+
+<script src="ujs/jquery.min.js"></script>
+<script src="ujs/leanModal/js/jquery.leanModal.min.js"></script>
+<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+<script src="ujs/html5shiv.min.js">
+</script><script src="ujs/respond.min.js"></script>
+<![endif]-->
+<script src="ujs/json2.js"></script>
+<script src="ujs/common.js"></script>
+<script src="ujs/indexnew.js"></script>
+</body>
+</html>

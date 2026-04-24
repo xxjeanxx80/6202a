@@ -1,0 +1,452 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>	
+	<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+							<table class="table3 pt80">
+								<tr>
+									<td class="table3_tr2_td1 ">
+										<table class="table3">
+											<tr>
+												<th  class="table_title1_th2">MAC黑白名单过滤</th>
+												<th colspan="2">
+													<ul class="Switch right">
+														<li>
+															<input type="checkbox" name="wifiaccess" id="wifiaccess" />
+															<label for="wifiaccess"><em></em></label>
+														</li>
+													</ul>
+												</th>
+											</tr>
+											<tr class="access">
+												<td class="table_title1_td">控制模式</td>
+												<td></td>
+												<td></td>
+											</tr>
+
+											<tr class="access">
+												<td class="table_title1_td" colspan="3">
+													<div id="mode" class="desc7 sf-checked" type="radio">
+														<div class="sf-checked-item" value='black' checked="checked">黑名单模式( 不允许列表中的设备访问 )</div>
+														<div class="sf-checked-item" value='white' >白名单模式( 只允许列表中的设备访问 )</div>
+													</div>
+												</td>
+											</tr>
+										</table>
+										<table class="table3 access" id="blacktable" style="display:none"><!-- 黑名单设备列表 -->
+											<tr>
+												<td class="table_title1_td">黑名单设备列表</td>
+												<td></td>
+												<td></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td wp30">设备名称</td>
+												<td class="wp30">MAC地址</td>
+												<td class="wp10"></td>
+												<td class=" wp10" style="display:none;">路径</td>
+											</tr>
+<!--											<tr id="black_mac1">-->
+<!--												<td class="table_title1_td wp30">BBB</td>-->
+<!--												<td class="wp30" id="black_mac1_addr" >11:22:33:44:55:66</td>-->
+<!--												<td><input type="button" name="deleteMac" id="d_b_mac1" value="移除" class="button_white_tred"></td>-->
+<!--											</tr>-->
+										</table>
+										<table class="table3 access" id="blacktable1" style="display:none">
+											<!--											<tr id="black_mac1">-->
+											<!--												<td class="table_title1_td wp30">BBB</td>-->
+											<!--												<td class="wp30" id="black_mac1_addr" >11:22:33:44:55:66</td>-->
+											<!--												<td><input type="button" name="deleteMac" id="d_b_mac1" value="移除" class="button_white_tred"></td>-->
+											<!--											</tr>-->
+										</table>
+										<table class="table3 access" id="whitetable" style="display:none"><!-- 黑名单设备列表 -->
+											<tr>
+												<td class="table_title1_td">白名单设备列表</td>
+												<td></td>
+												<td></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td wp30">设备名称</td>
+												<td class="wp30">MAC地址</td>
+												<td></td>
+											</tr>
+<!--											<tr id="white_mac1">-->
+<!--												<td class="table_title1_td wp30">BBB</td>-->
+<!--												<td class="wp30" id="white_mac1_addr">11:22:33:44:55:66</td>-->
+<!--												<td><input type="button" name="deleteMac" id="d_w_mac1" value="移除" class="button_white_tred"></td>-->
+<!--											</tr>-->
+										</table>
+										<table class="table3 access" id="whitetable1" style="display:none">
+											<!--											<tr id="black_mac1">-->
+											<!--												<td class="table_title1_td wp30">BBB</td>-->
+											<!--												<td class="wp30" id="black_mac1_addr" >11:22:33:44:55:66</td>-->
+											<!--												<td><input type="button" name="deleteMac" id="d_b_mac1" value="移除" class="button_white_tred"></td>-->
+											<!--											</tr>-->
+										</table>
+										<table class="table3" >
+											<tr>
+												<td class="table_title1_td t_center">
+<!--													<input type="button" id="addDeviceByList" class="button2 space1 access" value="列表添加">-->
+													<input id="addDeviceManual" type="button" class="button2 access" value="手动添加">
+												</td>												
+											</tr>
+											<tr style="display:none">
+												<td class="table_title1_td t_center">
+													<input type="button"  class="button2 right" value="确定">
+												</td>												
+											</tr>
+										</table>
+										<table class="table3 mt30 border_top"  id="parentControl">
+											<tr>
+												<th cols=11 class="table_title1_th2 wp30" id="_L_nm_surf_parent_control">家长控制</th>
+											</tr>
+											<tr>
+												<td class="table_title1_td t_gray" id="_L_nm_surf_pc_mac">MAC</td>
+												<td class="table_title1_td t_gray" id="_L_nm_surf_pc_time">时间</td>
+												<td class="table_title1_td t_gray" id="_L_nm_surf_pc_time_start">开始时间</td>
+												<td class="table_title1_td t_gray" id="_L_nm_surf_pc_time_end">结束时间</td>
+												<td class="table_title1_td t_gray" id="_L_nm_surf_pc_delete">删除</td>
+											</tr>
+											<tbody  id="pCtrlMacList"></tbody>
+
+										</table>
+										<table class="table3 ">
+											<tr><td class="t_center">
+												<input type="button" value="添加" id="_L_nm_surf_addPCtrl" name="addPCtrl" class="button2">
+												<input type="button" value="删除" id="_L_nm_surf_delPCtrl" name="delPCtrl" class="button2_gray ml30">
+											</td></tr>
+										</table>
+										<table class="table3 pt80 border_top mt30">
+											<tr>
+												<th  class="table_title1_th2 wp30" id="_L_nm_sec_url_filter_control">广域网访问控制</th>
+												<th>
+													<ul class="Switch left">
+														<li>
+															<input type="checkbox" name="urlFilter_enable" id="urlFilter_enable" />
+															<label for="urlFilter_enable"><em></em></label>
+														</li>
+													</ul>
+												</th>
+											</tr>
+											<tr class="_urlfilter">
+												<td class='table_title1_td wp30' id='_L_nm_sec_form_url_type'>URL过滤类型</td>
+												<td class='table_title1_td'>
+													<select id='URLListFilterMode_select' name='ExcludeMode' class="select5">
+														<option value='Exclude' id='_L_nm_sec_URLListFilterMode_select_black'>黑名单</option>
+														<option value='Include' id='_L_nm_sec_URLListFilterMode_select_white'>白名单</option>
+													</select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+													<input type='button' id='_L_nm_sec_ModeSave_button' name='btn_sendin' value=' 修改 '  class='button1'/>
+												</td>
+											</tr>
+											<tr class="_urlfilter">
+												<td colspan="2" class="table_title1_td wp30 t_gray" id="_L_nm_sec_urlfilter_list">URL过滤名单说明</td>
+											</tr>
+										</table>
+										<table class="table3 _urlfilter" >
+											<tr>
+												<td class="table_title1_td wp10 t_gray t_center">No</td>
+												<td class="table_title1_td wp30 t_gray t_center">URL</td>
+												<td class="table_title1_td  t_gray t_center" id="_L_nm_sec_device_action">操作</td>
+											</tr>
+										</table>
+										<table class="table3 _urlfilter" id="urllist_table" ></table>
+										<table class="table3 _urlfilter" >
+											<tr>
+												<td class="table_title1_td t_center"><input type="button" id="_L_nm_sec_b_addUrlfilter" class="button2" value="添加"></td>
+											</tr>
+										</table>
+										<table class="table3 border_top mt80">
+											<tr>
+												<th  class="table_title1_th2">修改管理员账号和密码</th>
+												<th >													
+												</th>
+											</tr>
+											<tr>
+												<td class="table_title1_td wp20">账号</td>
+												<td class="wp30"><input type="text" id="newadmin" class="input_text1"></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td wp20">旧密码</td>
+												<td class="wp30"><input type="text" id="oldpassword" class="input_text1"></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td ">新密码</td>
+												<td class="wp30"><input type="text" id="newpassword1" class="input_text1"></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td ">确认新密码</td>
+												<td class="wp30"><input type="text" id="newpassword2" class="input_text1"></td>
+											</tr>
+											<tr>
+												<td colspan="2" class="table_title1_td t_center"><input type="button" id="modifymanagerPassword" class="button2 " value="确定"></td>
+											</tr>
+										</table>
+										<!--<table class="table3 pt80 border_top mt80">-->
+											<!--<tr>-->
+												<!--<th  class="table_title1_th2 wp30">管理后台访问设置</th>-->
+												<!--<th >	-->
+													<!--<ul class="Switch left">-->
+														<!--<li>-->
+															<!--<input type="checkbox" name="enableaccess" id="enableaccess" />-->
+															<!--<label for="enableaccess"><em></em></label>-->
+														<!--</li>-->
+													<!--</ul>-->
+												<!--</th>-->
+											<!--</tr>-->
+											<!--<tr class="_managermac">-->
+												<!--<td class="table_title1_td wp30">MAC地址白名单</td>-->
+												<!--<td >-->
+												<!---->
+												<!--</td>-->
+											<!--</tr>											-->
+										<!--</table>-->
+									</td>
+								</tr>
+							</table>
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="./ujs/nm_security.js"></script>
+<!-----------popup start--------------->
+<a id="go" rel="leanModal" class="hidden"  name="configuring" href="#configuring"></a>
+	<div id="configuring" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th">设置中</th></tr>
+			<tr><td class="t_center dialog_td"><img src="uimage/processing.png" class="processing"></td></tr>
+		</table>
+	</div>
+
+
+<!--<a id="adddevicebylist" rel="leanModal" class="hidden"  name="d_adddevicebylist" href="#d_adddevicebylist"></a>-->
+<!--	<div id="d_adddevicebylist" class="dialog t_center" >							-->
+<!--		<table class="dialogbox" >-->
+<!--			<tr><th colspan=3 class="t_center border_bottom dialog_th">设备列表</th></tr>-->
+<!--			<tr>-->
+<!--				<td class="dialog_td">设备名称</td>-->
+<!--				<td class="dialog_td">MAC地址</td>-->
+<!--				<td class="dialog_td">操作</td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="dialog_td">AAAAAA</td>-->
+<!--				<td class="dialog_td">11:22:33:44:55:66</td>-->
+<!--				<td class="dialog_td"><input type="checkbox" name="selectDevice"></td>-->
+<!--			</tr>-->
+<!--		</table>-->
+<!--		<input type="button" class="button2" id="addDeviceAuto" value="添加">-->
+<!--	</div>-->
+
+<a id="adddevicemanual" rel="leanModal" class="hidden"  name="d_adddevicemanual" href="#d_adddevicemanual"></a>
+<div id="d_adddevicemanual" class="dialog" >
+	<table class="dialogbox" >
+		<tr><th colspan=2 class="t_center border_bottom dialog_th">手动添加设备</th></tr>
+		<tr>
+			<td class="dialog_td wp30 t_right pr30">设备名称</td>
+			<td class="dialog_td "><input type="text" id="deviceName" class="input_text1"></td>
+		</tr>
+		<tr>
+			<td class="dialog_td t_right pr30">MAC地址</td>
+			<td class="dialog_td "><input type="text" id="deviceMac" class="input_text1"></td>
+		</tr>
+	</table>
+	<table class="dialogbox" >
+		<tr>
+			<td class="dialog_td t_center">
+				<input type="button" class="button2"  id="addManualAuto" value="添加">
+			</td>
+		</tr>
+	</table>
+
+</div>
+<a id="addUrlfilter" rel="leanModal" class="hidden"  name="d_addUrlfilter" href="#d_addUrlfilter"></a>
+	<div id="d_addUrlfilter" class="dialog" >
+		<table class="dialogbox" >
+			<tr><th colspan=2 class="t_center border_bottom dialog_th" id="_L_nm_sec_add_url_filter">添加url filter</th></tr>
+			<tr>
+				<td class="dialog_td t_right pr30" id="_L_nm_sec_url">URL地址</td>
+				<td class="dialog_td t_center"><input type="text" id="urlAddress" class="input_text1" placeholder="www.xxxx.com"></td>
+			</tr>
+		</table>
+		<table class="dialogbox" >
+			<tr>
+				<td class="dialog_td t_center">
+					<input type="button" class="button2"  id="_L_nm_sec_addUrlfilter" value="添加">
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<a id="pctrl" rel="leanModal" class="hidden"  name="d_parentControlCfg" href="#d_parentControlCfg"></a>
+	<div id="d_parentControlCfg" class="dialog" >
+		<table class="dialogbox" >
+			<tr><th colspan=2 class="t_center border_bottom dialog_th" id="_L_nm_surf_pc_add_device">家长控制添加设备</th></tr>
+			<tr>
+				<td class="dialog_td  wp25" id="_L_nm_surf_pc_device_mac">设备MAC:</td>
+				<td class="t_left  dialog_td "><input type="text" class="input_text1" id="devicemac"></td>
+			</tr>
+			<tr>
+				<td class="dialog_td pt20" id="_L_nm_surf_pc_device_forbid_date">禁止使用日期: </td>
+				<td class="t_left  dialog_td pt20">
+    				<span class="checkbox_item ">
+    					<input type="checkbox" name='Mon' id="Mon"/>
+    					<label class="check_label"  >
+    						<i class="checkbox_icon"></i>
+    						<span id="_L_nm_surf_pc_forbid_monday" class="checkbox_text">周一</span>
+    					</label>
+    				</span>
+					<span class="checkbox_item ">
+    					<input type="checkbox" name='Tue' id="Tue"/>
+    					<label class="check_label"  >
+    						<i class="checkbox_icon"></i>
+    						<span id="_L_nm_surf_pc_forbid_tuesday" class="checkbox_text">周二</span>
+    					</label>
+    				</span>
+					<span class="checkbox_item ">
+    					<input type="checkbox" name='Wed' id="Wed"/>
+    					<label class="check_label"  >
+    						<i class="checkbox_icon"></i>
+    						<span id="_L_nm_surf_pc_forbid_wednesday" class="checkbox_text">周三</span>
+    					</label>
+    				</span>
+					<span class="checkbox_item ">
+    					<input type="checkbox" name='Thu' id="Thu"/>
+    					<label class="check_label"  >
+    						<i class="checkbox_icon"></i>
+    						<span id="_L_nm_surf_pc_forbid_thursday" class="checkbox_text">周四</span>
+    					</label>
+    				</span>
+					<span class="checkbox_item ">
+    					<input type="checkbox" name='Fri' id="Fri"/>
+    					<label class="check_label"  >
+    						<i class="checkbox_icon"></i>
+    						<span id="_L_nm_surf_pc_forbid_friday" class="checkbox_text">周五</span>
+    					</label>
+    				</span>
+					<span class="checkbox_item ">
+    					<input type="checkbox" name='Sat' id="Sat"/>
+    					<label class="check_label"  >
+    						<i class="checkbox_icon"></i>
+    						<span id="_L_nm_surf_pc_forbid_saturday" class="checkbox_text">周六</span>
+    					</label>
+    				</span>
+					<span class="checkbox_item ">
+    					<input type="checkbox" name='Sun' id="Sun"/>
+    					<label class="check_label"  >
+    						<i class="checkbox_icon"></i>
+    						<span id="_L_nm_surf_pc_forbid_sunday" class="checkbox_text">周日</span>
+    					</label>
+    				</span>
+				</td>
+			</tr>
+			<tr>
+				<td class="dialog_td pt20" id="_L_nm_surf_pc_device_forbid_time">禁止上网时间: </td>
+				<td class="t_left  dialog_td  pt20">
+					<font id="_L_nm_surf_pc_time_start">开始时间 </font>
+					<div class="inline">
+						<select id="starth" class="select2" width="40px">
+							<script type="text/javascript">
+                                <!--
+                                for ( var i = 0 ; i < 24 ; i++ )
+                                {
+                                    if ( i < 10 )
+                                    {
+                                        document.writeln('<option value="0'+i+'" >0'+i+'</option>');
+                                    }
+                                    else
+                                    {
+                                        document.writeln('<option value="'+i+'" >'+i+'</option>');
+                                    }
+                                }
+                                //-->
+							</script>
+						</select>
+					</div>
+					<font>:</font>
+					<div class="inline">
+						<select id="startm" class="select2" width="40px">
+							<script type="text/javascript">
+                                <!--
+                                for ( var i = 0 ; i < 60 ; i++ )
+                                {
+                                    if ( i < 10 )
+                                    {
+                                        document.writeln('<option value="0'+i+'" >0'+i+'</option>');
+                                    }
+                                    else
+                                    {
+                                        document.writeln('<option value="'+i+'" >'+i+'</option>');
+                                    }
+                                }
+                                //-->
+							</script>
+						</select>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="dialog_td pt20"></td>
+				<td class="t_left  dialog_td  pt20">
+					<font id="_L_nm_surf_pc_time_end">结束时间</font>
+					<div class="inline">
+						<select class="select2" id="endh">
+							<script type="text/javascript">
+                                <!--
+                                for ( var i = 0 ; i < 24 ; i++ )
+                                {
+                                    if ( i < 10 )
+                                    {
+                                        document.writeln('<option value="0'+i+'" >0'+i+'</option>');
+                                    }
+                                    else
+                                    {
+                                        document.writeln('<option value="'+i+'" >'+i+'</option>');
+                                    }
+                                }
+                                //-->
+							</script>
+						</select>
+					</div>
+					<font>:</font>
+					<div class="inline">
+						<select class="select2" id="endm">
+							<script type="text/javascript">
+                                <!--
+                                for ( var i = 0 ; i < 60 ; i++ )
+                                {
+                                    if ( i < 10 )
+                                    {
+                                        document.writeln('<option value="0'+i+'" >0'+i+'</option>');
+                                    }
+                                    else
+                                    {
+                                        document.writeln('<option value="'+i+'" >'+i+'</option>');
+                                    }
+                                }
+                                //-->
+							</script>
+						</select>
+					</div>
+				</td>
+			</tr>
+			<tr><td colspan=2 class="t_center "> <input type="button" id="_L_nm_surf_submitpCtrl" name="submitpCtrl" class="button2" value="确定"> </td></tr>
+		</table>
+	</div>
+
+<a id="addManagerMac" rel="leanModal" class="hidden"  name="d_addManagerMac" href="#d_addManagerMac"></a>
+	<div id="d_addManagerMac" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th colspan=2 class="t_center border_bottom dialog_th">添加管理员设备MAC</th></tr>			
+			<tr>
+				<td class="dialog_td t_right pr30">MAC地址</td>
+				<td class="dialog_td "><input type="text" id="deviceMac1" class="input_text1"></td>
+			</tr>
+		</table>
+		<table class="dialogbox" >
+			<tr>
+				<td class="dialog_td t_center">
+					<input type="button" class="button2"  id="addManagerMacAddress" value="添加">
+				</td>
+			</tr>
+		</table>		
+	</div>
+<!-----------popup end--------------->
+</body>
+</html>

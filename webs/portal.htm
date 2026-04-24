@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>portal</title>
+    <style>
+        .topa{
+            margin-top: 30px;
+            text-align: center;
+            color: red;
+            font-size: x-large;
+            font-weight: bold;
+            display: block;
+            }
+        .topaa{
+            margin-top: 35px;
+            font-weight: bold;
+            text-align: center;
+            display: block;
+        }
+</style>
+</head>
+<body>
+    <span class="topa">本路由器设备限制在中国移动宽带网络下使用，请切换网络重试。</span>
+    <span class="topaa">设备当前网络IP地址为:<font id="ipaddr"></font></span>
+    <script type="text/javascript">
+
+        datas = {"ipv4AddressLy":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv4Address.{i}., -a, --JSON)%>],
+                "ipv4Addressbr":[<%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Br0Client., -a, --JSON)%>],
+				"gwIP" :"<%ejGetOther(gwIP)%>",
+                "wanInfo":[<%ejGetOther(fileInfo, -m, -p, Device.WanInfo.{i}., -a, --JSON)%>]
+                }
+		if(datas.gwIP != "")
+		{
+			document.getElementById("ipaddr").innerHTML = datas.gwIP;
+		}	
+		else
+		{
+			if(datas.wanInfo[0].ntwkPrtcl == "13")
+			{
+				document.getElementById("ipaddr").innerHTML = datas.ipv4Addressbr[0].IPAddress;
+			}
+			else{
+				if(datas.ipv4AddressLy.length >1)
+				{
+					document.getElementById("ipaddr").innerHTML = datas.ipv4AddressLy[1].IPAddress;
+				}
+			}
+		}		
+
+    </script>
+</body>
+</html>

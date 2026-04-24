@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv='Pragma' content='no-cache'>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=0, user-scalable=no">
+<meta http-equiv="Refresh" content="900">
+<script>
+	var u = navigator.userAgent;
+	var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+	if(!isiOS)
+	{
+        document.writeln('<link rel="stylesheet" type="text/css" href="ucss/router.css"/>');
+	}
+	else
+	{
+		document.writeln('<link rel="stylesheet" type="text/css" href="ucss/router_p.css"/>');
+	}
+</script>
+</head>
+<body>	
+	<meta http-equiv="Refresh" content="900">
+<div id='topframe' class='wholeline topframe'></div>
+<div class='clean'></div>
+<div class='wholeline ' id='menu2'></div>
+<div class='clean'></div>
+<div class='wholeline content_out'>
+<script>
+	if(!isiOS)
+	{
+        document.writeln("<div class='content_start'></div>");
+	}
+</script>
+<div class='content ddd'>
+	<table class='table2'>
+		<tr class='content_tr'>
+			<td class='content_tr_td'>
+				<form id='cfgForm' class='hidden'></form>
+	<!------- content start --------->
+						<table  class="table1">
+							<tr>
+								<td colspan="2" class="table3_tr1_td">
+									<table class="table_title1" style="width: 100%;">
+										<tr>
+											<th colspan="4" class="table_title1_th"><font id="_L_st_routeinfo_routeinfo">路由信息</font></th>
+										</tr>
+										<tr>
+											<td class="table_title1_td" style="width: 15%;"><font id="_L_st_routeinfo_devicename">路由器</font><font id="deviceName"></font></td>
+											<td class="table_title1_td" style="width: 10%;"><font id="_L_st_routeinfo_haversion">硬件版本: </font><font id="haversion"></font></td>
+											<td class="table_title1_td" style="width: 15%;"><font id="_L_st_routeinfo_swversion1">软件版本: </font><font id="swversion"></font></td>
+											<td class="table_title1_td" style="width: 15%;"><font id="_L_st_routeinfo_ip">地址</font><font id="ip"></font></td>
+											<td class="table_title1_td" style="width: 20%;"><font id="_L_st_routeinfo_sn">SN</font><font id="sn"></font></td>
+											<td class="table_title1_td" style="width: 15%;"><font id="_L_st_routeinfo_sdk">SDK版本号</font><font id="sdk"></font></td>
+											<td class="table_title1_td" style="width: 15%;"><font id="_L_st_routeinfo_mac">MAC: </font><font id="mac"></font></td>
+										</tr>
+									</table>
+								</td>							
+							</tr>
+						</table>
+						<table class="table1">
+							<tr>
+								<td  class="table3_tr2_td2 f20" id="_L_st_routeinfo_memstatus">内存状态</td>
+								<td  class="table3_tr2_td2 f20" id="_L_st_routeinfo_cpustatus">CPU状态</td>
+							</tr>
+						</table>
+						<table class="table1">
+							<tr>
+								<td  class="table3_tr2_td1 border_right">
+									<!--网络状态-->
+									<div class="main">
+										<div id="mem" style="height:250px;width: 430px;"></div>
+									</div>
+									<!--网络状态-->
+								</td>
+								<td  class="table3_tr2_td1">
+									<!--CPU状态-->	
+									<div class="main">
+										<div id="cpu" style="height:250px;width: 430px;"></div>   
+									</div>
+									<!--CPU状态-->
+								</td>
+							</tr>
+						</table>
+						<table class="table1">
+							<tr>
+								<td>
+									<table class="table4">
+										<tr>
+											<td class="table3_tr2_td3 wp33"><font id="_L_st_routeinfo_mem_totle">容量:</font><font id="mem_totle"></font></td>
+											<td class="table3_tr2_td3 wp33"><font id="_L_st_routeinfo_mem_type">类型:</font><font id="mem_type"></font></td>
+											<!--<td class="table3_tr2_td3 wp33"><font id="_L_st_routeinfo_mem_feq">频率:</font><font id="mem_feq"></font></td>-->
+										</tr>
+									</table>									
+								</td>
+								<td>
+									<table class="table4">
+										<tr>
+											<td class="table3_tr2_td3 wp50"><font id="_L_st_routeinfo_cpu_count">核心数:</font><font id="cpu_count"></font></td>
+											<td class="table3_tr2_td3 wp50"><font id="_L_st_routeinfo_cpu_freq">类型:</font><font id="cpu_freq"></font></td>
+										</tr>
+									</table>					
+								</td>
+							</tr>
+						</table>
+					<table class="table1">
+							<tr>
+								<td  class="table3_tr2_td2 f20" id="_L_st_routeinfo_flowstatus">流量统计</td>
+								<td  class="table3_tr2_td2 f20" id="_L_st_routeinfo_netstatus">网络状态</td>
+							</tr>
+					</table>
+						<table class="table1">
+							<tr>
+								<td  class="table3_tr2_td1 border_right">
+								<!--流量统计-->
+									<div class="main">
+										  <div id="flow" style="height:250px;width: 430px;"></div>   
+									</div>
+								<!--流量统计-->
+								</td>
+								<td  class="table3_tr2_td1">
+								<!--网络状态-->	
+									<div class="main">
+										  <div id="network" style="height:250px;width: 430px;"></div> 
+									</div>
+								<!--网络状态-->									
+								</td>
+							</tr>
+						</table>
+						<table class="table1">
+							<tr>
+								<td>
+									<table class="table4">
+										<tr>
+											<td class="table3_tr2_td3 wp33" style="width: 40%;"><font id="_L_st_routeinfo_flow_up">总上传量:</font><font id="flow_up"></font></td>
+											<td class="table3_tr2_td3 wp33" style="width: 40%;"><font id="_L_st_routeinfo_flow_down">总下载量:</font><font id="flow_down"></font></td>
+											<td class="table3_tr2_td3 wp33" style="width: 20%;"><font id="_L_st_routeinfo_flow_point">链接终端:</font><font id="flow_point"></font></td>
+										</tr>
+									</table>									
+								</td>
+								<td>
+									<table class="table4">
+										<tr>
+											<td class="table3_tr2_td3 wp50"><font id="_L_st_routeinfo_net_bandwidth">连接速率:</font><font id="net_bandwidth"></font></td>
+											<td class="table3_tr2_td3 wp50"><font id="_L_st_routeinfo_net_maxspeed">最高下载速度:</font><font id="net_maxspeed"></font></td>
+										</tr>
+									</table>					
+								</td>
+							</tr>
+						</table>
+<!------------content end-------------->
+<meta http-equiv="Refresh" content="900">
+			</td></tr></table></div>
+<script>
+	if(!isiOS)
+	{
+        document.writeln("<div class='content_end'></div>");
+	}
+</script>
+</div>
+<div class='clean'></div>
+<div id='footer' class='wholeline '></div>
+<meta http-equiv="Refresh" content="900">
+<script language="javascript" src="ujs/lang_zh_CT.js"></script>
+<script src="ujs/router.js"></script>
+<script type="text/javascript">
+	datas = {
+	"deviceInfoList":[ <%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.,-k, Manufacturer, -k, ProductClass, -k, ManufacturerOUI, -k, SerialNumber, -k, HardwareVersion, -k, SoftwareVersion,--JSON)%>],
+	"lanInfo":[ <%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Server.Pool.1.,-k, IPRouters,--JSON)%>],
+	"memInfo":[<%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.MemoryStatus., -k, Total, -k, Free,--JSON)%>],
+	"cpuInfo":[{<%ejGetOther(cpuinfo)%>}],
+	"EthernetInterfaceStats":[<%ejGetOther(fileInfo, -m, -p, Device.Ethernet.Interface.{i}.Stats., -k,BytesSent,-k,BytesReceived, --JSON)%>],
+	"WlanChan":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.Radio.{i}.,-k,Enable, --JSON)%>],
+	"WanDownloadRate" : ["<%ejGetOther(getWanDownRate)%>"],
+	"RePeaterRate" : ["<%ejGetOther(getRePeaterRate)%>"],
+	"baseMac":["<%ejGetOther(baseMac)%>"],
+	"WlanRepeater" : [<%ejGetOther(fileInfo, -m, -p, Device.WiFi.RePeater.,-k, Enable, --JSON)%>],
+	"GetHostDownUpData" : ["<%ejGetOther(getHostDownUpData)%>"],
+	"EthernetInterface":[<%ejGetOther(fileInfo, -m, -p, Device.Ethernet.Interface.{i}., -a, --JSON)%>]
+    }
+</script>
+<script type="text/javascript" src="./ujs/st_routeinfo.js"></script>
+</body>
+</html>

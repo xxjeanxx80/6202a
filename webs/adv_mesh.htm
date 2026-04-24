@@ -1,0 +1,222 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+<style>
+	ul,li{
+		list-style-type: none;
+		margin: 0;
+		padding: 0;
+	}
+	.mesh_topology{
+		width: 800px;
+		height: 500px;
+		overflow: hidden;
+		/*background: #fe0;*/
+	}
+	.mesh_topology_control{
+		width: 210px;
+		height: 105px;
+		border: 1px solid #dedede;
+		background: #ebebeb;
+		margin: 10px auto 0;
+	}
+	.mesh_topology_agent{
+		width: 210px;
+		height: 105px;
+		border: 1px solid #dedede;
+		background: #ebebeb;
+		margin: 0 5px 0;
+	}
+	.control_logo{
+		width: 70px;
+		height: 105px;
+		float: left;
+	}
+	.control_info{
+		width: 140px;
+		height: 105px;
+		background: #fff;
+		float: left;
+	}
+	.control_logo>p{
+		background: #fcfcfc;
+		width: 70px;
+		height: 28px;
+		line-height: 28px;
+		font-size:12px ;
+		color: #7e8084;
+		font-weight: 500;
+		margin: 0 auto ;
+		text-align: center;
+		border-bottom: 1px solid #d8d8d8;
+	}
+	.mesh_topology_control>.control_logo>img{
+		margin: 3px auto 0;
+	}
+	.control_info>li{
+		width: 131px;
+		height: 34px;
+		line-height: 34px;
+		border-bottom: 1px solid #b8b8b8;
+		margin-left: 5px;
+		font-size:12px ;
+		color: #444;
+	}
+	.control_info>li:last-child{
+		border-bottom:none;
+	}
+	.control_info>li>span:first-child{
+		margin-right: 5px;
+		width: 50px;
+	}
+	.mesh_topology_agent>.control_logo>img{
+		margin: 3px auto 0;
+		display: inline-block;
+		margin-left: 18px;
+	}
+	.topology_agent_list{
+		width: 95%;
+		margin: 0 auto;
+		border-top:2px solid #03bbff;
+	}
+	.mesh_topology_line1{
+		width: 2px;
+		height: 25px;
+		background: #03bbff;
+		margin: 0 auto;
+	}
+	.mesh_topology_agent_box{
+		width: 222px;
+		height: 127px;
+		float: left;
+	}
+	.agent_line{
+		width: 2px;
+		height: 20px;
+		background: #03bbff;
+		margin: 0 auto;
+	}
+</style>
+</head>
+<body>	
+	<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+							<!--<table class="table3 ">-->
+								<!--<tr>-->
+									<!--<th class="table_title1_th2 wp30" >MESH</th>-->
+									<!--<th >-->
+										<!--<ul class="Switch right mr30">-->
+														<!--<li>-->
+															<!--<input type="checkbox" name="meshenable" id="meshenable" />-->
+															<!--<label for="meshenable"><em></em></label>-->
+														<!--</li>-->
+										<!--</ul>-->
+									<!--</th>-->
+								<!--</tr>-->
+								<!--<tr class="table_title1_td border_top pt80 t_gray">-->
+									<!--<td class="wp40" colspan=2>设置无线Mesh的基本功能，设置后需要通过WPS按键实现Mesh组网。关闭Mesh功能,请恢复出厂配置</td>-->
+								<!--</tr>-->
+							<!--</table>-->
+
+							<table id="WlanMeshStatus" class="table3 mt80 border_bottom" >
+								<tr class="table_title1_td pt80  ">
+									<td class="wp30">MESH</td>
+									<td>
+										<ul class="Switch right mr30">
+											<li>
+												<input type="checkbox" name="meshenable" id="meshenable" onclick='change_meshenable(this)'/>
+												<label for="meshenable"><em></em></label>
+											</li>
+										</ul>
+									</td>
+								</tr>
+								<!--<tr class="table_title1_td border_top pt80 t_gray">-->
+									<!--<td class="wp40" colspan=2>设置无线Mesh的基本功能，设置后需要通过WPS按键实现Mesh组网。关闭Mesh功能,请恢复出厂配置</td>-->
+								<!--</tr>-->
+								<tr class="table_title1_td pt80  " id='meshstatus'>
+									<td class="wp30"><font id="_L_mesh_status">组网状态:</font></td>
+									<td class="table_title1_td"><font id="meshstatusl"></font></td>
+								</tr>
+								<!--<tr class="table_title1_td pt80  " id='meshtype'>-->
+									<!--<td id="_L_mesh_type_labe" class="wp30">组网方式：</td>-->
+									<!--<td>-->
+										<!--<select class="select1" id="_L_mesh_type_label">-->
+											<!--<option value="0" >无线组网</option>-->
+											<!--<option value="1" >有线组网</option>-->
+										<!--</select>-->
+									<!--</td>-->
+								<!--</tr>-->
+								<tr class="table_title1_td pt80  " id='wifissidrole'>
+									<td id="_L_mesh_role_label" class="wp30">当前角色：</td>
+									<td>
+										<select class="select1" id="_L_mesh_role_label1" onchange='change_meshrole(this.value)'>
+											<option value="3" >主AP</option>
+											<option value="2" >从AP</option>
+										</select>
+									</td>
+								</tr>
+								<!--<tr class="table_title1_td pt80  " id='wifissidname'>-->
+									<!--<td class="table_title1_th2 wp30" id="_L_mesh_agent_bssid">下挂AP MAC</td>-->
+									<!--<td class="table_title1_th2 wp30"  id="_L_mesh_agent_rssi">信号质量</td>-->
+									<!--<td class="table_title1_th2 wp30"  id="_L_mesh_agent_if">接口</td>-->
+									<!--<td class="table_title1_td wp30">front haul SSID name</td>-->
+									<!--<td><input type="text" id="ssidname" class="input_text1"></td>-->
+								<!--</tr>-->
+								<!--<tr class="table_title1_td pt80  " id='wifissidpassword'>-->
+									<!--<td class="table_title1_td wp30">front haul SSID password</td>-->
+									<!--<td><input type="text" id="ssidpassword" class="input_text1"></td>-->
+								<!--</tr>-->
+								<!--<tr class="table_title1_td pt80  " id='wifibackssidname'>-->
+									<!--<td class="table_title1_td wp30">back haul SSID name</td>-->
+									<!--<td><input type="text" id="ssidbackname" class="input_text1"></td>-->
+								<!--</tr>-->
+								<!--<tr class="table_title1_td pt80  " id='wifibackssidpassword'>-->
+									<!--<td class="table_title1_td wp30">back haul SSID password</td>-->
+									<!--<td><input type="text" id="ssidbackpassword" class="input_text1"></td>-->
+								<!--</tr>-->
+								<!--<tr>-->
+									<!--<td colspan=2 class="t_center" ><input type="button" id="saveMeshCfg" class="button2" value="保存"></td>-->
+								<!--</tr>-->
+								<!--<tr  class="table_title1_td pt80  ">-->
+									<!--<td id="_L_mesh_status_label"  class="wp30">当前状态：</td>-->
+									<!--<td id="mesh_status_msg"  class="wp30"></td>-->
+								<!--</tr>-->
+							</table>
+							<table class="table3 mt30 border_top"  id="wifi_mesh_agent_list" style="display: none;">
+								<tr>
+									<td class="table_title1_td t_gray" id="_L_mesh_agent_bssid">邻居AP MAC</td>
+									<td class="table_title1_td t_gray" id="_L_mesh_agent_rssi">信号质量</td>
+									<td class="table_title1_td t_gray" id="_L_mesh_agent_if">接口</td>
+								</tr>
+								<tbody  id="devices_eth"></tbody>
+
+							</table>
+							<div class="mesh_topology">
+								<!--主ap begin-->
+								<div class="mesh_topology_control" id="TopologyControl">
+								</div>
+								<!--主ap end-->
+								<div class="mesh_topology_line1"></div>
+								<!--从ap begin-->
+								<div class="topology_agent_list" id="TopologyAgent">
+								</div>
+								<!--从ap end-->
+								<div class="topology_agent_list" id="TopologyAgent1">
+								</div>
+							</div>
+							
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript">
+	<!--
+	datas = {
+	"Meshcfg":<%ejGetOther(fileInfo, -m, -p, Device.MultiapCfg.,-a,--JSON)%>,
+	"MultiapNode":[<%ejGetOther(fileInfo, -m, -p, Device.MultiapNode.{i}.,-a,--JSON)%>]
+    }
+	//-->
+</script>
+<script type="text/javascript" src="./ujs/adv_mesh.js"></script>
+<!-----------popup start--------------->
+
+<!-----------popup end--------------->
+</body>
+</html>

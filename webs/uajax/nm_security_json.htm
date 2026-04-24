@@ -1,0 +1,12 @@
+{
+    "loginCfgList":[<%ejGetOther(fileInfo, -m, -p, Device.X_BROADCOM_COM_LoginCfg.,
+    -k, UserUserName,
+    -k, UserPassword,
+    --JSON)%>],
+    "FilterPolicy":[<%ejGetOther(fileInfo, -m, -p, Device.FilterPolicy., -a, --JSON)%>],
+	"region":"<%ejGetOther(softVersion)%>",
+    "FilterMac": [<%ejGetOther(fileInfo, -m, -p, Device.FilterMac.{i}., -a, --JSON)%>],
+    "parentControlList" : [<%ejGetOther(fileInfo, -m, -p, Device.X_BROADCOM_COM_AccessTimeRestriction.{i}.,-a,--JSON)%>],
+    "urlmode":<%ejGetOther(fileInfo, -m, -p, Device.X_BROADCOM_COM_UrlFilterCfg.,-k,ExcludeMode,-k,Enable, --JSON)%>,
+    "urlfilterList":[<%ejGetOther(fileInfo, -m, -p, Device.X_BROADCOM_COM_UrlFilterCfg.X_BROADCOM_COM_UrlFilterListCfgObj.{i}., -a,--JSON)%>]
+}

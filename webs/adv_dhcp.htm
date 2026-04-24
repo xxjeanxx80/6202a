@@ -1,0 +1,78 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>	
+	<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+							<table class="table3 ">
+								<tr>
+									<th colspan="4"  class="table_title1_th2">DHCP 静态IP分配</th>												
+								</tr>
+								<tr class="table1tr">
+									<td colspan="4"  class="table_title1_td t_gray">设备列表</td>		
+								</tr>
+								<tr class="table1tr table_title1_td">
+								<!--	<td class="wp25">设备名称</td> -->
+									<td class="wp25">IP地址</td>
+									<td class="wp25">MAC地址</td>
+									<td class="wp25 t_center">操作</td>
+								</tr>											
+							</table>
+							<table class="table3" id="staticMac">
+								
+							</table>
+							<table class="table3">
+								<tr class="table1tr">
+									<td colspan=4 class="t_center">
+										<input type="button" class="ml30 button2" id="b_addDeviceManual" value="手动添加">
+									</td>									
+								</tr>								
+							</table>
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="./ujs/adv_dhcp.js"></script>
+<!-----------popup start--------------->
+<a id="a_addDeviceAuto" rel="leanModal" class="hidden"  name="d_addDeviceAuto" href="#d_addDeviceAuto"></a>
+	<div id="d_addDeviceAuto" class="dialog t_center" >							
+		<table class="dialogbox" >
+			<tr><th colspan=4 class="t_center border_bottom dialog_th">设备列表</th></tr>
+			<tr>
+			<!--	<td class="dialog_td wp30">设备名称</td> -->
+				<td class="dialog_td wp30">MAC地址</td>
+				<td class="dialog_td wp30">IP地址</td>
+				<td class="dialog_td wp10 t_center">操作</td>
+			</tr>
+		</table>
+		<table class="dialogbox" id="deviceList">
+		
+		</table>
+		<input type="button" class="button2" id="addDeviceAuto" value="添加">
+	</div>
+
+
+<a id="a_addDeviceManual" rel="leanModal" class="hidden"  name="d_addDeviceManual" href="#d_addDeviceManual"></a>
+	<div id="d_addDeviceManual" class="dialog t_center" >							
+		<table class="dialogbox" >
+			<tr><th colspan=2 class="t_center border_bottom dialog_th">手动绑定</th></tr>
+			<tr>
+				<td class="dialog_td wp30">&nbsp;</td>
+				<td class="dialog_td "></td>				
+			</tr>
+			<tr>
+				<td class="dialog_td t_right pl60 wp30">MAC</td>
+				<td class="dialog_td "><input type="text" class="input_text1" id="macAddress"></td>
+			</tr>
+			<tr>
+				<td class="dialog_td t_right pl60  wp30">IP</td>
+				<td class="dialog_td "><input type="text" class="input_text1" id="ipAddress"></td>
+			</tr>
+			<tr>
+				<td class="dialog_td wp30">&nbsp;</td>
+				<td class="dialog_td "></td>				
+			</tr>
+		</table>
+		<input type="button" class="button2" id="addDeviceManual" value="添加">
+	</div>
+<!-----------popup end--------------->
+</body>
+</html>

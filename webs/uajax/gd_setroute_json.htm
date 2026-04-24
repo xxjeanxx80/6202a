@@ -1,0 +1,33 @@
+{
+"deviceInfoList":[ <%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.,
+-k, X_BROADCOM_COM_AutoDetectEnable,
+--JSON
+)%>],
+
+"wifiSSIDList":[
+<%ejGetOther(fileInfo, -m, -p, Device.WiFi.SSID.{i}., -a, --JSON)%>
+],
+
+"wifiRadioList":[
+<%ejGetOther(fileInfo, -m, -p, Device.WiFi.Radio.{i}., -a, --JSON)%>
+],
+
+
+"accessPointList":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.AccessPoint.{i}., 
+	-k, SSIDReference,
+	--JSON)%>],
+	
+"accessPointSecurityList":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.AccessPoint.{i}.Security., 
+	-k, SSIDReference,
+	-k,WEPKey, -k,KeyPassphrase,
+	-k,X_BROADCOM_COM_WlWpaEncryption, -k,WlAuthMode,
+	-k,WlAuthAkm, -k,PreSharedKey,
+	-k,X_BROADCOM_COM_WlKey1,-k,X_BROADCOM_COM_WlKeyIndex,
+	-k,X_BROADCOM_COM_WlAuth,-k,X_BROADCOM_COM_WlPreauth,
+	--JSON)%>],
+	
+"loginCfgList":[<%ejGetOther(fileInfo, -m, -p, Device.X_BROADCOM_COM_LoginCfg., 
+	-k, AdminPassword,
+	--JSON)%>]
+	
+}

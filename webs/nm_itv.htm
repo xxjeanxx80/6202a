@@ -1,0 +1,64 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>	
+	<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+					
+							<table class="table3 pt80 mt80 ">
+								<form id="form_itv"></form>
+								<tr>
+									<th  class="table_title1_th2">IPTV 设置</th>
+									<th >													
+									</th>
+								</tr>
+								<tr>
+									<th  class="table_title1_td  wp10">启用VLAN</th>
+									<th class="table_title1_td  wp20">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" name="enablevlan" id="enablevlan" />
+												<label for="enablevlan"><em></em></label>
+											</li>
+										</ul>
+									</th>
+									<th >
+									</th>
+								</tr>
+								<tr class="table_title1_td dmzdisplay">
+									<td >VLAN ID</td>
+									<td ><input type="text"  name='vlanid' id="vlanid" class="input_text1"></td>
+									<td ></td>
+								</tr>								
+								<tr class="table_title1_td">
+									<td >端口绑定：</td>
+									<td ><label style="font-size: 20px;"><input type='checkbox' name='LanPort' id='Wan_SSID_checkbox1' value='' style='width: 20px;height: 20px;'/>LAN1</label>
+										<label style="font-size: 20px;"><input type='checkbox' name='LanPort' id='Wan_SSID_checkbox2' value='' style='width: 20px;height: 20px;'/>LAN2</label>
+										<label style="font-size: 20px;"><input type='checkbox' name='LanPort' id='Wan_SSID_checkbox3' value='' style='width: 20px;height: 20px;'/>LAN3</label>
+										<label style="font-size: 20px;"><input type='checkbox' name='LanPort' id='Wan_SSID_checkbox4' value='' style='width: 20px;height: 20px;'/>LAN4</label>
+										<label style="font-size: 20px;"><input type='checkbox' name='LanPort' id='Wan_SSID_checkbox5' value='' style='width: 20px;height: 20px;'/>2.4G</label>
+										<label style="font-size: 20px;"><input type='checkbox' name='LanPort' id='Wan_SSID_checkbox6' value='' style='width: 20px;height: 20px;'/>5G</label>
+									</td>
+								</tr>
+
+								<tr class="table_title1_td t_gray">
+									<td ></td>
+									<td ></td>
+									<td class="t_center"><input type="button" id="saveitv" class="button2" value="确定"></td>
+								</tr>
+							</form>
+							</table>
+
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="./ujs/nm_itv.js"></script>
+<!-----------popup start--------------->
+<a id="a_addNat" rel="leanModal" class="hidden"  name="d_addNat" href="#d_addNat"></a>
+	<div id="d_addNat" class="dialog" >							
+		<table class="dialogbox" >
+
+		</table>
+	</div>
+<!-----------popup end--------------->
+</body>
+</html>

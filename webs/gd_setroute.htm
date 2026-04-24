@@ -1,0 +1,199 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+<style type="text/css">
+div{
+	width:600px;
+	#border:1px solid #fff;
+	letter-spacing: 3px;
+}
+
+.d_frame{
+	width:600px;
+	margin:100px auto;
+	color:#ffffff;
+}
+
+font{
+	display:block;
+}
+
+.welcome{
+	color:#ffffff;
+	font-size:30px;
+	line-height:50px;
+}
+
+
+.description{
+	color:#ffffff;
+	font-size:25px;
+	line-height:50px;
+}
+
+ .form{
+	margin:60px auto;
+ }
+
+.d_password{
+	margin-top:50px;
+	height:45px;
+}
+
+.inputPswd{
+	width:340px;
+	height:40px;
+	margin:30px auto;
+}
+
+.inputtext{
+	width:355px;
+	height:50px;
+	border:0;
+	outline:none;
+	padding-left:10px;
+	padding-right:10px;
+}
+
+.d_flag{
+	margin-top:20px;
+}
+
+a{
+	color:#fff;
+}
+
+a:hover, a:focus {
+  color: #fff;
+  text-decoration: none;
+}
+
+
+.docancel{
+	z-index: 1;
+    position: absolute;
+    right: 125px;
+	color:gray;
+    top: 16px;
+    height: 20px;
+    width: 20px;
+	cursor: pointer;	
+	background:url('uimage/cancel.jpg') no-repeat right top;
+	display:none;
+}
+
+
+.docommit{
+	background:#ffffff url('uimage/gt.jpg') no-repeat right top;
+}	
+
+body{
+	background:url("uimage/gd_wifi.png")  no-repeat;	
+	background-size:100%;
+}
+
+</style>
+</head>
+<body class="center middle">
+	<form id="cfgForm" class="hidden"></form>
+	<div class="d_frame" id="setWifi">
+		<div class="configuring wholeline">
+			<font class="wholeline welcome" id="_L_gd_setroute_welcom">设置Wi-Fi账号和密码</font>
+			<font class="wholeline description"  id="_L_gd_setroute_description">TIANYI Wi-Fi6</font>
+		</div>
+		<div class="clean"></div>
+		<div class="wholeline form" >
+			<div class="d_password wholeline ">	
+				<div class="absolute">
+					<span class="inputPswd ">
+						<span id="cancelssid" class="docancel"></span>
+						<input class="inputtext" type="text" name="ssid1" id="ssid1" required="required" autocomplete="off" placeholder="Wi-Fi名称">		
+					</span>				
+				</div>
+			</div>
+
+			<div class="clean"></div>
+			<div class="d_password wholeline">
+				<div class="absolute">
+					<span class="inputPswd ">
+						<span id="cancelpswd" class="docancel"></span>
+						<input class="inputtext" type="password" name="wlpassword" id="wlpassword" required="required" autocomplete="off" placeholder="密码">	
+					</span>	
+				</div>
+			</div>			
+
+			<div class="clean"></div>
+			<div class="d_flag wholeline">
+					<label class="checkbox_div center">
+						  <input class="checkbox" type="checkbox" />
+						  <span  id="_L_gd_setroute_throughWall">开启穿墙</span>
+					</label>				
+			</div>
+		</div>	
+		<div class="clean"></div>
+		<div class="d_flag wholeline">
+			<input id="_L_gd_setroute_docommit1" type="button" class="button0" value="下 一 步"/>			
+		</div>
+		<div class="clean"></div>
+		<!--
+		<div class="d_flag wholeline">
+			<a href="gd_welcome.htm" id="gd_back" >返回</a>			
+		</div>
+		-->
+	</div>
+	<div class="d_frame" id="setRoute" style="display:none">
+		<div class="configuring wholeline">
+			<font class="wholeline welcome"  id="_L_gd_setroute_setlongwelcom">设置路由器登录密码</font>
+			<font class="wholeline description" id="_L_gd_setroute_description">TIANYI Wi-Fi6</font>
+		</div>
+		<div class="clean"></div>
+		<div class="wholeline form" >
+			<!--
+			<div class="d_password wholeline">		
+				<div class="absolute">
+					<span class="inputPswd">
+						<span id="cancelusername" class="docancel"></span>
+						<input class="inputtext" type="text" name="username" id="username" required="required" autocomplete="off" placeholder="账户名称">		
+					</span>		
+				</div>
+			</div>
+			!-->
+
+			<div class="clean"></div>
+			<div class="d_password wholeline">
+				<div class="absolute">
+					<span class="inputPswd">
+						<span id="cancelpassword" class="docancel absolute"></span>
+						<input class="inputtext" type="password" name="password" id="password" required="required" autocomplete="off" placeholder="密码">	
+					</span>	
+				</div>
+			</div>			
+
+			<div class="clean"></div>
+			<div class="d_flag wholeline">				
+					<label class="checkbox_div center">
+						  <input class="checkbox" type="checkbox" id ="gd_eqwifipassword_checkbox"/>
+						  <span id="_L_gd_setroute_eqwifipassword">可与Wi-Fi相同</span>
+					</label>				
+			</div>
+		</div>	
+		<div class="clean"></div>
+		<div class="d_flag wholeline">
+			<input id="_L_gd_setroute_docommit" type="button" class="button0" value="进行配置"/>			
+		</div>
+		<div class="clean"></div>
+		<div class="d_flag wholeline">
+			<a href="index.htm" id="_L_gd_setroute_back">返回</a>			
+		</div>
+	</div>
+<%ejGetOther(htmlElementNew, lang)%>
+<script src="ujs/jquery.min.js"></script>
+<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+<script src="ujs/html5shiv.min.js">
+</script><script src="ujs/respond.min.js"></script>
+<![endif]-->
+<script src="ujs/json2.js"></script>
+<script src="ujs/common.js"></script>
+<%ejGetOther(htmlElementNew, lang)%>
+<script type="text/javascript" src="ujs/gd_setroute.js"></script>
+</body>
+</html>

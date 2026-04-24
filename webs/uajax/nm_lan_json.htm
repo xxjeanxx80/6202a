@@ -1,0 +1,16 @@
+{
+	"ipcfg":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv4Address.{i}.,-k, IPAddress, -k, SubnetMask, -k, Enable, -k, Status,--JSON)%>],	
+	"dhcpCfg":<%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Server.Pool.1.,-a,--JSON)%>,
+	"ipv6Cfg":<%ejGetOther(fileInfo, -m, -p, Device.DHCPv6.Server.Pool.1.,-a, --JSON)%>,
+	"dnsCfg":<%ejGetOther(fileInfo, -m, -p, Device.DNS.Client.,-a, --JSON)%>,
+	"wanList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.,-k, Name, -k, IPv6Enable, -k, LowerLayers,-k, Status,-k, X_BROADCOM_COM_BridgeService, -k, X_BROADCOM_COM_Upstream,-g, -S, }&comma;&newline;, -s, &comma;&nbsp;,-b, &newline;{,-n, -j)%>}],
+	"dnsServerCfg":[<%ejGetOther(fileInfo, -m, -p, Device.DNS.Client.Server.{i}.,-a, --JSON)%>],
+	"prefixInformation":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.1.IPv6Prefix.{i}.,-a, --JSON)%>],
+	"prefixInformations":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv6Prefix.{i}.,-a, --JSON)%>],
+	"ipv6RadvdCfg":<%ejGetOther(fileInfo, -m, -p, Device.RouterAdvertisement.InterfaceSetting.1.,-a, --JSON)%>,	
+	"staticAddressList":[<%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Server.Pool.1.StaticAddress.{i}., -a, --JSON)%>],	
+	"bridgePortList":[<%ejGetOther(fileInfo, -m, -p, Device.Bridging.Bridge.{i}.Port.{i}., -a, --JSON)%>],
+	"ipAndmaclist":[<%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Server.Pool.{i}.StaticAddress.{i}.,-k, Enable, -k, Chaddr, -k, Yiaddr,--JSON)%>],
+	"region":"<%ejGetOther(softVersion)%>",
+	"Ipv6LanInfo":[<%ejGetOther(fileInfo, -m, -p, Device.Ipv6LanInfo., -a, --JSON)%>]
+}

@@ -1,0 +1,20 @@
+{
+"EthernetInterface":[<%ejGetOther(fileInfo, -m, -p,Device.Ethernet.Interface.{i}., -a, --JSON)%>],
+"dhcpv6ClientList":[<%ejGetOther(fileInfo, -m, -p, Device.DHCPv6.Client.{i}., -a, --JSON)%>],
+"wanInfo":[<%ejGetOther(fileInfo, -m, -p, Device.WanInfo.{i}., -a, --JSON)%>],
+"WlanRepeater" : [<%ejGetOther(fileInfo, -m, -p, Device.WiFi.RePeater.,-a,--JSON)%>],
+"WlanRepeaterStats" : [<%ejGetOther(fileInfo, -m, -p, Device.WiFi.RePeater.Stats.,-a,--JSON)%>],
+"ipv4AddressList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv4Address.{i}., -a, --JSON)%>],
+"routerIPv4ForwardingList":[<%ejGetOther(fileInfo, -m, -p, Device.Routing.Router.{i}.IPv4Forwarding.{i}., -a, --JSON)%>],
+"dnsClientList":[<%ejGetOther(fileInfo, -m, -p, Device.DNS.Client., -a, --JSON)%>],
+"scanresult":[<%ejGetOther(scanresult)%>],
+"scanresult5g":[<%ejGetOther(scanresult5g)%>],
+"WlanBaseCfg": [<%ejGetOther(fileInfo, -m, -p, Device.WiFi.SSID.{i}.,-k,Enable, -k,SSID,--JSON)%>],
+"WlanAuth":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.AccessPoint.{i}.Security.,-k,ModeEnabled,-k,WlAuthAkm,-k,X_BROADCOM_COM_WlKey1,-k,WEPKey, -k,KeyPassphrase,-k,X_BROADCOM_COM_WlWpaEncryption,--JSON)%>],
+"WlanChan":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.Radio.{i}.,-k,AutoChannelSupported, -k,AutoChannelEnable,-k,SupportedChannelBandwidth, -k,TransmitPower,-k,Channel, -k,Name,-k,X_BROADCOM_COM_WlObssCoex,-k,Enable,--JSON)%>],
+"ipcfg":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv4Address.{i}.,-k, IPAddress, -k, SubnetMask, -k, Enable, -k, Status,--JSON)%>],
+"dhcpCfg":<%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Server.Pool.1.,-a,--JSON)%>,
+"Meshcfg":<%ejGetOther(fileInfo, -m, -p, Device.MultiapCfg.,-a,--JSON)%>,
+"ConfigStatus":<%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.ConfigStatus.,-a,--JSON)%>,
+"deviceInfoList": <%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.,-k, Manufacturer, -k, ProductClass, -k, HardwareVersion, -k, SoftwareVersion,-k, UpTime,--JSON)%>
+}

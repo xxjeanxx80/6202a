@@ -1,0 +1,15 @@
+{
+"deviceInfoList":[ <%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.,
+-k, X_BROADCOM_COM_AutoDetectEnable,
+--JSON
+)%>],
+
+"loginCfgList":[<%ejGetOther(fileInfo, -m, -p, Device.X_BROADCOM_COM_LoginCfg., 
+	-k, UserUserName,
+	-k, UserPassword,
+	--JSON)%>],
+
+"errCode":[<%ejGetOther(glbInfo, errCode)%>],
+
+"loginFlag":[<%ejGetOther(glbInfo, loginFlag)%>]
+}

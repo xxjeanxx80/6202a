@@ -1,0 +1,113 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+<style type="text/css">
+div{
+	width:60%;
+	letter-spacing:3px;
+	margin: 20px auto;
+}
+
+.configuring {
+	color:#fff;
+	margin: 100px auto;
+}
+
+.configuring > font{
+	display:block;
+	margin: 10px auto;
+	font-size:30px;
+}
+
+.processing{
+	margin:200px auto;
+}
+
+/*************  进度条***************/
+#scrollBar {
+	width: 80%;
+	height: 20px;
+	background-color: #CBCBCB;
+	margin: 0 auto;
+	margin-top: 50px;
+	-webkit-border-radius: 2em;
+	-moz-border-radius: 2em;
+	border-radius: 2em;
+	cursor: pointer;
+}
+
+#scroll_Track {
+	width: 0px;
+	height: 20px;
+	background-color: #e7e7e7;
+	-webkit-border-radius: 2em;
+	-moz-border-radius: 2em;
+	border-radius: 2em;
+	position: absolute;
+	margin-top: 0px; 
+}
+
+#scroll_Thumb {
+
+	height: 50px;
+	width: 50px;
+	background-color: #2573CB;
+	-webkit-border-radius: 2em;
+	-moz-border-radius: 2em;
+	border-radius: 2em;
+	border: 2px solid #ccc;
+	-webkit-box-shadow: 0px 0px 5px #ccc;
+	-moz-box-shadow: 0px 0px 5px #ccc;
+	box-shadow: 0px 0px 5px #ccc;
+	position: absolute;
+	margin-top: -18px;
+	cursor: pointer;
+	background-image: linear-gradient(to left bottom,#C5C4FF,#2573CB);	
+}
+
+#scroll_Thumb:hover {
+	background-color: #2573CB;
+	border: 2px solid #fff;
+}
+
+#scrollBarTxt{
+	color:#fff;
+	margin-top:50px;
+	font-size:30px;
+}
+
+body{
+	background:url("uimage/gd_process.jpg")  no-repeat  top left;
+	background-size:100%;
+}
+
+/*************  进度条***************/
+</style>
+</head>
+<body class="center middle">
+	<div class="d_frame">
+		<div class="configuring wholeline">
+			<font class="wholeline" id="_L_gd_default_seting">配置中</font>
+			<font class="wholeline" id="_L_gd_default_description">TIANYI Wi-Fi6</font>
+		</div>
+		<div class="clean"></div>
+		<div class="processing wholeline">
+		<!--进度条-s-->
+			<div id="scrollBar">
+				<div id="scroll_Track"></div>
+				<div id="scroll_Thumb"></div>
+			</div>
+			<p id="scrollBarTxt" style="text-align:center;"></p>
+		<!--进度条-e-->
+		</div>		
+	</div>
+<%ejGetOther(htmlElementNew, lang)%>
+<script src="ujs/jquery.min.js"></script>
+<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+<script src="ujs/html5shiv.min.js">
+</script><script src="ujs/respond.min.js"></script>
+<![endif]-->
+<script src="ujs/json2.js"></script>
+<script src="ujs/common.js"></script>
+<script type="text/javascript" src="ujs/gd_default.js"></script>
+</body>
+</html>

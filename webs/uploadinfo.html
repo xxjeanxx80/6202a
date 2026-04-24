@@ -1,0 +1,82 @@
+<html>
+   <head>
+      <meta HTTP-EQUIV='Pragma' CONTENT='no-cache'>
+  <!--<link rel="stylesheet" href='stylemain.css' type='text/css'>
+      <link rel="stylesheet" href='colors.css' type='text/css'>
+  -->
+    <%ejGetOther(htmlElement, js_css, 0)%>
+	<script language="javascript">
+<!-- hide
+var msg = new Array();
+msg[0] = '<div id="_L_upload_success">正在上传软件... 请等待,升级过程中请不要断电。</div>';
+// msg[0] = '<div id="_L_upload_success">Uploading is in progress. The Broadband Router will reboot upon completion. This process will take about 2 minutes.</div>';
+msg[1] = '<div id="_L_upload_fail1">Image uploading failed. The system is out of memory. The Broadband Router is rebooting.</div>';
+msg[2] = '<div id="_L_upload_fail2">Image uploading failed. No image file was selected.</div>';
+msg[3] = '<div id="_L_upload_fail3">Image uploading failed. The selected file contains an illegal image.</div>';
+msg[4] = '<div id="_L_upload_fail4">PMD calibration file was updated. The Broadband Router needs to be rebooted for the update to take effect.</div>';
+msg[5] = '<div id="_L_upload_fail5">PMD temp2apd file was updated. The Broadband Router needs to be rebooted for the update to take effect.</div>';
+msg[6] = '<div id="_L_upload_fail6">PMD json file was updated. The Broadband Router needs to be rebooted for the update to take effect.</div>';
+msg[7] = '<div id="_L_upload_fail7">Fatal error during image uploading.</div>';
+
+var idxStr = '<%ejGetOther(sysInfo, upldSts)%>';
+
+function getMsgIndex() {
+   var idxNum = parseInt(idxStr);
+   if ( isNaN(idxNum) || idxNum < 0 || idxNum > 7 )
+      idxNum = 7;
+
+   return idxNum;
+}
+
+function reboot() {
+   var enblPopWin = '<%ejGet(enblPopWin)%>';
+   var loc = 'indexnew.htm';
+   var code = 'window.top.location="' + loc + '"';
+
+   if ( enblPopWin == '1' ) {
+      loc = 'index.html';
+      code = 'location="' + loc + '"';
+   }
+
+   eval(code);
+}
+
+function frmLoad() {
+   // only reboot if upload progress is successful
+   display_Init();
+   if ( getMsgIndex() == 0 )
+      setTimeout('reboot()', 40000);
+}
+
+function btnBack() {
+   var code = 'location="' + 'upload.cgi';
+
+   if (<%ejGet(glbUploadMode)%> == 2)
+      code = 'location="' + 'updatesettings.cgi';
+   if ( getMsgIndex() == 4 )
+      code = 'location="' + 'pmdcalibrationupload.cgi';
+   if ( getMsgIndex() == 5 )
+      code = 'location="' + 'pmdtemp2apdupload.cgi';
+   if ( getMsgIndex() == 6 )
+      code = 'location="' + 'pmdjsonupload.cgi';
+
+   code += '"';
+   eval(code);
+}
+
+// done hiding -->
+</script>
+   </head>
+   <body onLoad='frmLoad()'>
+      <blockquote> <div id="_L_upload_quote"><b>Broadband Router Update</b></div><br>
+         <br>
+         <script language="javascript">
+<!-- hide
+document.write(msg[getMsgIndex()]);
+// done hiding -->
+</script>
+         <br>
+         <br>
+      </blockquote>
+   </body>
+</html>

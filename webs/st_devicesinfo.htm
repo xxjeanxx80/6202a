@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv='Pragma' content='no-cache'>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=0, user-scalable=no">
+<meta http-equiv="Refresh" content="900">
+<script>
+	var u = navigator.userAgent;
+	var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+	if(!isiOS)
+	{
+        document.writeln('<link rel="stylesheet" type="text/css" href="ucss/router.css"/>');
+	}
+	else
+	{
+		document.writeln('<link rel="stylesheet" type="text/css" href="ucss/router_p.css"/>');
+	}
+</script>
+</head>
+<body>	
+	<meta http-equiv="Refresh" content="900">
+<div id='topframe' class='wholeline topframe'></div>
+<div class='clean'></div>
+<div class='wholeline ' id='menu2'></div>
+<div class='clean'></div>
+<div class='wholeline content_out'>
+<script>
+	if(!isiOS)
+	{
+        document.writeln("<div class='content_start'></div>");
+	}
+</script>
+<div class='content ddd'>
+	<table class='table2'>
+		<tr class='content_tr'>
+			<td class='content_tr_td'>
+				<form id='cfgForm' class='hidden'></form>
+						<table class="table_title1">
+							<tr>
+								<th colspan="5" class="table_title1_th"><font id="_L_st_deviceinfo_ethlink">有线连接设备</font></th>
+							</tr>
+							<tr>
+								<td class="table_title1_td wp30 center" style="display: none;"><font id="_L_st_deviceinfo_eth_fullpath">路径</font></td>
+								<td class="table_title1_td wp30 center"><font id="_L_st_deviceinfo_eth_devicename">设备名称</font></td>
+								<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_eth_ipaddr">IP地址</font></td>
+								<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_eth_mac">MAC</font></td>
+								<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_eth_time">在线时间</font></td>
+								<td class="table_title1_td wp10 center"><font id="_L_st_deviceinfo_eth_surfing">访问外网</font></td>
+							</tr>
+						</table>
+						<table class="table_devices" id="devices_eth">							
+						</table>
+
+
+						<table class="table_title1">
+							<tr>
+								<th colspan="5" class="table_title1_th"><font id="_L_st_deviceinfo_2g">2.4G 连接设备</font></th>
+							</tr>
+							<tr>
+								<td class="table_title1_td wp30 center" style="display: none;"><font id="_L_st_deviceinfo_2g_fullpath">路径</font></td>
+								<td class="table_title1_td wp30 center"><font id="_L_st_deviceinfo_2g_devicename">设备名称</font></td>
+								<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_2g_ipaddr">IP地址</font></td>
+								<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_2g_mac">MAC</font></td>
+								<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_2g_time">在线时间</font></td>
+								<td class="table_title1_td wp10 center"><font id="_L_st_deviceinfo_2g_surfing">访问外网</font></td>
+							</tr>
+						</table>
+						<table class="table_devices" id="devices_2g">
+						</table>
+
+
+						<table class="table_title1">
+							<tr>
+								<th colspan="5" class="table_title1_th"><font id="_L_st_deviceinfo_5g">5G 连接设备</font></th>
+							</tr>
+							<tr>
+								<td class="table_title1_td wp30 center" style="display: none;"><font id="_L_st_deviceinfo_5g_fullpath">路径</font></td>
+								<td class="table_title1_td wp30 center"><font id="_L_st_deviceinfo_5g_devicename">设备名称</font></td>
+								<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_5g_ipaddr">IP地址</font></td>
+								<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_5g_mac">MAC</font></td>
+								<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_5g_time">在线时间</font></td>
+								<td class="table_title1_td wp10 center"><font id="_L_st_deviceinfo_5g_surfing">访问外网</font></td>
+							</tr>
+						</table>
+						<table class="table_devices" id="devices_5g">
+						</table>
+<meta http-equiv="Refresh" content="900">
+			</td></tr></table></div>
+<script>
+	if(!isiOS)
+	{
+        document.writeln("<div class='content_end'></div>");
+	}
+</script>
+</div>
+<div class='clean'></div>
+<div id='footer' class='wholeline '></div>
+<meta http-equiv="Refresh" content="900">
+<script language="javascript" src="ujs/lang_zh_CT.js"></script>
+<script src="ujs/router.js"></script>
+<script type="text/javascript">
+	<!--
+	datas = {
+        "HostsList":[<%ejGetOther(fileInfo, -m, -p, Device.Hosts.Host.{i}., -a, --JSON)%>],
+    	"cpuInfo" : ["<%ejGetOther(hostlinktime)%>"],
+        "EthernetInterfaceStats":[<%ejGetOther(fileInfo, -m, -p, Device.Ethernet.Interface.{i}.Stats., -k,BytesSent,-k,BytesReceived, --JSON)%>],
+	    "WlanRepeater" : [<%ejGetOther(fileInfo, -m, -p, Device.WiFi.RePeater.,-a,--JSON)%>],
+	    "GetHostDownUpData" : ["<%ejGetOther(getHostDownUpData)%>"],
+    	"WlanChan":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.Radio.{i}.,
+		-k,AutoChannelSupported, -k,AutoChannelEnable,
+        -k,SupportedChannelBandwidth, -k,TransmitPower,
+        -k,Channel, -k,Name,
+        -k,X_BROADCOM_COM_WlObssCoex,-k,Enable,
+        --JSON)%>]
+	}
+	//-->
+</script>
+<script type="text/javascript" src="./ujs/st_devicesinfo.js"></script>
+</body>
+</html>

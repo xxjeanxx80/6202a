@@ -1,0 +1,13 @@
+{
+    "HostsList":[<%ejGetOther(fileInfo, -m, -p, Device.Hosts.Host.{i}., -a, --JSON)%>],
+    "cpuInfo" : ["<%ejGetOther(hostlinktime)%>"],
+    "EthernetInterfaceStats":[<%ejGetOther(fileInfo, -m, -p, Device.Ethernet.Interface.{i}.Stats., -k,BytesSent,-k,BytesReceived, --JSON)%>],
+    "WlanRepeater" : [<%ejGetOther(fileInfo, -m, -p, Device.WiFi.RePeater.,-a,--JSON)%>],
+    "GetHostDownUpData" : ["<%ejGetOther(getHostDownUpData)%>"],
+    "WlanChan":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.Radio.{i}.,
+    -k,AutoChannelSupported, -k,AutoChannelEnable,
+    -k,SupportedChannelBandwidth, -k,TransmitPower,
+    -k,Channel, -k,Name,
+    -k,X_BROADCOM_COM_WlObssCoex,-k,Enable,
+    --JSON)%>]
+}

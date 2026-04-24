@@ -1,0 +1,646 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>
+<!------- content start --------->
+<form id='cfgForm' class='hidden'></form>
+<div class="content">
+    <div class="Simple_title1"><p class="Simple_config" id="_L_Rapid_tip1">当前为快速配置模式</p><input type="button"  class="skipWzd" value="高级模式 >"  onclick="Advancedmode()" id="_L_Rapid_Ad_btn" ></div>
+    <div class="wzdConTitleDesdec">
+        <p id="_L_Table_base3_1_table" class="deviceinfotab">设备型号: </p><p id="ModelNameval" class="deviceinfotab" style="margin-right: 30px"></p>
+        <p class="deviceinfotab">上电时间:</p><p class="deviceinfotab" id="Uptimeval"></p>
+        <a href="logout.htm" id="_L_banner_exit" style="float: right;font-size: 14px;font-weight: 700;color: #00CEED;text-decoration:underline;margin-right: 50px;">退出</a>
+    </div>
+    <table class="table3 border_top  mt80  pt80">
+        <tr>
+            <td  class="table3_tr2_td1 " style="visibility: hidden;">
+                <form id="form_internet">
+                    <table  class="table3">
+                        <tr>
+                            <th class="table_title1_th2 wp40" style="color: #00CEED">上网方式</th>
+                            <th class="table_title1_td t_left">
+                            </th>
+                        </tr>
+                        <tr id='div_wanList'>
+                            <td class="table_title1_td ">新建连接:</td>
+                            <td class="t_left">
+                                <select name='wanList' id='WanConnectName_select' onchange='wanConnChanged(this.value)'>
+                                    <option value='0'>新建连接</option>
+                                </select>&nbsp;
+                            </td>
+                        </tr>
+                        <tr id='div_Enable' style='display:none'>
+                            <td class="table_title1_td ">使能</td>
+                            <td class="t_left"><input id="Enablewan" type='checkbox' name='Enable'></td>
+                        </tr>
+
+                        <tr id='div_ConnectionType'>
+                            <td class="table_title1_td " id='_L_div_ConnectionType_mode'>连接模式</td>
+                            <td class="t_left">
+                                <select name='ConnectionType' id='WanConnectMode_select' onchange='control_elementsType(this.selectedIndex)'>
+                                    <option value='PPPoE_Bridged' id='_L_WanConnectMode_select_bridge'>桥接</option>
+                                    <option value='IP_Routed' id='_L_WanConnectMode_select_route'>路由</option>
+                                    <option value='wl_relay' id='_L_WanConnectMode_select_wlrelay'>无线中继</option>
+                                </select>
+                            </td>
+                        </tr>
+
+                        <!--											<form id='form_wlrelay' method='post' action='wlrelay.htm'>-->
+                        <tr id="WlanEnable">
+                            <td class="table_title1_td" id='_L_wlrelay_enable'>启用中继：</td>
+                            <td class="t_left"><input id='WlanEnable_checkbox' type='checkbox' size='4' name='Enablewlrelay' value='ON' />&nbsp;</td>
+                            <td class='t_left'><input id='_L_ScanSsid_button' name='ScanSsid_button' type='button' onClick='Escanresults()' value='搜索WiFi'></td>
+                        </tr>
+                        <tr id='wifi_Relay_band'>
+                            <td class="table_title1_td" id="_L_wlrelay_connect_band">频段：</td>
+                            <td class="t_left">
+                                <select name='WlanConnectBand' id='WlanConnectBand' onchange='bandTypeChange(this.selectedIndex)'>
+                                    <option value='2gselect' id='_L_WlanConnectBand_select_2gselect'>2.4G</option>
+                                    <option value='5gselect' id='_L_WlanConnectBand_select_5gselect'>5G</option>
+                                    <option value='25gselect' id='_L_WlanConnectBand_select_25gselect'>2.4G/5G</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr id='wifi_Relay_Status'>
+                            <td class="table_title1_td" id="_L_wlrelay_connect_status">连接状态：</td>
+                            <td class='t_left'><span id="WlanConnectStatus" name="WlanConnectStatus"></span></td>
+                        </tr>
+                        <tr id="wifi_Relay_Ssid">
+                            <td class="table_title1_td" id="_L_wlrelay_conn_name">连接名称：</td>
+                            <td class='t_left'><span id="WlanConnectSsid" name="WlanConnectSsid"></span></td>
+                        </tr>
+                        <tr id="wifi_Relay_Ssid2gNmae" style="display:none">
+                            <td class="table_title1_td" id="_L_wlrelay_ssid2g_name">2.4G无线名称：</td>
+                            <td class='t_left'><input id="Wlan_Ssid2gname"  size="30" name="Ssid2gName" value="" /></td>
+                        </tr>
+                        <tr id="wifi_Relay_Ssid2gPwd" style="display:none">
+                            <td class="table_title1_td" id="_L_wlrelay2g_key">2.4G无线密码：</td>
+                            <td class='t_left'><input id="Wlan_Ssid2gpwd"  size="30" name="Ssid2gPwd" value="" /></td>
+                        </tr>
+                        <tr id="wifi_Relay_Ssid5gNmae" style="display:none">
+                            <td class="table_title1_td" id="_L_wlrelay_ssid5g_name">5G无线名称：</td>
+                            <td class='t_left'><input id="Wlan_Ssid5gname"  size="30" name="Ssid5gName" value="" /></td>
+                        </tr>
+                        <tr id="wifi_Relay_Ssid5gPwd" style="display:none">
+                            <td class="table_title1_td" id="_L_wlrelay5g_key">5G无线密码：</td>
+                            <td class='t_left'><input id="Wlan_Ssid5gpwd"  size="30" name="Ssid5gPwd" value="" /></td>
+                        </tr>
+                        <tr id="NW_Basic_Button" class="main_button" >
+                            <!--												<td class='t_left'><input id="_L_wlrelay_Del_button" type="button" onClick="Del_RePeater()" value="删除"></td>-->
+                            <td class='t_left'><input id="_L_wlrelay_Save_button" type="button" onClick="btnApply('wlcfg.wl')" value="确定"></td>
+                        </tr>
+
+                        <tr id="wifi_Relay_time" style="display:none">
+                            <td class="table_title1_td"><span id="_L_wlrelay_show">请等待，搜索wifi中…</span></td>
+                        </tr>
+
+                        <tr id='div_ConnectionMode'>
+                            <td class="table_title1_td " id='_L_div_ConnectionMode_mode'>封装类型</td>
+                            <td class="t_left">
+                                <select name='ConnectionMode' id='WanAddress_select' onchange='control_elements(this.name)'>
+                                    <option value='IPoE'>自动获取IP(DHCP)</option>
+                                    <option value='PPPoE'>宽带账号上网(PPPoE)</option>
+                                </select>&nbsp;
+                            </td>
+                        </tr>
+
+
+                        <tr id='div_X_CU_ServiceList'>
+                            <input type='hidden' name='X_CU_ServiceList' id='WanServiceList_select' value='INTERNET'>
+                        </tr>
+
+
+                        <tr id='div_X_IPMode'>
+                            <td class="table_title1_td " id='_L_div_X_IPMode_mode'>IP模式</td>
+                            <td class="t_left">
+                                <select name='X_IPMode' id='WanIP_Mode_select' onchange='control_elements(this.name)'>
+                                    <option value='1'>IPv4</option>
+                                    <option value='2'>IPv6</option>
+                                    <option value='3'>IPv4&IPv6</option>
+                                </select>
+                            </td>
+                        </tr>
+
+                        <div id='div_pppinfo'>
+                            <tr id='div_Username'>
+                                <td class="table_title1_td " id='_L_div_pppinfo_username'>宽带账号</td>
+                                <td class="t_left"><input type='input' name='Username' id='WanUserName_text' maxlength='256'>&nbsp;</td>
+                            </tr>
+                            <tr id='div_Password'>
+                                <td class="table_title1_td " id='_L_div_pppinfo_password'>宽带密码</td>
+                                <td class="t_left"><input type='password' name='Password' id='WanPassword_text' maxlength='256'>&nbsp;</td>
+                            </tr>
+                        </div>
+
+                        <tr id='div_X_CU_LanInterface__DHCPEnable' style='display:none'>
+                            <td class="table_title1_td " id='_L_div_X_CU_LanInterface_DHCPEnable_enable'>启用DHCP Server</td>
+                            <td class="t_left"><input type='checkbox' name='X_CU_LanInterface__DHCPEnable'>&nbsp;</td>
+                        </tr>
+
+                        <tr id='div_ipv4_info'>
+                            <td class="table_title1_td " style='font-size:14px;' id='_L_div_ipv4_info_info'><b>IPv4信息</b></font></td>
+                        </tr>
+                        <!-- ipv4_info end -->
+
+                        <!-- ipv4_route begin -->
+                        <div id='div_ipv4_route' style='display:none'>
+                            <tr id='div_NATEnabled' style='display:none'>
+                                <td class="table_title1_td ">NAT</td>
+                                <td class="t_left"><input type='checkbox' name='NATEnabled'>&nbsp;</td>
+                            </tr>
+                            <tr id='div_X_BROADCOM_COM_FullconeNATEnabled' style='display:none'>
+                                <td class="table_title1_td ">Full Cone NAT</td>
+                                <td class="t_left"><input type='checkbox' name='X_BROADCOM_COM_FullconeNATEnabled'>&nbsp;</td>
+                            </tr>
+                        </div>
+                        <!-- ipv4_route end -->
+
+                        <!-- IPv4_AddressingType begin -->
+                        <tr id='div_IPv4_AddressingType'>
+                            <td class="table_title1_td " id='_L_div_IPv4_AddressingType_type'>地址获取方式</td>
+                            <td class="t_left"><select name='AddressingType' id='WanIPv4Address_select' onchange='control_elements(this.name)'>
+                                <option value='DHCP'>DHCP</option>
+                                <option value='Static'>手动输入IP(静态IP)</option>
+                            </select>&nbsp;</td>
+                        </tr>
+                        <!-- IPv4_AddressingType end -->
+
+                        <!-- ipv4_static begin -->
+                        <div id='div_static_ipv4'>
+                            <tr id='div_IPWanInterface'>
+                                <td class="table_title1_td " id='_L_div_IPWan_Interface'>WAN口</td>
+                                <td class="t_left"><select name='IPWanInterface' id='IPWanInterface_select'>
+                                    <option value='general'>自适应</option>
+                                    <option value='eth0'>WAN</option>
+                                    <option value='eth1'>LAN 1</option>
+                                    <option value='eth2'>LAN 2</option>
+                                    <option value='eth3'>LAN 3</option>
+                                    <option value='eth4'>LAN 4</option>
+                                </select>&nbsp;</td>
+                            </tr>
+                            <tr id='div_IPAddress'>
+                                <td class="table_title1_td " id='_L_div_IPAddress_addr'>IP地址</td>
+                                <td class="t_left"><input type='text' name='IPAddress' id='WanIPAddress_text' maxlength='15'>&nbsp;</td>
+                            </tr>
+                            <tr id='div_SubnetMask'>
+                                <td class="table_title1_td " id='_L_div_SubnetMask_mask'>网络掩码</td>
+                                <td class="t_left"><input type='text' name='SubnetMask' id='WanSubmask_text' maxlength='15'>&nbsp;</td>
+                            </tr>
+                            <tr id='div_GatewayIPAddress'>
+                                <td class="table_title1_td " id='_L_div_GatewayIPAddress_gateway'>默认网关</td>
+                                <td class="t_left"><input type='text' name='GatewayIPAddress' id='WanGateway_text' maxlength='15'>&nbsp;</td>
+                            </tr>
+                            <tr id='div_DNSServers_pri'>
+                                <td class="table_title1_td " id='_L_div_DNSServers_pri_dns'>首选DNS</td>
+                                <td class="t_left"><input type='text' name='DNSServers_pri' id='WanPri_DNS_text' maxlength='15'>&nbsp;</td>
+                            </tr>
+                            <tr id='div_DNSServers_sec'>
+                                <td class="table_title1_td " id='_L_div_DNSServers_sec_dns'>备选DNS</td>
+                                <td class="t_left"><input type='text' name='DNSServers_sec' id='WanSec_DNS_text' maxlength='15'>&nbsp;</td>
+                            </tr>
+                        </div>
+
+                        <!-- ipv4_static end -->
+
+                        <!-- ipv6_info begin -->
+                        <tr>
+                            <td class="table_title1_td " style='font-size:14px;' id="_L_ipv6_info"><b>IPv6信息</b></td>
+                        </tr>
+                        <!-- ipv6_info end -->
+
+                        <!-- ipv6_route begin -->
+                        <div id='div_ipv6_route'>
+                            <tr id='div_X_CU_IPv6IPAddressOrigin'>
+                                <td class="table_title1_td " id='_L_div_X_CU_IPv6IPAddressOrigin_type'>获取地址方式</td>
+                                <td class="t_left"><select name='X_CU_IPv6IPAddressOrigin' id='WanIPv6Address_select' onchange='control_elements(this.name)'>
+                                    <option value='AutoConfigured'>自动配置(SLAAC)</option>
+                                    <option value='DHCPv6'>DHCPv6</option>
+                                    <option value='Static'>手动输入IP(静态IP)</option>
+                                </select>&nbsp;
+                                </td>
+                            </tr>
+                            <tr id='div_X_CU_IPv6PrefixOrigin'>
+                                <td class="table_title1_td " id='_L_div_X_CU_IPv6PrefixOrigin_type'>获取前缀方式</td>
+                                <td class="t_left"><select name='X_CU_IPv6PrefixOrigin' id='WanPrefix_select' onchange='control_elements(this.name)'>
+                                    <option value='PrefixDelegation'>DHCP-v6</option>
+                                    <!--																		    <option value='Static'>Static</option>-->
+                                </select>
+                                </td>
+                            </tr>
+                        </div>
+                        <!-- ipv6_static begin -->
+                        <div id='div_static_ipv6'>
+                            <tr id='div_X_CU_IPv6IPAddress'>
+                                <td class="table_title1_td " id='_L_div_X_CU_IPv6IPAddress_addr'>IPv6地址</td>
+                                <td class="t_left"><input type='text' size='40' name='X_CU_IPv6IPAddress' id='WanIPv6Address_text' maxlength='40'>&nbsp;</td>
+                            </tr>
+                            <tr id='div_X_CU_DefaultIPv6Gateway'>
+                                <td class="table_title1_td " id='_L_div_X_CU_DefaultIPv6Gateway_gateway'>默认IPv6网关</td>
+                                <td class="t_left"><input type='text' size='40' name='X_CU_DefaultIPv6Gateway' id='WanIPv6_Gateway_text' maxlength='40'>&nbsp;</td>
+                            </tr>
+                            <tr id='div_X_CU_IPv6DNSServers_Mode' style='display:none'>
+                                <td class="table_title1_td " id='_L_div_X_CU_IPv6DNSServers_Mode_type'>DNS获取方式</td>
+                                <td class="t_left"><select name='WanIPv6DNS_Mode' id='WanIPv6DNS_select' onchange='control_elements(this.name)'>
+                                    <option value='Static'>Static</option>
+                                </select>&nbsp;
+                                </td>
+                            </tr>
+                            <tr id='div_X_CU_IPv6DNSServers_pri'>
+                                <td class="table_title1_td " id='_L_div_X_CU_IPv6DNSServers_pri_dns'>首选IPv6 DNS</td>
+                                <td class="t_left"><input type='text' size='40' name='X_CU_IPv6DNSServers_pri' id='WanIPv6Pri_DNS_text' maxlength='40'>&nbsp;</td>
+                            </tr>
+                            <tr id='div_X_CU_IPv6DNSServers_sec'>
+                                <td class="table_title1_td " id='_L_div_X_CU_IPv6DNSServers_sec_dns'>备选IPv6 DNS</td>
+                                <td class="t_left"><input type='text' size='40' name='X_CU_IPv6DNSServers_sec' id='WanIPv6Sec_DNS_text' maxlength='40'>&nbsp;</td>
+                            </tr>
+                        </div>
+                        <!-- ipv6_static end -->
+                        <table  class="table3" class="table_title1_td ">
+                            <td colspan=2  class="t_center">
+                                <input type="button" id="submitwancfg" class="button2" value="应用">
+                                <!--												<input type="button" id="cancelwancfg" class="button2 ml30" value="取消">-->
+                            </td>
+                        </table>
+                        <table class="table3" cellpadding='2' cellspacing='0' style="display: none">
+                            <tr id="wifi_Relay_Ssids">
+                                <td class="table_title1_td" id="_L_wlrelay_ssids_id">序列号</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids_name">无线网络名称</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids_channel">信道</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids_snr">SNR</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids_mac">MAC地址</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids_authmode">安全模式</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids_connect">连接</td>
+                            </tr>
+                        </table>
+                        <table class="table3" border='1' cellpadding='2' cellspacing='0'  id="wifiRelayTable" style="display: none">
+                        </table>
+                        <table class="table3" cellpadding='2' cellspacing='0' style="display: none">
+                            <tr id="wifi_Relay_Ssids5g">
+                                <td class="table_title1_td" id="_L_wlrelay_ssids5g_id">序列号</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids5g_name">无线网络名称</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids5g_channel">信道</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids5g_snr">SNR</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids5g_mac">MAC地址</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids5g_authmode">安全模式</td>
+                                <td class="table_title1_td" id="_L_wlrelay_ssids5g_connect">连接</td>
+                            </tr>
+                        </table>
+                        <table  class="table3" border='1' cellpadding='2' cellspacing='0'  id="wifiRelay5gTable" style="display: none">
+                        </table>
+                    </table>
+                </form>
+
+                <table class="table3 dualfclose border_top pt80 mt80 " id="singleset">
+                    <tr>
+                        <td class="table3_tr2_td1 border_right">
+                            <table class="table3">
+                                <tr>
+                                    <th  class="table_title1_th2" style="color: #00CEED">2.4G WiFi</th>
+                                    <th>
+                                        <ul class="Switch right">
+                                            <li>
+                                                <input type="checkbox" name="enable2g" id="enable2g"  />
+                                                <label for="enable2g"><em></em></label>
+                                            </li>
+                                        </ul>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td wp30">2.4G 无线名称</td>
+                                    <td><input type="text" AUTOCOMPLETE="off" id="ssid1" class="input_text1"></td>
+                                </tr>
+                                <tr class="pw_2g">
+                                    <td class="table_title1_td"><font class="pw_2g">密码</font></td>
+                                    <td>
+                                        <div class="pw_2g">
+                                            <div class="password" id="password2gshow">
+                                                <input type="password" id="password2g" class="input_text1">
+                                                <img src="uimage/close-eye.png" id="showpassword" for="#password5sg">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td">信道</td>
+                                    <td>
+                                        <select class="select1" id="channel2g" name="channel_2g">
+                                        </select>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td class="table3_tr2_td1">
+                            <table  class="table3">
+                                <tr>
+                                    <th  class="table_title1_th2" style="color: #00CEED">5G WiFi</th>
+                                    <th>
+                                        <ul class="Switch right">
+                                            <li>
+                                                <input type="checkbox" name="enable5g" id="enable5g"  />
+                                                <label for="enable5g"><em></em></label>
+                                            </li>
+                                        </ul>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td wp30">5G 无线名称</td>
+                                    <td><input type="text" AUTOCOMPLETE="off" id="ssid5" class="input_text1"></td>
+                                </tr>
+                                <tr class="pw_5g">
+                                    <td class="table_title1_td"><font class="pw_5g">密码</font></td>
+                                    <td>
+                                        <div class="pw_5g">
+                                            <div class="password" id="password5gshow">
+                                                <input type="password" id="password5g" class="input_text1">
+                                                <img src="uimage/close-eye.png" id="showpassword5g" for="#password5sg">
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td">信道</td>
+                                    <td>
+                                        <select class="select1" id="channel5g"></select>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <table class="table1">
+                    <tr><td class="center">
+                        <input id="saveValues" type="button" class="button2" value="保存" href="#configuring">
+                    </td></tr>
+                </table>
+                <table class="table3 border_top pt80 mt80" >
+                    <tr>
+                        <td class="table3_tr2_td1">
+                            <table class="table3">
+                                <tr>
+                                    <th class="table_title1_th2 wp30" style="color: #00CEED">局域网IP</th>
+                                    <th></th>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td">IP 地址</td>
+                                    <td class="table_title1_td"><input type="text" id="lanIpAddress" class="input_text1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td">子网掩码</td>
+                                    <td class="table_title1_td"><input type="text" id="lanMask" class="input_text1"></td>
+                                </tr>
+                                <tr>
+                                    <th class="table_title1_th2 wp30">启用DHCP</th>
+                                    <th>
+                                        <ul class="Switch left">
+                                            <li>
+                                                <input type="checkbox" name="enableDHCP" id="enableDHCP" />
+                                                <label for="enableDHCP"><em></em></label>
+                                            </li>
+                                        </ul>
+                                    </th>
+                                </tr>
+                                <tr class="dhcpcfg" >
+                                    <td class="table_title1_td">起始</td>
+                                    <td class="table_title1_td"><input type="text" id="dhcpstart" class="input_text1"></td>
+                                </tr>
+                                <tr class="dhcpcfg">
+                                    <td  class="table_title1_td">结束</td>
+                                    <td class="table_title1_td"><input type="text" id="dhcpend" class="input_text1"></td>
+                                </tr>
+                                <tr class="dhcpcfg">
+                                    <td class="table_title1_td">子网掩码</td>
+                                    <td class="table_title1_td"><input type="text" id="dhcpMask" class="input_text1"></td>
+                                </tr>
+                                <tr class="dhcpcfg">
+                                    <td class="table_title1_td">DNS服务器</td>
+                                    <td class="table_title1_td"><input type="text" id="dhcpDnsServer" class="input_text1"></td>
+                                </tr>
+                                <tr class="dhcpcfg">
+                                    <td class="table_title1_td">租约时间</td>
+                                    <!--<td class="table_title1_td"><input type="text" id="dhcpLeaseTime" class="input_text1"></td>-->
+                                    <td><select class="select1" id="dhcpLeaseTime"  name="dhcpLeaseTime" onChange="setdhcpLease(dhcpLeaseTime.value)">
+                                        <option value="minute">一分</option>
+                                        <option value="hour">一小时</option>
+                                        <option value="day">一天</option>
+                                        <option value="week">一周</option>
+                                    </select></td>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td t_center pt80" colspan=2><input type="button" id="saveLan4" class="button2" value="保存"></td>
+                                </tr>
+                            </table>
+                        </td>
+                        <!--<td valign="top">-->
+                        <!--<table class="table3">-->
+                        <!--<tr>-->
+                        <!--<th class="table_title1_th2 wp30" style="color: #00CEED">网络状态</th>-->
+                        <!--<th></th>-->
+                        <!--</tr>-->
+                        <!--<tr>-->
+                        <!--<td colspan="1" class="table_title1_td wp20 pl60"><font id="_L_st_networkinfo_ipaddr">IP地址:</font></td>-->
+                        <!--<td colspan="3" class="table_title1_td"><font id="ipaddr"></font></td>-->
+                        <!--</tr>-->
+                        <!--<tr>-->
+                        <!--<td colspan="1" class="table_title1_td wp20 pl60"><font id="_L_st_networkinfo_gwaddr">网关地址:</font></td>-->
+                        <!--<td colspan="3" class="table_title1_td"><font id="gwaddr"></font></td>-->
+                        <!--</tr>-->
+                        <!--<tr>-->
+                        <!--<td colspan="1" class="table_title1_td wp20 pl60"><font id="_L_st_networkinfo_dns">DNS:</font></td>-->
+                        <!--<td colspan="3" class="table_title1_td"><font id="dns"></font></td>-->
+                        <!--</tr>-->
+                        <!--</table>-->
+                        <!--</td>-->
+                    </tr>
+
+                </table>
+                <table class="table3 pt80 mt80 border_top">
+                    <tr>
+                        <td class="table3_tr2_td1 border_right">
+                            <table class="table3">
+                                <tr>
+                                    <th class="table_title1_th2 wp30" style="color: #00CEED">恢复出厂设置</th>
+                                    <th>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td">&nbsp;</td>
+                                    <td class="table_title1_td"></td>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td t_center" colspan=2>
+                                        <input type="button" id="factory_reset" class="button7_gray widthcenter" value="立即恢复">
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td class="table3_tr2_td1">
+                            <table class="table3">
+                                <tr>
+                                    <th class="table_title1_th2 wp30" style="color: #00CEED">重启</th>
+                                    <th>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td">&nbsp;</td>
+                                    <td class="table_title1_td"></td>
+                                </tr>
+                                <tr>
+                                    <td class="table_title1_td t_center" colspan=2>
+                                        <input type="button" id="b_reboot" class="button7_gray widthcenter" value="重启">
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <!--<table class="table3 pt80 mt80 border_top">-->
+                <!--<tr>-->
+                <!--<th colspan="5" class="table_title1_th"><font id="_L_st_deviceinfo_ethlink1" style="color: #00CEED">下挂设备</font></th>-->
+                <!--</tr>-->
+                <!--<tr>-->
+                <!--<td class="table_title1_td wp30 center"><font id="_L_st_deviceinfo_eth_mac1">设备MAC</font></td>-->
+                <!--<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_eth_ipaddr1">IP地址</font></td>-->
+                <!--&lt;!&ndash;<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_eth_con">连接方式</font></td>&ndash;&gt;-->
+                <!--<td class="table_title1_td wp30 center"><font id="_L_st_deviceinfo_eth_port1">所在接口</font></td>-->
+                <!--</tr>-->
+                <!--</table>-->
+                <!--<table class="table_devices" id="devices_eth">-->
+                <!--</table>-->
+                <!--<table class="table3 pt80 mt80 border_top">-->
+                <!--<tr>-->
+                <!--<th colspan="5" class="table_title1_th"><font id="_L_st_deviceinfo_eth" style="color: #00CEED">以太网接口状态信息</font></th>-->
+                <!--</tr>-->
+                <!--<tr>-->
+                <!--<td class="table_title1_td wp30 center"><font id="_L_st_deviceinfo_eth_port">端口号</font></td>-->
+                <!--<td class="table_title1_td wp30 center"><font id="_L_st_deviceinfo_eth_mode">模式</font></td>-->
+                <!--<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_eth_speed">速率</font></td>-->
+                <!--<td class="table_title1_td wp20 center"><font id="_L_st_deviceinfo_eth_connect">连接</font></td>-->
+                <!--</tr>-->
+                <!--</table>-->
+                <!--<table class="table_devices" id="devices_eth1">-->
+                <table id="WlanMeshStatus" class="table3 border_top pt80 mt80" >
+                    <tr class="table_title1_td pt80  ">
+                        <td class="table_title1_th2 wp30" style="color: #00CEED">MESH</td>
+                        <td style="display: none;">
+                            <ul class="Switch right mr30">
+                                <li>
+                                    <input type="checkbox" name="meshenable" id="meshenable" onclick='change_meshenable(this)'/>
+                                    <label for="meshenable"><em></em></label>
+                                </li>
+                            </ul>
+                        </td>                       
+                    </tr>
+                    <!--<tr class="table_title1_td border_top pt80 t_gray">-->
+                        <!--<td class="wp40" colspan=2>设置无线Mesh的基本功能，设置后需要通过WPS按键实现Mesh组网。关闭Mesh功能,请恢复出厂配置</td>-->
+                    <!--</tr>-->
+                    <tr class="table_title1_td pt80  " id='meshstatus'>
+                        <td class="wp30"><font id="_L_mesh_status">组网状态:</font></td>
+                        <td class="table_title1_td"><font id="meshstatusl"></font></td>
+                    </tr>
+                    <!--<tr class="table_title1_td pt80  " id='meshtype'>-->
+                        <!--<td id="_L_mesh_type_labe" class="wp30">组网方式：</td>-->
+                        <!--<td>-->
+                            <!--<select class="select1" id="_L_mesh_type_label">-->
+                                <!--<option value="0" >无线组网</option>-->
+                                <!--<option value="1" >有线组网</option>-->
+                            <!--</select>-->
+                        <!--</td>-->
+                    <!--</tr>-->
+                    <tr class="table_title1_td pt80  " id='wifissidrole'>
+                        <td id="_L_mesh_role_label" class="wp30">当前角色：</td>
+                        <td>
+                            <select class="select1" id="_L_mesh_role_label1" onchange='change_meshrole(this.value)'>
+                                <option value="3" >主AP</option>
+                                <option value="2" >从AP</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <!--<tr class="table_title1_td pt80  " id='wifissidname'>-->
+                        <!--<td class="table_title1_td wp30">front haul SSID name</td>-->
+                        <!--<td><input type="text" id="ssidname" class="input_text1"></td>-->
+                    <!--</tr>-->
+                    <!--<tr class="table_title1_td pt80  " id='wifissidpassword'>-->
+                        <!--<td class="table_title1_td wp30">front haul SSID password</td>-->
+                        <!--<td><input type="text" id="ssidpassword" class="input_text1"></td>-->
+                    <!--</tr>-->
+                    <!--<tr class="table_title1_td pt80  " id='wifibackssidname'>-->
+                        <!--<td class="table_title1_td wp30">back haul SSID name</td>-->
+                        <!--<td><input type="text" id="ssidbackname" class="input_text1"></td>-->
+                    <!--</tr>-->
+                    <!--<tr class="table_title1_td pt80  " id='wifibackssidpassword'>-->
+                        <!--<td class="table_title1_td wp30">back haul SSID password</td>-->
+                        <!--<td><input type="text" id="ssidbackpassword" class="input_text1"></td>-->
+                    <!--</tr>-->
+                    <!--<tr>-->
+                        <!--<td colspan=2 class="t_center" ><input type="button" id="saveMeshCfg" class="button2" value="保存"></td>-->
+                    <!--</tr>-->
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>
+<!------------content end-------------->
+<!--<meta http-equiv="Refresh" content="900">
+			</td></tr></table></div>
+		<div class='content_end'></div>
+</div>
+<div class='clean'></div>
+<div id='footer' class='wholeline '></div>-->
+<meta http-equiv="Refresh" content="900">
+<script language="javascript" src="ujs/lang_zh_CT.js"></script>
+<script src="ujs/router.js"></script>
+<script type="text/javascript" src="./ujs/Rapid.js"></script>
+<!-----------popup start--------------->
+<!--<a id="go" rel="leanModal" class="hidden"  name="configuring" href="#configuring"></a>-->
+<!--<div id="configuring" class="dialog" >-->
+    <!--<table class="dialogbox" >-->
+        <!--<tr><th id="configuringa" class="t_center border_bottom dialog_th">设置中</th></tr>-->
+        <!--&lt;!&ndash;<tr><td class="t_center dialog_td"><img src="uimage/processing.png" class="processing"></td></tr>&ndash;&gt;-->
+    <!--</table>-->
+<!--</div>-->
+<a id="notice_disconnect" rel="leanModal" class="hidden" name="d_notice1" href="#d_notice1"></a>
+<div id="d_notice1" class="dialog" >
+    <table class="dialogbox" >
+        <tr><td colspan=2  class="t_center border_bottom dialog_th">提示信息</td></tr>
+        <tr><td colspan=2 class="t_center dialog_td ">该操作将重启Wi-Fi，并导致Wi-Fi下所有设备暂时失去连接，是否确认修改?</td></tr>
+        <tr>
+            <td class="center"><input id="commit" type="button" class="button2" value="确认" ></td>
+            <td class="center"><input id="cancel" type="button" class="button2" value="取消" ></td>
+        </tr>
+    </table>
+</div>
+<a id="a_restore_info" rel="leanModal" class="hidden"  name="d_restore_info" href="#d_restore_info"></a>
+<div id="d_restore_info" class="dialog" >
+    <table class="dialogbox" >
+        <tr><th class="t_center border_bottom dialog_th" colspan=2>恢复配置</th></tr>
+        <tr><td class="t_center dialog_td pl60 pr60 f20"  colspan=2>
+            确定要恢复到出厂配置?
+        </td></tr>
+        <tr><td class="t_center dialog_td"  colspan=2>&nbsp;</td></tr>
+        <tr><td class="t_center dialog_td"  colspan=2>
+            <input type="button" id="do_restore_cfg"  class="button7" value="立即恢复">
+        </td></tr>
+    </table>
+</div>
+<a id="a_update_cfg_notice" rel="leanModal" class="hidden"  name="d_update_cfg_notice" href="#d_update_cfg_notice"></a>
+<div id="d_update_cfg_notice" class="dialog" >							
+	<table class="dialogbox" >
+		<tr><th class="t_center border_bottom dialog_th" colspan=2>恢复配置</th></tr>
+		<tr><td class="t_left dialog_td pl60 pr60 f20 " id="restore_status" colspan=2>
+		路由器正在恢复中，请不要断电，请等待。。。
+		</td></tr>			
+		<tr><td class="t_center dialog_td"  colspan=2>&nbsp;</td></tr>			
+	</table>
+</div>
+<a id="a_rebootCf" rel="leanModal" class="hidden"  name="d_rebootCf" href="#d_rebootCf"></a>
+<div id="d_rebootCf" class="dialog" >
+    <table class="dialogbox" >
+        <tr><td class="t_center pl30 border_bottom dialog_td">重启</td></tr>
+        <tr><td class="t_center dialog_td">	&nbsp;</td></tr>'
+        <tr><td class="t_center "><font>确定要重新启动路由器?</font></td></tr>
+        <tr><td class="t_center dialog_td">	&nbsp;</td>	</tr>
+        <tr><td class="t_center "><input type="button" value="确认" id="doReboot" class="button2"></td>	</tr>
+    </table>
+</div>
+<!-----------popup end--------------->
+</body>
+</html>

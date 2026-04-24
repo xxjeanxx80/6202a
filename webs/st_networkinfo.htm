@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv='Pragma' content='no-cache'>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=0, user-scalable=no">
+<meta http-equiv="Refresh" content="900">
+<script>
+	var u = navigator.userAgent;
+	var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+	if(!isiOS)
+	{
+        document.writeln('<link rel="stylesheet" type="text/css" href="ucss/router.css"/>');
+	}
+	else
+	{
+		document.writeln('<link rel="stylesheet" type="text/css" href="ucss/router_p.css"/>');
+	}
+</script>
+</head>
+<body>	
+	<meta http-equiv="Refresh" content="900">
+<div id='topframe' class='wholeline topframe'></div>
+<div class='clean'></div>
+<div class='wholeline ' id='menu2'></div>
+<div class='clean'></div>
+<div class='wholeline content_out'>
+<script>
+	if(!isiOS)
+	{
+        document.writeln("<div class='content_start'></div>");
+	}
+</script>
+<div class='content ddd'>
+	<table class='table2'>
+		<tr class='content_tr'>
+			<td class='content_tr_td'>
+				<form id='cfgForm' class='hidden'></form>
+
+	<!------- content start --------->
+					<table class="table1">
+							<tr>
+								<td colspan="5" class="table3_tr1_td">
+									<table class="table_title1">
+										<tr>
+											<th colspan="4" class="table_title1_th"><font id="_L_st_networkinfo_netstatus">网络状态</font></th>
+										</tr>										
+									</table>
+								</td>							
+							</tr>
+							<tr>
+								<td colspan="1" class="table_title1_td wp20 pl60"><font id="_L_st_networkinfo_linktype">连接类型:</font></td>
+								<td colspan="3" class="table_title1_td"><font id="linktype"></font></td>
+							</tr>	
+							<tr id="ipaddr1"> 
+								<td colspan="1" class="table_title1_td wp20 pl60"><font id="_L_st_networkinfo_ipaddr">IP地址:</font></td>
+								<td colspan="3" class="table_title1_td"><font id="ipaddr"></font></td>
+							</tr>	
+							<tr id="gwaddr1"> 
+								<td colspan="1" class="table_title1_td wp20 pl60"><font id="_L_st_networkinfo_gwaddr">网关地址:</font></td>
+								<td colspan="3" class="table_title1_td"><font id="gwaddr"></font></td>
+							</tr>	
+							<tr id="dns1"> 
+								<td colspan="1" class="table_title1_td wp20 pl60"><font id="_L_st_networkinfo_dns">DNS:</font></td>
+								<td colspan="3" class="table_title1_td"><font id="dns"></font></td>
+							</tr>
+					</table>
+
+							<!--<tr>-->
+								<!--<td colspan="5" class="table3_tr1_td">-->
+									<!--<table class="table_title1">-->
+										<!--<tr>-->
+											<!--<th colspan="5" class="table_title1_th "><font id="_L_st_networkinfo_bandwidth">网络带宽</font></th>-->
+										<!--</tr>										-->
+									<!--</table>-->
+								<!--</td>							-->
+							<!--</tr>-->
+							<!--<tr>-->
+								<!--<td colspan="1" class="table_title1_td wp20 pl60"><font id="_L_st_networkinfo_downstrem">下载带宽:</font></td>-->
+								<!--<td colspan="1" class="table_title1_td wp20 pl60"><font id="st_networkinfo_downstrem_value">-</font></td>-->
+								<!--<td colspan="1" class="table_title1_td wp20 pl60"><font id="_L_st_networkinfo_upstream">上传带宽:</font></td>-->
+								<!--<td colspan="1" class="table_title1_td wp20 pl60"><font id="st_networkinfo_upstream_value">-</font></td>-->
+								<!--<td colspan="1" class="table_title1_td wp20">-->
+									<!--<input type="button" class="button_gray_200_40" id="_L_st_networkinfo_testbandwidth" value="点击进行测试" onclick="StartTest()">-->
+								<!--</td>-->
+							<!--</tr>	-->
+							<!--<tr>-->
+								<!--<td colspan="4" class="table_title1_td2" >&nbsp;</td>-->
+							<!--</tr>-->
+<!------------content end-------------->
+<meta http-equiv="Refresh" content="900">
+</td></tr></table></div>
+<script>
+	if(!isiOS)
+	{
+        document.writeln("<div class='content_end'></div>");
+	}
+</script>
+</div>
+<div class='clean'></div>
+<div id='footer' class='wholeline '></div>
+<meta http-equiv="Refresh" content="900">
+<script language="javascript" src="ujs/lang_zh_CT.js"></script>
+<script src="ujs/router.js"></script>
+<script type="text/javascript">
+	datas =
+{"ipv4AddressList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv4Address.{i}., -a, --JSON)%>],
+"routerIPv4ForwardingList":[<%ejGetOther(fileInfo, -m, -p, Device.Routing.Router.{i}.IPv4Forwarding.{i}., -a, --JSON)%>],
+"dnsClientList":[<%ejGetOther(fileInfo, -m, -p, Device.DNS.Client., -a, --JSON)%>],
+"wanInfo":[<%ejGetOther(fileInfo, -m, -p, Device.WanInfo.{i}., -a, --JSON)%>],
+"EthernetInterfaceStats":[<%ejGetOther(fileInfo, -m, -p, Device.Ethernet.Interface.{i}.Stats., -k,BytesSent,-k,BytesReceived, --JSON)%>],
+"GetHostDownUpData" : ["<%ejGetOther(getHostDownUpData)%>"],
+"WlanChan":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.Radio.{i}.,
+-k,AutoChannelSupported, -k,AutoChannelEnable,
+-k,SupportedChannelBandwidth, -k,TransmitPower,
+-k,Channel, -k,Name,
+-k,X_BROADCOM_COM_WlObssCoex,-k,Enable,
+--JSON)%>]
+	}
+</script>
+<script type="text/javascript" src="./ujs/st_networkinfo.js"></script>
+
+<a id="a_speedtest" rel="leanModal" class="hidden"  name="d_speedtest" href="#d_speedtest"></a>
+	<div id="d_speedtest" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="pl30 border_bottom dialog_th" colspan=2>网络速度</th></tr>
+			<tr class="dialog_td2">
+				<td colspan=2 class="t_center pl60 pr60 f20">&nbsp;</td>
+			</tr>	
+			<tr class="dialog_td2">
+				<td class="t_center f20">
+					<font>上传带宽</font>
+					<font id="upSpeed" class="pl30 f50 lh140 wp5">100.25</font>
+					<font id="upUnit">Mbps</font>
+				</td>
+				<td class="t_center f20">					
+					<font>下载带宽</font>
+					<font id="downSpeed"  class="f50 lh140 wp5">100.25</font>
+					<font id="downUnit">Mbps</font>
+				</td>
+			</tr>	
+			<tr class="dialog_td2">
+				<td colspan=2 class="t_center pl60 pr60 f20">&nbsp;</td>
+			</tr>
+			<tr><td class="t_center dialog_td"  colspan=2>
+				<input type="button" id="stop_speedtest" class="button_gray_200_40" value="完成">
+			</td></tr>	
+			<tr><td class="t_center dialog_td"  colspan=2>
+				<input type="button" id="re_speedtest" class="button8" value="重新测速">
+			</td></tr>
+		</table>
+	</div>
+
+</body>
+</html>

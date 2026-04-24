@@ -1,0 +1,14 @@
+--- # YAML format
+ignore: 1 # Delete this line and other comments below when adding a patch for the first time
+
+version: '5'
+release: '02'
+extraversion: '07_P1'
+
+platforms_in_use:
+# one row per platform starting with hiphen+space e.g. - 63138
+- to fill
+
+patches:
+# one row per patch starting with hiphen+space e.g.:
+- {csp: CSxx, ref: RNxx, chg: CLxx} # Comment if desired

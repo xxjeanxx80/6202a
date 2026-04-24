@@ -1,0 +1,18 @@
+{
+	"band2_4IntfName":"<%ejGetOther(band2_4IntfName)%>",
+	"devListStr":"<%ejGetOther(fileInfo, -f, /proc/net/br_fdb, -A, -S, "|")%>",
+	"devListStr1":"<%ejGetOther(fileInfo, -f, /proc/net/arp, -A, -S, "|")%>",
+	"dhcpnum":"<%ejGetOther(fileInfo, -m, -p, Device.Hosts.HostNumberOfEntries)%>",
+	"dhcpList":[<%ejGetOther(fileInfo, -m, -p, Device.Hosts.Host.{i}., -a, --JSON)%>],
+	"bridgePortList":[<%ejGetOther(fileInfo, -m, -p, Device.Bridging.Bridge.{i}.Port.{i}., -a, --JSON)%>],
+	"ipInterfaceList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}., -a, --JSON)%>],
+	"SSIDList":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.SSID.{i}., -a, --JSON)%>],
+	"AccessPointList":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.AccessPoint.{i}., -a, --JSON)%>],
+	"associatedDeviceList":[<%ejGetOther(fileInfo, -m, -p, Device.WiFi.AccessPoint.{i}.AssociatedDevice.{i}., -a, --JSON)%>],
+	"repeaterCfg":<%ejGetOther(fileInfo, -m, -p, Device.WiFi.RePeater., -a, --JSON)%>,
+	"wifimeshCfg":<%ejGetOther(fileInfo, -m, -p, Device.WiFi.WifiMesh., -a, --JSON)%>,
+	"staticAddressList":[<%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Server.Pool.1.StaticAddress.{i}., -a, --JSON)%>],
+	"dhcpCfg":<%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Server.Pool.1.,-k, Enable, -k, MinAddress, -k, MaxAddress, -k, SubnetMask, -k, LeaseTime,--JSON)%>
+
+}
+

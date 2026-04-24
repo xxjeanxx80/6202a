@@ -1,0 +1,18 @@
+{
+	"state": "<%ejGetOther(fileInfo, -f, /var/needUpgrade, -k, state,  -d, 0)%>",
+	"new_csver":"<%ejGetOther(fileInfo, -f, /var/needUpgrade, -k, csver,  -d, 0)%>",
+	"new_inver":"<%ejGetOther(fileInfo, -f, /var/needUpgrade, -k, inver,  -d, 0)%>",
+	"last_inver":"<%ejGetOther(fileInfo, -f, /var/needUpgrade, -k, lastver,  -d, 0)%>",
+	"deviceInfoList": <%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.,-k, SoftwareVersion, --JSON)%>,
+	"log": [ <%ejGetOther(fileInfo, -m, -p, Device.X_BROADCOM_COM_SyslogCfg.,-a, --JSON)%>],
+	"device_dm":"<%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.Manufacturer)%>",
+	"device_mn":"<%ejGetOther(fileInfo, -m, -p,Device.DeviceInfo.ProductClass)%>",
+	"device_sn":"<%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.SerialNumber)%>",
+	"device_ip":"<%ejGetOther(sysInfo, lanAddr)%>",
+	"device_hv":"<%ejGetOther(fileInfo, -m, -p,Device.DeviceInfo.HardwareVersion)%>",
+	"device_sv":"<%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.SoftwareVersion)%>",
+	"customer": "<%ejGetOther(customer)%>",
+	"region":"<%ejGetOther(softVersion)%>",
+	"Rebootcycle":[<%ejGetOther(fileInfo, -m, -p,Device.X_BROADCOM_COM_Rebootcycle., -a, --JSON)%>],
+	"timeList":[<%ejGetOther(fileInfo, -m, -p, Device.Time., -a, --JSON)%>]
+}

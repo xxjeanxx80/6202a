@@ -1,0 +1,11 @@
+{
+"RouterLimit":[<%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.RouterLimit., -k, MaxUp_bw, -k, MaxDown_bw,--JSON)%>],
+"devRateLimit": <%ejGetOther(fileInfo, -m, -p, Device.SmartRateLimit.,-k,Enable, -k,UpBandWidth, -k,DnBandWidth,--JSON)%>,
+"getHostLimit":["<%ejGetOther(getHostLimit)%>"],
+"GuestLimit":[<%ejGetOther(fileInfo, -m, -p, Device.DeviceInfo.GuestLimit., -k, MaxUp_bw, -k, MaxDown_bw,--JSON)%>],
+"cpuInfo" : ["<%ejGetOther(hostlinktime)%>"],
+"CustomHosts":[<%ejGetOther(fileInfo, -m, -p, Device.Custom_Hosts.{i}., -a, --JSON)%>],
+"Hostlist": [<%ejGetOther(fileInfo, -m, -p, Device.Hosts.Host.{i}.,
+-k,PhysAddress, -k,IPAddress, -k,Active,
+--JSON)%>]
+}

@@ -1,0 +1,581 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>	
+	<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+							<table class="table3 ">
+								<tr>
+									<td class="table3_tr2_td1 border_right">
+										<table class="table3">
+											<tr>
+												<th class="table_title1_th2 wp30">系统检测</th>
+												<th>
+													<ul class="Switch hidden">
+														<li>
+															<input type="checkbox" name="testVersion" id="testVersion" checked />
+															<label for="testVersion"><em></em></label>
+														</li>
+													</ul>
+												</th>
+											</tr>
+											<tr>
+												<td  class="table_title1_td">当前版本</td>
+												<td class="table_title1_td"><font id="cur_version"></font></td>
+											</tr>
+											<tr>
+												<td  class="table_title1_td">最新版本</td>
+												<td class="table_title1_td"><font id="newest_version"></font></td>
+											</tr>
+											<tr id="versionInfoid">
+												<td class="table_title1_td" colspan=2>版本检测</td>
+												<td class="table_title1_td"><font id="versionInfo">正在检测版本，请等待。</font></td>
+											</tr>
+											<!--<tr>-->
+												<!--<td class="table_title1_td t_center" colspan=2><input type="button" id="checkVersion" class="button7" value="检测"></td>-->
+											<!--</tr>-->
+										</table>
+									</td>
+									<td class="table3_tr2_td1">
+										<table class="table3">
+											<tr>
+												<th class="table_title1_th2 wp20">日志</th>
+												<th>
+													<ul class="Switch right">
+														<li>
+															<input type="checkbox" name="enablelog" id="enablelog" />
+															<label for="enablelog"><em></em></label>
+														</li>
+													</ul>
+												</th>
+											</tr>
+											<tr class="logset hidden">
+												<td class="table_title1_td">日志等级</td>
+												<td class="table_title1_td">
+													<select class="select1" name="LocalLogLevel" id="LevelLog_select">
+														<option value="Emergency">Emergency
+														</option><option value="Alert">Alert
+														</option><option value="Critical">Critical
+														</option><option value="Error">Error
+														</option><option value="Warning">Warning
+														</option><option value="Notice">Notice
+														</option><option value="Informational">Informational
+														</option><option value="Debug">Debug
+														</option>
+													</select>
+												</td>
+											</tr>
+											<tr class="logset hidden">
+												<td class="table_title1_td">显示等级</td>
+												<td class="table_title1_td">
+													<select class="select1"  name="LocalDisplayLevel" id="LevelDisplay_select">
+														<option value="Emergency">Emergency
+														</option><option value="Alert">Alert
+														</option><option value="Critical">Critical
+														</option><option value="Error">Error
+														</option><option value="Warning">Warning
+														</option><option value="Notice">Notice
+														</option><option value="Informational">Informational
+														</option><option value="Debug">Debug
+														</option>
+													</select>
+												</td>
+											</tr>
+											<tr class="logcheck hidden">
+												<td colspan=2 class=" t_center table_title1_td">
+													<input type="button" id="b_log" class="button5 widthcenter" value="查看日志">
+												</td>
+											</tr>
+											<tr class="hidden">
+												<td colspan=2 class=" t_center table_title1_td">
+													<input type="button" class="button5 widthcenter" value="下载日志">
+												</td>
+											</tr>
+											<tr >
+												<td colspan=2 class=" t_center table_title1_td">
+													<input type="button" id="save_log" class="button7" value="保存日志设置">
+												</td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+							</table>	
+
+							<table class="table3 pt80 mt80 border_top">
+								<tr>
+									<td class="table3_tr2_td1 border_right">
+										<table class="table3">
+											<tr>
+												<th class="table_title1_th2 wp30">恢复出厂设置</th>
+												<th>
+													
+												</th>
+											</tr>
+											<tr>
+												<td class="table_title1_td">&nbsp;</td>
+												<td class="table_title1_td"></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td t_center" colspan=2>
+													<input type="button" id="factory_reset" class="button7_gray widthcenter" value="立即恢复">
+												</td>
+											</tr>
+										</table>
+									</td>
+									<td>
+										<table class="table3">
+											<tr>
+												<th class="table_title1_th2 wp30">备份恢复</th>
+												<th></th>
+											</tr>
+											<tr>
+												<td class="table_title1_td t_gray" colspan=2> 备份路由器的配置，重新刷机或重置路由器后可以用来恢复.</td>
+											</tr>
+											<tr>
+												<td  class="table_title1_td  t_center" colspan=2>
+													<input type="button" id="backup_cfg" class="button5 widthcenter" value="新建备份">
+												</td>
+											</tr>
+											<tr>
+												<td  class="table_title1_td  t_center" colspan=2>
+													<input type="button" id="b_update_cfg" class="button5 widthcenter" value="立即恢复">
+												</td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+							</table>
+							
+
+							<table class="table3 pt80 mt80 border_top">
+								<tr>
+									<td class="table3_tr2_td1">
+										<table class="table3">
+											<tr>
+												<th class="table_title1_th2 wp30">时间设置</th>
+											</tr>
+											<tr>
+												<td class="table_title1_td">
+													<font id="currentTimeZone"></font>
+												</td>
+											</tr>
+											<tr>
+												<td class="table_title1_td t_center">
+													<input type="button" id="setTime" class="button7" value="时间设置">
+												</td>
+											</tr>
+										</table>
+									</td>
+									<td id="Rebootcyclediv" style="display:none;">
+										<table class="table3">
+											<tr>
+												<th class="table_title1_th2 wp30">定时重启</th>
+												<th></th>
+											</tr>
+											<tr>
+												<td class="table_title1_td t_gray" colspan=2> 定时重启功能开关，支持打开或关闭定时重启功能。</td>
+											</tr>
+											<tr>
+												<th class="table_title1_th2 wp20">开关</th>
+												<th>
+													<ul class="Switch right">
+														<li>
+															<input type="checkbox" name="enablereboot" id="enablereboot" />
+															<label for="enablereboot"><em></em></label>
+														</li>
+													</ul>
+												</th>
+											</tr>
+											<tr>
+												<td class="dialog_td pt20" id="_L_nm_surf_pc_device_forbid_date">使用日期: </td>
+												<td class="t_left  dialog_td pt20">
+													<span class="checkbox_item ">
+														<input type="radio" name='datea' id="Mon"/>
+														<label class="check_label"  >
+															<i class="checkbox_icon"></i>
+															<span id="_L_nm_surf_pc_forbid_monday" class="checkbox_text">周一</span>
+														</label>
+													</span>
+													<span class="checkbox_item ">
+														<input type="radio" name='datea' id="Tue"/>
+														<label class="check_label"  >
+															<i class="checkbox_icon"></i>
+															<span id="_L_nm_surf_pc_forbid_tuesday" class="checkbox_text">周二</span>
+														</label>
+													</span>
+													<span class="checkbox_item ">
+														<input type="radio" name='datea' id="Wed"/>
+														<label class="check_label"  >
+															<i class="checkbox_icon"></i>
+															<span id="_L_nm_surf_pc_forbid_wednesday" class="checkbox_text">周三</span>
+														</label>
+													</span>
+													<span class="checkbox_item ">
+														<input type="radio" name='datea' id="Thu"/>
+														<label class="check_label"  >
+															<i class="checkbox_icon"></i>
+															<span id="_L_nm_surf_pc_forbid_thursday" class="checkbox_text">周四</span>
+														</label>
+													</span>
+													<span class="checkbox_item ">
+														<input type="radio" name='datea' id="Fri"/>
+														<label class="check_label"  >
+															<i class="checkbox_icon"></i>
+															<span id="_L_nm_surf_pc_forbid_friday" class="checkbox_text">周五</span>
+														</label>
+													</span>
+												</td>
+											</tr>
+											<tr>
+												<td class="dialog_td pt20" id="_L_nm_surf_pc_device_forbid_date">时间: </td>
+												<td class="t_left  dialog_td  pt20">
+													<div class="inline">
+														<select class="select2" id="starth">
+															<script type="text/javascript">
+																for ( var i = 0 ; i < 24 ; i++ )
+																{
+																	if ( i < 10 )
+																	{
+																		document.writeln('<option value="0'+i+'" >0'+i+'</option>');
+																	}
+																	else
+																	{
+																		document.writeln('<option value="'+i+'" >'+i+'</option>');
+																	}
+																}
+															</script>
+														</select>
+													</div>
+													<font>:</font>
+													<div class="inline">
+														<select class="select2" id="startm">
+															<script type="text/javascript">
+																for ( var i = 0 ; i < 60 ; i++ )
+																{
+																	if ( i < 10 )
+																	{
+																		document.writeln('<option value="0'+i+'" >0'+i+'</option>');
+																	}
+																	else
+																	{
+																		document.writeln('<option value="'+i+'" >'+i+'</option>');
+																	}
+																}
+															</script>
+														</select>
+													</div>
+												</td>
+											</tr>
+											<tr><td colspan=2 class="t_center "> <input type="button" id="submitreboot" name="submitreboot" class="button2" value="确定"> </td></tr>
+										</table>
+									</td>
+								</tr>
+							</table>
+
+		
+							
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="./ujs/nm_system.js"></script>
+<!-----------popup start--------------->
+<a id="go" rel="leanModal" class="hidden"  name="configuring" href="#configuring"></a>
+	<div id="configuring" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th">设置中</th></tr>
+			<tr><td class="t_center dialog_td"><img src="uimage/processing.png" class="processing"></td></tr>
+		</table>
+	</div>
+
+<a id="a_testVersion" rel="leanModal" class="hidden"  name="d_testVersion" href="#d_testVersion"></a>
+	<div id="d_testVersion" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th">设置中</th></tr>
+			<tr><td class="t_center dialog_td"><img src="uimage/processing.png" class="processing"></td></tr>
+		</table>
+	</div>
+
+
+<a id="_setTime" rel="leanModal" class="hidden"  name="d_setTime" href="#d_setTime"></a>
+	<div id="d_setTime" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th" colspan=2>时间设置</th></tr>
+			<tr>
+				<td class="t_right dialog_td pr30 wp30">当前系统时间</td>
+				<td class="dialog_td">
+					<span id="c_time">2019/5/26 上午5:34:49</span>
+				</td>
+			</tr>
+			<tr>
+				<td class="t_right dialog_td pr30">自动同步</td>
+				<td class="dialog_td">
+					<ul class="Switch left">
+						<li>
+							<input type="checkbox" name="autotime" id="autotime" checked />
+							<label for="autotime"><em></em></label>
+						</li>
+					</ul>
+				</td>
+			</tr>
+			<tr class="autoCfgTime">
+				<td class="t_right dialog_td pr30">第一NTP时间服务器</td>
+				<td class="dialog_td">
+					<select id="NTPServer1" class="select1">
+										<option value="">不配置</option>
+										<option value="clock.fmt.he.net">clock.fmt.he.net</option>
+										<option value="clock.nyc.he.net">clock.nyc.he.net</option>
+										<option value="clock.sjc.he.net">clock.sjc.he.net</option>
+										<option value="clock.via.net">clock.via.net</option>
+										<option value="ntp1.tummy.com">ntp1.tummy.com</option>
+										<option value="time.cachenetworks.com">time.cachenetworks.com</option>
+										<option value="time.nist.gov">time.nist.gov</option>
+										<option value="time.windows.com">time.windows.com</option>
+										<option value="other">其它</option>
+					</select>
+				</td>
+			</tr>
+			<tr id="trNTPServer1" class="hidden ">
+				<td class="t_right dialog_td pr30"></td>
+				<td class="dialog_td">					
+					<input type="text" id="NTPServer1_t" value="" size="25" class="input_text1">
+				</td>
+			</tr>
+			<tr class="autoCfgTime">
+				<td class="t_right dialog_td pr30">第二NTP时间服务器</td>
+				<td class="dialog_td">
+					<select id="NTPServer2" class="select1">
+										<option value="">不配置</option>
+										<option value="clock.fmt.he.net">clock.fmt.he.net</option>
+										<option value="clock.nyc.he.net">clock.nyc.he.net</option>
+										<option value="clock.sjc.he.net">clock.sjc.he.net</option>
+										<option value="clock.via.net">clock.via.net</option>
+										<option value="ntp1.tummy.com">ntp1.tummy.com</option>
+										<option value="time.cachenetworks.com">time.cachenetworks.com</option>
+										<option value="time.nist.gov">time.nist.gov</option>
+										<option value="time.windows.com">time.windows.com</option>
+										<option value="other">其它</option>
+					</select>					
+				</td>
+			</tr>
+			<tr id="trNTPServer2" class="hidden">
+				<td class="t_right dialog_td pr30"></td>
+				<td class="dialog_td">					
+					<input type="text" id="NTPServer2_t" value="" size="25" class="input_text1">
+				</td>
+			</tr>
+<!--			<tr  class="autoCfgTime" >-->
+<!--				<td class="t_right dialog_td pr30">时区</td>-->
+<!--				<td class="dialog_td">-->
+<!--					<select  class="select3" id="timezone" size="1">-->
+<!--						<option value="1">GMT -12:00日界线西</option>-->
+<!--						<option value="2">GMT -11:00中途岛，萨摩亚群岛</option>-->
+<!--						<option value="3">GMT -10:00夏威夷</option>-->
+<!--						<option value="4">GMT -9:00阿拉斯加</option>-->
+<!--						<option value="5">GMT -8:00太平洋时间（美国和加拿大）；蒂华纳</option>-->
+<!--						<option value="6">GMT -7:00山地时间（美国和加拿大）</option>-->
+<!--						<option value="7">GMT -7:00亚利桑那</option>-->
+<!--						<option value="8">GMT -7:00奇瓦瓦，拉巴斯，马扎特兰</option>-->
+<!--						<option value="9">GMT -6:00萨斯喀彻温</option>-->
+<!--						<option value="10">GMT -6:00中部时间（美国和加拿大）</option>-->
+<!--						<option value="11">GMT -6:00中美洲</option>-->
+<!--						<option value="12">GMT -6:00瓜达拉哈拉，墨西哥城，蒙特雷</option>-->
+<!--						<option value="13">GMT -5:00波哥大，利马，基多</option>-->
+<!--						<option value="14">GMT -5:00东部时间（美国和加拿大）</option>-->
+<!--						<option value="15">GMT -5:00印地安那州（东部）</option>-->
+<!--						<option value="16">GMT -4:00大西洋时间（加拿大）</option>-->
+<!--						<option value="17">GMT -4:00加拉加斯，拉巴斯</option>-->
+<!--						<option value="18">GMT -4:00圣地亚哥</option>-->
+<!--						<option value="19">GMT -3:30纽芬兰</option>-->
+<!--						<option value="20">GMT -3:00巴西利亚</option>-->
+<!--						<option value="21">GMT -3:00布宜诺斯艾利斯，乔治敦</option>-->
+<!--						<option value="22">GMT -3:00格陵兰</option>-->
+<!--						<option value="23">GMT -2:00中大西洋</option>-->
+<!--						<option value="24">GMT -1:00佛得角群岛</option>-->
+<!--						<option value="25">GMT -1:00亚速尔群岛</option>-->
+<!--						<option value="26">GMT 格林威治标准时间：都柏林，爱丁堡，伦敦，里斯本</option>-->
+<!--						<option value="27">GMT 卡撒布兰卡，蒙罗维亚</option>-->
+<!--						<option value="28">GMT +1:00阿姆斯特丹，柏林，伯尔尼，罗马，斯德哥尔摩</option>-->
+<!--						<option value="29">GMT +1:00贝尔格赖德，布拉迪斯拉发，布达佩斯</option>-->
+<!--						<option value="30">GMT +1:00布鲁塞尔，哥本哈根，马德里，巴黎</option>-->
+<!--						<option value="31">GMT +1:00萨拉热窝，斯科普里，华沙，萨格勒布</option>-->
+<!--						<option value="32">GMT +1:00中非西部</option>-->
+<!--						<option value="33">GMT +2:00布加勒斯特</option>-->
+<!--						<option value="34">GMT +2:00哈拉雷，比萨陀利亚</option>-->
+<!--						<option value="35">GMT +2:00赫尔辛基，基辅，里加，索非亚，塔林，维尔纽斯</option>-->
+<!--						<option value="36">GMT +2:00开罗</option>-->
+<!--						<option value="37">GMT +2:00雅典，贝鲁特，伊斯坦布尔，明斯克</option>-->
+<!--						<option value="38">GMT +2:00耶路撒冷</option>-->
+<!--						<option value="39">GMT +3:00巴格达</option>-->
+<!--						<option value="40">GMT +3:00科威特，利雅得</option>-->
+<!--						<option value="41">GMT +3:00莫斯科，圣彼得堡，伏尔加格勒</option>-->
+<!--						<option value="42">GMT +3:00内罗毕</option>-->
+<!--						<option value="43">GMT +3:30德黑兰</option>-->
+<!--						<option value="44">GMT +4:00阿布扎比，马斯喀特</option>-->
+<!--						<option value="45">GMT +4:00巴库，第比利斯，埃里温</option>-->
+<!--						<option value="46">GMT +4:30喀布尔</option>-->
+<!--						<option value="47">GMT +5:00叶卡捷琳堡</option>-->
+<!--						<option value="48">GMT +5:00伊斯兰堡，卡拉奇，塔什干</option>-->
+<!--						<option value="49">GMT +5:30马德拉斯，加尔各答，孟买，新德里</option>-->
+<!--						<option value="50">GMT +5:45加德满都</option>-->
+<!--						<option value="51">GMT +6:00阿拉木图，新西伯利亚</option>-->
+<!--						<option value="52">GMT +6:00阿斯塔纳，达卡</option>-->
+<!--						<option value="53">GMT +6:00斯里哈亚华登尼普拉</option>-->
+<!--						<option value="54">GMT +6:30仰光</option>-->
+<!--						<option value="55">GMT +7:00克拉斯诺亚尔斯克</option>-->
+<!--						<option value="56">GMT +7:00曼谷，河内，雅加达</option>-->
+<!--						<option value="57" selected="">GMT +8:00北京，重庆，香港特别行政区，乌鲁木齐，台北</option>-->
+<!--						<option value="58">GMT +8:00吉隆坡，新加坡</option>-->
+<!--						<option value="59">GMT +8:00珀斯</option>-->
+<!--						<option value="61">GMT +8:00伊尔库茨克，乌兰巴图</option>-->
+<!--						<option value="62">GMT +9:00大阪，札幌，东京</option>-->
+<!--						<option value="63">GMT +9:00汉城</option>-->
+<!--						<option value="64">GMT +9:00雅库茨克</option>-->
+<!--						<option value="65">GMT +9:30阿德莱德</option>-->
+<!--						<option value="66">GMT +9:30达尔文</option>-->
+<!--						<option value="67">GMT +10:00布里斯班</option>-->
+<!--						<option value="68">GMT +10:00符拉迪沃斯托克</option>-->
+<!--						<option value="69">GMT +10:00关岛，莫尔兹比港</option>-->
+<!--						<option value="70">GMT +10:00霍巴特</option>-->
+<!--						<option value="71">GMT +10:00斯塔拉，墨尔本，悉尼</option>-->
+<!--						<option value="72">GMT +11:00马加丹，索罗门群岛，新喀里多尼亚</option>-->
+<!--						<option value="73">GMT +12:00奥克兰，惠灵顿</option>-->
+<!--						<option value="74">GMT +12:00斐济，勘察加半岛，马绍尔群岛</option>-->
+<!--						<option value="75">GMT +13:00努库阿洛法</option>-->
+<!--					</select>-->
+<!--				</td>-->
+<!--			</tr>-->
+			<tr>
+				<td class="dialog_td t_center" colspan=2>
+					<input type="button" class="button7" id="CommitTimeCfg" value="保存">
+				</td>				
+			</tr>
+		</table>
+	</div>
+
+
+
+<a id="a_log" rel="leanModal" class="hidden"  name="d_log" href="#d_log"></a>
+	<div id="d_log" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th">系统日志</th></tr>
+			<tr>
+				<td class="t_left dialog_td pl60">
+					<table>
+					<tr>
+						<td class="dialog_td1 wp40">生产厂家 :	</td>
+						<td class="dialog_td1" id="factoryNo"></td>
+					</tr>
+					<tr>
+						<td class="dialog_td1">设备型号 :	</td>
+						<td class="dialog_td1" id="deviceType"></td>
+					</tr>
+					<tr>
+						<td class="dialog_td1">序列号 :	</td>
+						<td class="dialog_td1" id="deviceNo"></td>
+					</tr>
+					<tr>
+						<td class="dialog_td1">IP:	</td>
+						<td class="dialog_td1" id="ip">192.168.1.1</td>
+					</tr>
+					<tr>
+						<td class="dialog_td1">硬件版本 :	</td>
+						<td class="dialog_td1" id="hVersion">V1.0.0</td>
+					</tr>
+					<tr>
+						<td class="dialog_td1">软件版本 :	</td>
+						<td class="dialog_td1" id="sVersion">V1.0.1</td>
+					</tr>
+					</table>
+				</td>
+			</tr>						
+			<tr>
+				<td class="dialog_td">
+					<table class="table3">
+						<tr class="dialog_td1 b_gray">
+							<th class="t_center wp30">日期/时间</th>
+							<th class="t_center wp10">严重程度</th>
+							<th class="t_center">消息</th>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td class="dialog_td">
+					<div style="overflow-x: auto; overflow-y: auto;width:100%;height:180px;">
+						<table class="table3" id="log_table" >
+						
+						</table>
+					</div>
+				</td>
+			</tr>
+			<tr><td class="t_center dialog_td">
+				<input type="button" id="refresh_log"  class="button7" value="刷新日志"> <input type="button" id="down_log"  class="ml30 button7" value="下载日志">
+			</td></tr>
+		</table>
+	</div>
+
+
+<a id="a_update_cfg" rel="leanModal" class="hidden"  name="d_update_cfg" href="#d_update_cfg"></a>
+	<div id="d_update_cfg" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th" colspan=2>恢复配置</th></tr>
+			<tr><td class="t_left dialog_td pl60 pr60 f20"  colspan=2>
+<!--			路由器正常工作情况下建议使用系统升级检测进行升级，在当系统无法升级或需要降级到前一版本时，使用手动上传固件进行升级。-->
+			</td></tr>			
+			<tr><td class="t_center dialog_td"  colspan=2>&nbsp;</td></tr>
+			<tr><td class="t_center dialog_td"  colspan=2>&nbsp;</td></tr>
+			<tr>
+				<td class="t_right pr30 dialog_td">
+					请选择配置文件:
+				</td>
+				<td class="t_center dialog_td">
+					<input type="text" id="cfgfile1" class="input_text1" >
+					<form method='post' id="form_upgrade_cfg" ENCTYPE='multipart/form-data' action='uploadsettings.cgi' >
+						<input type="file" id="cfgfile2" name='filename' class="hidden">
+					</form>
+				</td>
+			</tr>
+			<tr><td class="t_center dialog_td"  colspan=2>
+				<input type="button" id="do_update_cfg"  class="button7" value="立即恢复">
+			</td></tr>
+		</table>
+	</div>
+
+<a id="a_restore_info" rel="leanModal" class="hidden"  name="d_restore_info" href="#d_restore_info"></a>
+	<div id="d_restore_info" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th" colspan=2>恢复配置</th></tr>
+			<tr><td class="t_center dialog_td pl60 pr60 f20"  colspan=2>
+				确定要恢复到出厂配置?
+			</td></tr>			
+			<tr><td class="t_center dialog_td"  colspan=2>&nbsp;</td></tr>
+			<tr><td class="t_center dialog_td"  colspan=2>
+				<input type="button" id="do_restore_cfg"  class="button7" value="立即恢复">
+			</td></tr>
+		</table>
+	</div>
+
+<a id="a_update_cfg_notice" rel="leanModal" class="hidden"  name="d_update_cfg_notice" href="#d_update_cfg_notice"></a>
+	<div id="d_update_cfg_notice" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th" colspan=2>恢复配置</th></tr>
+			<tr><td class="t_left dialog_td pl60 pr60 f20 " id="restore_status" colspan=2>
+			路由器正在恢复中，请不要断电，请等待。。。
+			</td></tr>			
+			<tr><td class="t_center dialog_td"  colspan=2>&nbsp;</td></tr>			
+		</table>
+	</div>
+
+<!--<a id="a_checkVersion_notice" rel="leanModal" class="hidden"  name="d_checkVersion_notice" href="#d_checkVersion_notice"></a>-->
+	<!--<div id="d_checkVersion_notice" class="dialog" >							-->
+		<!--<table class="dialogbox" >-->
+			<!--<tr><th class="t_center border_bottom dialog_th" colspan=2>版本检测中</th></tr>-->
+			<!--<tr><td class="t_center dialog_td pl60 pr60 pt80 f20" id="versionInfo" colspan=2>-->
+				<!--正在检测版本，请等待。-->
+			<!--</td></tr>			-->
+			<!--<tr><td class="t_center dialog_td"  colspan=2>&nbsp;</td></tr>			-->
+		<!--</table>-->
+	<!--</div>-->
+
+<!-----------popup end--------------->
+</body>
+</html>

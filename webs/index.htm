@@ -1,0 +1,176 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+<style type="text/css">
+
+div{
+	width:99%;
+	#border:1px solid #fff;
+
+}
+
+
+.d_frame{
+	width:600px;
+	margin:100px auto;
+}
+
+.d_title > font{
+	display:block;
+}
+
+.d_password{
+	margin-top:20px;
+	height:45px;
+}
+
+.d_flag{
+	margin-top:20px;
+}
+
+#welcome{
+	color:#ffffff;
+	font-size:40px;
+}
+
+#description{
+	color:#504B4D;
+	font-size:20px;
+	margin:40px auto;
+	margin-bottom:10px;
+}
+
+#qrcode{
+	margin:20px auto;
+	width:150px;
+	height:150px;
+	border:0; 
+}
+
+.form{
+	width:250px;
+}
+
+#inputpassword{
+	width:340px;
+	height:40px;
+	margin:30px auto;
+
+}
+
+#password{
+	width:280px;
+	height:40px;
+	border:0;
+	outline:none;
+	padding-left:10px;
+	padding-right:10px;
+	float:left;
+}
+
+#commit{
+	float:center;
+	border:0;
+	outline:none;
+	width:40px;
+	height:40px;
+	background:#ffffff;
+	margin-left:0;
+	float:left;
+}
+
+#password{
+	margin:0 auto;
+	padding-right:55px;
+	line-height:30px
+}
+/***********************/
+.docancel{
+	z-index: 1;
+    position: absolute;
+    right: 35px;
+	color:gray;
+    top: 13px;
+    height: 20px;
+    width: 20px;
+	cursor: pointer;	
+	background:url('uimage/cancel.jpg') no-repeat right top;
+	display:none;
+   
+}
+
+.docommit{
+	z-index: 1;
+    position: absolute;
+    right: 11px;
+    top: 14px;
+    height: 18px;
+    width: 18px;
+	cursor: pointer;
+	background:#ffffff url('uimage/gt.jpg') no-repeat right top;
+}
+
+.checkbox_div {
+    margin-top: 0px;
+    margin-right: 110px;
+}
+
+body{
+	background:url("uimage/index.jpg")  no-repeat top left ;
+	background-size:100%;
+}
+</style>
+</head>
+<body class="center middle">
+	<div class="d_frame" id="index" style="display:none">
+		<div class="d_title wholeline">
+			<font id="welcome" class="wholeline" id="_L_indexnew_welcom">欢迎使用 TIANYI 路由器</font>
+			<font id="description" class="wholeline" id = "_L_indexnew_description">下载APP&nbsp;管理路由器</font>
+		</div>
+
+		<div class="clean"></div>
+		<div class="d_qrcode wholeline">
+			<img id="qrcode" src="uimage/tianyi.png"alt="">
+		</div>
+
+		<div class="clean"></div>
+		<div class="d_password wholeline">
+			<form id="cfgForm" class="hidden">
+			</form>	
+			<div class="form">
+				<span class="inputPswd absolute">
+					<span id="docancel" class="docancel absolute"></span>
+					<span id="docommit" class="docommit absolute"></span>
+					<input type="password" name="password" id="password" required="required" autocomplete="off" placeholder="                           请输入管理员密码">	
+				</span>
+			</div>
+		</div>
+
+		<div class="clean"></div>
+		<div class="d_flag wholeline">
+			<label class="checkbox_div right">
+				  <input class="checkbox" type="checkbox" />
+				  <span id="_L_indexnew_savePassword" >记住密码</span>
+			</label>
+		</div>
+	</div>
+
+<a id="go" rel="leanModal" class="hidden"  name="warning" href="#warning"></a>
+	<div id="warning" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><td class="t_center" id="_L_indexnew_loginMsg">设置中</td></tr>
+		</table>
+	</div>
+
+<%ejGetOther(htmlElementNew, lang)%>
+
+<script src="ujs/jquery.min.js"></script>
+<script src="ujs/leanModal/js/jquery.leanModal.min.js"></script>
+<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+<script src="ujs/html5shiv.min.js">
+</script><script src="ujs/respond.min.js"></script>
+<![endif]-->
+<script src="ujs/json2.js"></script>
+<script src="ujs/common.js"></script>
+<script src="ujs/indexnew.js"></script>
+</body>
+</html>

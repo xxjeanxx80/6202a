@@ -1,0 +1,10 @@
+BEGIN
+  eid         = EID_CMIF
+  name        = cmif
+  flags = EIF_MESSAGING_CAPABLE|EIF_LAUNCH_ON_BOOT|EIF_AUTO_RELAUNCH
+END
+BEGIN
+  eid         = EID_NETWORK_PLUGIN
+  name        = cmif
+  flags = EIF_MESSAGING_CAPABLE
+END

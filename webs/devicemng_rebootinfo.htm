@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+<%ejGetOther(htmlElement, js_css, 0)%>
+    <script language="javascript">
+
+   
+    function frmLoad() {
+    	init();
+    	display_Init();
+    	setTimeout("reboot()", 50000);
+    	window.parent.document.getElementById('mainframe').style.height=document.body.scrollHeight;
+    }
+    
+    function reboot() {
+       var enblPopWin = '<%ejGet(enblPopWin)%>';
+       var loc = 'main.htm';
+       var code = 'window.top.location.assign("' + loc + '")';
+       //var code = 'parent.location.assign("")';  //sunmin
+    
+       if ( enblPopWin == '1' ) {
+          loc = 'index.htm';
+          code = 'location.assign("' + loc + '")';
+       }
+    
+       eval(code);
+    }
+    </script>
+  </head>
+  <body onLoad="frmLoad()">
+    <div id="main_container">
+		<div id='main_blk_emb_l' class='cus_lbg'>&nbsp</div>
+      <div id="main_blk_cont">
+				<div id="MD_Device">
+					<div class="title_lable" id="_L_devmng_rebooting"><b>设备重启:</b></div>
+					<div id="_L_devmng_reboot_info">家庭网关已经配置完毕，正在重启中......<br><br>关闭家庭网关配置窗口在重新打开Web浏览器之前等待2分钟。如果需要，重新配置您PC机的IP地址来匹配新的配置。 </div>
+      	</div>
+      </div>
+      <div id="main_blk_emb_r"></div>
+      <div class="clean"></div>
+    </div>
+    <div id="main_foot">
+      <div class="main_foot_l cus_fbg_l"></div>
+      <div class="main_foot_c cus_fbg_c"></div>
+      <div class="main_foot_r cus_fbg_r"></div>
+      <div class="clean"></div>
+    </div>
+  </body>
+</html>

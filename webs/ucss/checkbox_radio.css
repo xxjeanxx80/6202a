@@ -1,0 +1,22 @@
+.sf-checked-item{float:left;margin-right:12px;cursor:pointer}.sf-checkbox-icon{vertical-align:middle;display:inline-block;height:20px;width:20px;border:1px solid rgba(37, 115, 203, 1)}
+.sf-checkbox-selected{
+//background:url(../img/icon_selected.png) center no-repeat;
+filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../img/icon_selected.png",sizingMethod='scale');
+background-size:50%;
+//background-color:rgba(37, 115, 203, 1);
+background: -webkit-linear-gradient(left,rgba(37, 115, 203, 1),rgba(197, 196, 255, 1) ); /* Safari 5.1 - 6 */
+background: -o-linear-gradient(right,rgba(37, 115, 203, 1),rgba(197, 196, 255, 1) ); /* Opera 11.1 - 12*/
+background: -moz-linear-gradient(right,rgba(37, 115, 203, 1),rgba(197, 196, 255, 1) ); /* Firefox 3.6 - 15*/
+background: linear-gradient(to right, rgba(37, 115, 203, 1), rgba(197, 196, 255, 1) ); /* 标准的语法 */
+}
+.sf-checked-item label{margin-left:8px;font-size:14px;line-height:22px;height:22px;cursor:pointer}.sf-radio-icon{vertical-align:middle;display:inline-block;height:20px;width:20px;border:1px solid rgba(37, 115, 203, 1);border-radius:100%}
+.sf-radio-selected{
+//background:url(../img/icon_selected.png) center no-repeat;
+filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src="../img/icon_selected.png",sizingMethod='scale');background-size:50%;
+//background-color:rgba(37, 115, 203, 1);
+background: -webkit-linear-gradient(left,rgba(37, 115, 203, 1),rgba(197, 196, 255, 1) ); /* Safari 5.1 - 6 */
+background: -o-linear-gradient(right,rgba(37, 115, 203, 1),rgba(197, 196, 255, 1) ); /* Opera 11.1 - 12*/
+background: -moz-linear-gradient(right,rgba(37, 115, 203, 1),rgba(197, 196, 255, 1) ); /* Firefox 3.6 - 15*/
+background: linear-gradient(to right, rgba(37, 115, 203, 1), rgba(197, 196, 255, 1) ); /* 标准的语法 */
+
+}

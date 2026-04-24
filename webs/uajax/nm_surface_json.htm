@@ -1,0 +1,19 @@
+{
+    "EthernetInterface":[<%ejGetOther(fileInfo, -m, -p,Device.Ethernet.Interface.{i}., -a, --JSON)%>],
+    "ipInterfaceList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}., -a, --JSON)%>],
+    "ipv4AddressList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv4Address.{i}., -a, --JSON)%>],
+    "ipv6AddressList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv6Address.{i}., -a, --JSON)%>],
+    "ipv6PrefixList":[<%ejGetOther(fileInfo, -m, -p, Device.IP.Interface.{i}.IPv6Prefix.{i}., -a, --JSON)%>],
+    "routerIPv6ForwardingList":[<%ejGetOther(fileInfo, -m, -p, Device.Routing.Router.{i}.IPv6Forwarding.{i}., -a, --JSON)%>],
+    "dnsClientList":[<%ejGetOther(fileInfo, -m, -p, Device.DNS.Client., -a, --JSON)%>],
+    "routerIPv4ForwardingList":[<%ejGetOther(fileInfo, -m, -p, Device.Routing.Router.{i}.IPv4Forwarding.{i}., -a, --JSON)%>],
+    "dhcpv6ClientList":[<%ejGetOther(fileInfo, -m, -p, Device.DHCPv6.Client.{i}., -a, --JSON)%>],
+    "wanInfo":[<%ejGetOther(fileInfo, -m, -p, Device.WanInfo.{i}., -a, --JSON)%>],
+    "WlanRepeater" : [<%ejGetOther(fileInfo, -m, -p, Device.WiFi.RePeater.,-a,--JSON)%>],
+    "WlanRepeaterStats" : [<%ejGetOther(fileInfo, -m, -p, Device.WiFi.RePeater.Stats.,-a,--JSON)%>],
+    "scanresult":[<%ejGetOther(scanresult)%>],
+    "scanresult5g":[<%ejGetOther(scanresult5g)%>],
+	"DHCPv6Br0Client":[<%ejGetOther(fileInfo, -m, -p, Device.DHCPv6Br0Client., -a, --JSON)%>],
+	"Br0Client":[<%ejGetOther(fileInfo, -m, -p, Device.DHCPv4.Br0Client., -a, --JSON)%>],
+    "region":"<%ejGetOther(softVersion)%>"
+}

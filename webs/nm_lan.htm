@@ -1,0 +1,239 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>	
+	<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+							<table class="table3">
+								<tr>
+									<td class="table3_tr2_td1 border_right top">
+										<table class="table3">
+											<tr>
+												<th class="table_title1_th2 wp30">局域网IP</th>
+												<th></th>
+											</tr>
+											<tr>
+												<td class="table_title1_td">IP 地址</td>
+												<td class="table_title1_td"><input type="text" id="lanIpAddress" class="input_text1"></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td">子网掩码</td>
+												<td class="table_title1_td"><input type="text" id="lanMask" class="input_text1"></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td">&nbsp;</td>
+												<td class="table_title1_td">&nbsp;</td>
+											</tr>
+										</table>
+									</td>
+									<td valign="top">
+										<table class="table3">
+											<tr>
+												<th class="table_title1_th2 wp30">DHCP </th>
+												<th>
+													<ul class="Switch left">
+														<li>
+															<input type="checkbox" name="enableDHCP" id="enableDHCP" />
+															<label for="enableDHCP"><em></em></label>
+														</li>
+													</ul>
+												</th>
+											</tr>
+											<tr class="dhcpcfg hidden" >
+												<td class="table_title1_td">起始</td>
+												<td class="table_title1_td"><input type="text" id="dhcpstart" class="input_text1"></td>
+											</tr>
+											<tr class="dhcpcfg hidden">
+												<td  class="table_title1_td">结束</td>
+												<td class="table_title1_td"><input type="text" id="dhcpend" class="input_text1"></td>
+											</tr>
+											<tr class="dhcpcfg hidden">
+												<td class="table_title1_td">子网掩码</td>
+												<td class="table_title1_td"><input type="text" id="dhcpMask" class="input_text1"></td>
+											</tr>
+											<tr class="dhcpcfg hidden">
+												<td class="table_title1_td">DNS服务器</td>
+												<td class="table_title1_td"><input type="text" id="dhcpDnsServer" class="input_text1"></td>
+											</tr>
+											<tr class="dhcpcfg hidden">
+												<td class="table_title1_td">租约时间</td>
+												<td class="table_title1_td"><input type="text" id="dhcpLeaseTime" class="input_text1"></td>
+											</tr>
+										</table>
+									</td>									
+								</tr>
+								<tr>
+									<td class="table_title1_td t_center pt80" colspan=2><input type="button" id="saveLan4" class="button2" value="保存"></td>
+								</tr>
+							</table>
+							<table class="table3 border_top pt80 mt80">
+								<tr>
+									<td class="table3_tr2_td1 border_right" valign=top>
+										<table class="table3">
+											<tr>
+												<th colspan=2 class="table_title1_th2 wp30">IPv6 LAN侧主机设置</th>												
+											</tr>
+											<tr>
+												<td class="table_title1_td wp40">Lan侧IPV6地址获取方式</td>
+												<td class="table_title1_td">
+													<select id="ipv6AddressMode" class="select1">
+														<option value="stateless" id="_L_ND_IPv6_aquire_address_stateless">无状态获取</option>
+														<option value="stateful" id="_L_ND_IPv6_aquire_address_stateful">有状态获取</option>
+													</select>
+												</td>
+											</tr>
+											<tr>
+												<td class="table_title1_td">DNS 来源</td>
+												<td class="table_title1_td">
+													<select id="DNSv6" class="select1" >
+														<option value="HGWProxy" >家庭网关代理</option>
+														<option value="Static">静态配置</option>
+														<option value="WANConnection">网络连接</option>
+													</select>
+												</td>
+											</tr>
+											<tr class="staticDNSv6">
+												<td  class="table_title1_td">首选DNS</td>
+												<td class="table_title1_td"><input type="text" id="dns1v6" class="input_text1"></td>
+											</tr>
+											<tr class="staticDNSv6">
+												<td  class="table_title1_td">备选DNS</td>
+												<td class="table_title1_td"><input type="text" id="dns2v6" class="input_text1"></td>
+											</tr>
+<!--											<tr class="wanInterfaceForDNS">-->
+<!--												<td  class="table_title1_td">WAN侧接口</td>-->
+<!--												<td class="table_title1_td">-->
+<!--													<select id="IPv6DNSWANConnectionForDNS" class="select1" >-->
+<!--														<option value="none" selected="">无</option>-->
+<!--													</select>-->
+<!--												</td>-->
+<!--											</tr>-->
+											<tr>
+												<td class="table_title1_td">前缀 来源</td>
+												<td class="table_title1_td">
+													<select id="LanPrefix" class="select1">
+														<option value="WANConnection">网络连接</option>
+														<option value="Static">静态配置</option>
+													</select>
+												</td>
+											</tr>
+											<tr class="staticPrefix">
+												<td  class="table_title1_td">前缀</td>
+												<td class="table_title1_td"><input type="text" id="prefix" class="input_text1"></td>
+											</tr>
+<!--											<tr class="wanInterfaceForPrefix">-->
+<!--												<td class="table_title1_td">WAN侧接口</td>-->
+<!--												<td class="table_title1_td">-->
+<!--													<select id="IPv6DNSWANConnectionForPrefix" class="select1" >-->
+<!--														<option value="none" selected="">无</option>-->
+<!--													</select>-->
+<!--												</td>-->
+<!--											</tr>-->
+										</table>
+									</td>
+
+
+									<td valign=top>
+										<table class="table3">
+											<tr>
+												<th class="table_title1_th2 " colspan=2>DHCPv6 配置</th>
+											</tr>
+											<tr>
+												<td class="table_title1_td wp50">启用DHCPv6服务器</td>
+												<td class="table_title1_td">
+													<ul class="Switch left">
+														<li>
+															<input type="checkbox" name="enableDHCPv6" id="enableDHCPv6" />
+															<label for="enableDHCPv6"><em></em></label>
+														</li>
+													</ul>
+												</td>
+											</tr>
+											<tr>
+												<td class="table_title1_td">起始地址</td>
+												<td class="table_title1_td"><input type="text" class="input_text1" id="MinAddress"></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td">结束地址</td>
+												<td class="table_title1_td"><input type="text" class="input_text1" id="MaxAddress"></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td">租约时间</td>
+												<td class="table_title1_td"><input type="text" class="input_text1" id="leasedTimev6"></td>
+											</tr>
+											<!--
+											<tr>
+												<td class="table_title1_td wp50">通过DHCP获取地址信息:</td>
+												<td class="table_title1_td">
+													<ul class="Switch left">
+														<li>
+															<input type="checkbox" name="getAddressFromDHCPv6" id="getAddressFromDHCPv6" checked />
+															<label for="getAddressFromDHCPv6"><em></em></label>
+														</li>
+													</ul>
+												</td>
+											</tr>
+											<tr>
+												<td class="table_title1_td wp50">通过DHCP获取其他信息:</td>
+												<td class="table_title1_td">
+													<ul class="Switch left">
+														<li>
+															<input type="checkbox" name="getOthersFromDHCPv6" id="getOthersFromDHCPv6" checked />
+															<label for="getOthersFromDHCPv6"><em></em></label>
+														</li>
+													</ul>
+												</td>
+											</tr>
+											<tr>
+												<td class="table_title1_td wp50">RA报文最大自动发送时间:</td>
+												<td class="table_title1_td"><input type="text" id="MaxRtrAdvInterval" class="input_text1"></td>
+											</tr>
+											<tr>
+												<td class="table_title1_td wp50">RA报文最小自动发送时间:</td>
+												<td class="table_title1_td"><input type="text" id="MinRtrAdvInterval" class="input_text1"></td>
+											</tr>
+
+											<tr>
+												<td  class="table_title1_td  t_center" colspan=2>
+													<input type="button" class="button2" id="saveDHCP6" value="保存">	
+												</td>
+											</tr>
+											-->
+										</table>
+									</td>
+								</tr>
+								<tr>
+									<td class="table_title1_td t_center pt80" colspan=2><input type="button" id="saveLan6" class="button2" value="保存"></td>
+								</tr>
+							</table>
+							<table class="table3 border_top pt80 mt80">
+								<table class="table3">
+									<tr>
+										<th colspan=2 class="table_title1_th2 wp30">IP地址与MAC地址的绑定</th>
+									</tr>
+									<tr>
+										<td class="table_title1_td wp40">选择"添加条目"来配置预留IP地址列表。</td>
+									</tr>
+									<div id="div_reservediplist_table"></div>
+									<tr>
+										<td class="table_title1_td">MAC地址</td>
+										<td class="table_title1_td"><input type="text" class="input_text1" name="Chaddr" id="Chaddr"> (XX:XX:XX:XX:XX:XX)</td>
+									</tr>
+									<tr>
+										<td class="table_title1_td">IP地址</td>
+										<td class="table_title1_td"><input type="text" class="input_text1" name="ReservedAddresses" id="ReservedAddresses"> (X.X.X.X)</td>
+									</tr>
+									<tr>
+										<td class="table_title1_td pt50" colspan=1><input type="button" id="savebindipmac" class="button2" onClick='addReservedIP()' value="添加条目"></td>
+										<td class="table_title1_td pt50" colspan=1><input type="button" id="deletebindipmac" class="button2" onClick='removeReservedIP()' value="删除条目"></td>
+									</tr>
+								</table>
+							</table>
+<!------------content end-------------->							
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="./ujs/nm_lan.js"></script>
+<!-----------popup start--------------->
+
+<!-----------popup end--------------->
+</body>
+</html>

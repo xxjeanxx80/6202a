@@ -1,0 +1,124 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>	
+	<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+							<table class="table3 ">
+								<tr>
+									<th class="table_title1_th2 wp50">DDNS</th>
+									<th class="table_title1_th2 wp50" >
+										<div  id="ddns_help" class="smallicons help right mr30"></div>
+									</th>
+								</tr>											
+							</table>
+							<table id="ddnsHelp" class="table3 pt80 border_top mt80 hidden">
+								<tr>
+									<td  class="t_gray">
+										什么是DDNS？
+										<br><br>
+										DDNS(Dynamic Domain Name Server)是动态域名服务的缩写。
+										<br><br>
+										目前路由器拨号上网获得的多半是动态IP，DDNS可以将路由器变化的外网IP和固定的域名绑定，从而用户可以在外网通过该固定域名来访问路由器。
+										<br><br>
+										常见问题
+										<br><br>
+										如何设置DDNS？
+										<br><br>
+										1. 通过DDNS服务商获得域名及账号密码信息。
+										<br><br>
+										2.开启DDNS服务，添加服务，输入前一步获取的信息，保存并启用该服务。
+										<br><br>
+										注意事项
+										<br><br>
+										可以通过内置的DDNS运营商去该运营商官网去注册账号及申请域名；
+										<br><br>
+										用户和密码为注册该运营商的的用户名和密码；
+										<br><br>
+										主机名为从运营商申请的域名；
+										<br><br>
+										强制检查为WAN口IP的检查时间，如无特殊需求，建议使用默认配置；
+										<br><br>
+										强制更新为域名与IP强制更新的时间，如无特殊需求，建议使用默认配置；
+										<br><br>
+										只能同时开启一个DDNS服务。
+										<br><br>
+									</td>										
+								</tr>
+								<tr>
+									<td class="t_center"><input type="button" id="setDDNS"  class="button2" value="设置"></td>									
+								</tr>
+							</table>
+							
+
+							<table class=" ddnsService table3 pt80 border_top mt80">
+								<tr>
+									<td class="table_title1_td t_gray" colspan=4>服务列表</td>									
+								</tr>
+								<tr class="t_gray table_title1_td">
+									<td class="t_center wp25">服务提供商及主机名称</td>		
+									<td class="t_center wp25">最近更新</td>		
+									<td class="t_center wp25">状态</td>		
+									<td class="t_center wp25">操作</td>		
+								</tr>
+							</table>
+							<table class="table3 ddnsService ">
+								<tr class="table_title1_td" id="tr_ddns">
+									<td class="t_center wp25">花生壳</td>		
+									<td class="t_center wp25">cc</td>		
+									<td class="t_center wp25">cc</td>		
+									<td class="t_center wp25"><input type="button" id="delDDNS" class="button_white_tred" value="移除"></td>		
+								</tr>
+							</table>
+							<table class="table3 ddnsService">
+								<tr >
+									<td colspan=4 class="t_center">
+										<input type="button" id="b_setDDNS" class="button2" value="添加">
+									</td>			
+								</tr>
+							</table>
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="./ujs/adv_ddns.js"></script>
+<!-----------popup start--------------->
+<a id="a_setDDNS" rel="leanModal" class="hidden"  name="d_setDDNS" href="#d_setDDNS"></a>
+	<div id="d_setDDNS" class="dialog t_center" >							
+		<table class="dialogbox" >
+			<tr><th colspan=2 class="t_center border_bottom dialog_th">DDNS 设置</th></tr>
+			<tr>
+				<td class="dialog_td t_right pr30 wp30">端口号(1-65535)</td>
+				<td class="dialog_td t_left pl60 "><input type="text" class="input_text1" id="port"></td>
+			</tr>
+			<tr>
+				<td class="dialog_td t_right pr30  wp30">用户名</td>
+				<td class="dialog_td  t_left pl60 "><input type="text" class="input_text1" id="username"></td>
+			</tr>
+			<tr>
+				<td class="dialog_td t_right pr30  wp30">密码</td>
+				<td class="dialog_td  t_left pl60 "><input type="password" class="input_text1" id="password"></td>
+			</tr>
+			<tr>
+				<td class="dialog_td t_right pr30  wp30">网络连接</td>
+				<td class="dialog_td  t_left pl60 ">
+					<select class="select1" id="wanList" >
+						<option value="">无</option>
+					</select>
+				</td>				
+			</tr>
+			<tr>
+				<td class="dialog_td t_right pr30  wp30">主机名</td>
+				<td class="dialog_td  t_left pl60 "><input type="text" class="input_text1" id="hostname"></td>
+			</tr>
+			<tr>
+				<td class="dialog_td t_right pr30  wp30">&nbsp;</td>
+				<td class="dialog_td  t_left pl60 ">&nbsp;</td>
+			</tr>
+			<tr>
+				<td class="dialog_td t_center wp30" colspan=2><input type="button" class="button2" id="addDDNS" value="设置"></td>
+			</tr>
+		</table>
+		
+	</div> 
+<!-----------popup end--------------->
+</body>
+</html>

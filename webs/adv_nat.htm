@@ -1,0 +1,361 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>	
+	<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+							<table class="table3 ">
+								<tr>
+									<th  class="table_title1_th2">端口转发</th>
+									<th >													
+									</th>
+								</tr>
+								<tr class="border_top">
+									<td class="table_title1_td t_gray" colspan=6>端口转发规则列表</td>									
+								</tr>
+								<tr class="table_title1_td t_gray">
+									<td class=" wp20">名称</td>
+									<td class=" wp15">外部端口</td>
+									<td class=" wp10">协议</td>
+									<td class=" wp20">内部IP地址</td>
+									<td class=" wp15">内部端口</td>
+									<td class=" wp10" style="display:none;">路径</td>
+									<td class="t_center wp20">操作</td>
+								</tr>								
+							</table>
+<!--							<table class="table3" id="nat_table">-->
+<!--								<tr id="tr_ip1" class="table_title1_td ">-->
+<!--									<td class="wp20">AA</td>-->
+<!--									<td class="wp10">tcp/udp</td>-->
+<!--									<td class="wp10">8080</td>-->
+<!--									<td id="ip1" class="wp30">192.168.100.100</td>-->
+<!--									<td class="wp10">80</td>-->
+<!--									<td class="wp20 t_center "><input type="button" id="del_ip1" name="del_nat" class="button_white_tred" value="移除"></td>-->
+<!--								</tr>														-->
+<!--							</table>-->
+							<table class="table3">
+								<tr class="t_center">
+									<td class="table_title1_td t_gray" ><input type="button" id="b_addNat" class="button2" value="添加"></td>									
+								</tr>														
+							</table>
+						
+
+
+							
+
+
+							<table class="table3 pt80 mt80 border_top">
+								<tr>
+									<th  class="table_title1_th2 wp10">DMZ</th>
+									<th class="table_title1_th2 wp20">
+										<ul class="Switch">
+											<li>
+												<input type="checkbox" name="enabledmz" id="enabledmz" />
+												<label for="enabledmz"><em></em></label>
+											</li>
+										</ul>
+									</th>
+									<th >
+									</th>
+								</tr>								
+								<tr class="table_title1_td dmzdisplay">
+									<td class="wp20">DMZ主机IP地址：</td>
+									<td ><input type="text"  name='dmzAddr' id="password" class="input_text1"></td>
+									<td ></td>
+								</tr>
+<!--								<tr class="table_title1_td t_gray dmzdisplay">-->
+<!--									<td >DMZ状态</td>-->
+<!--									<td >未生效</td>-->
+<!--									<td class="t_center"></td>-->
+<!--								</tr>-->
+								<tr class="table_title1_td t_gray">
+									<td ></td>
+									<td class="t_center"><input type="button" id="saveDMZ" class="button2" value="确定"></td>
+								</tr>
+							</table>
+
+<!--							<table class="table3 pt80 border_top mt80">-->
+<!--								<tr>-->
+<!--									<th class="table_title1_th2 wp50">VPN</th>-->
+<!--									<th class="table_title1_th2 wp50" >-->
+<!--										<div  id="showVpnHelp" class="smallicons help right mr30"></div>-->
+<!--									</th>-->
+<!--								</tr>											-->
+<!--							</table>-->
+<!--							<table class="table3 pt80 border_top mt80 " id="vpnhelp">-->
+<!--								<tr>-->
+<!--									<td  class="t_gray">-->
+<!--										什么是VPN-->
+<!--										<br><br>-->
+<!--										VPN属于远程访问技术，应用举例：出差员工在外地通过VPN服务访问企业内部网络。-->
+<!--										<br><br>-->
+<!--										PPTP（Point to Point Tunnelling Protocol）和L2TP（Layer 2 Tunnelling Protocol）为两种互联网隧道协议，都属于VPN（Virtual Private Network）虚拟专用网络的不同协议分类方式。-->
+<!--										<br><br>-->
+<!--										常见问题-->
+<!--										<br><br>-->
+<!--										如何设置VPN-->
+<!--										<br>-->
+<!--										1. 首先需要在VPN服务商官网上注册账号，获得用户名、密码、服务器地址、协议类型等信息。-->
+<!--										<br><br>-->
+<!--										2. 将信息添加到服务中，并启用该VPN服务-->
+<!--										<br><br>-->
+<!--										注意事项-->
+<!--										<br>-->
+<!--										1. VPN用户名、密码、服务器地址、协议类型等信息需要向VPN服务商获取。-->
+<!--										<br><br>-->
+<!--										2. 如果不清楚VPN协议类型，可以选择自动。-->
+<!--										<br><br>-->
+<!--										3. 服务器地址可以是域名或IP地址，具体由服务商提供。-->
+<!--										<br><br>-->
+<!--									</td>										-->
+<!--								</tr>-->
+<!--								<tr>-->
+<!--									<td class="t_center"><input type="button" id="b_setVPN" class="button2" value="设置"></td>									-->
+<!--								</tr>-->
+<!--							</table>-->
+<!--							<table class="table3 pt80 border_top vpn_tb ">-->
+<!--								<tr class="table_title1_td t_gray border_top">-->
+<!--									<td class="wp20">名称</td>-->
+<!--									<td class="wp10">协议类型</td>-->
+<!--									<td class="wp20">服务器地址</td>-->
+<!--									<td class="wp20">用户名</td>-->
+<!--									<td class="wp10">状态</td>-->
+<!--									<td class="wp20 t_center">操作</td>-->
+<!--								</tr>		-->
+<!--							</table>-->
+<!--							<table class="table3 vpn_tb">-->
+<!--								<tr id="tr_vpnip1" class="table_title1_td">-->
+<!--									<td id="vpnip1_name" class="wp20">aa</td>-->
+<!--									<td id="vpnip1_protocol" class="wp10">pptp</td>-->
+<!--									<td id="vpnip1" class="wp20">11.11.11.111</td>-->
+<!--									<td class="wp20">aa</td>-->
+<!--									<td class="wp10">bb</td>-->
+<!--									<td class="wp20 t_center"><input type="button" id="del_vpnip1" name="del_vpn" class="button_white_tred" value="移除"></td>-->
+<!--								</tr>	-->
+<!--							</table>-->
+<!--							<table class="table3 vpn_tb mt80">-->
+<!--								<tr class="table_title1_td ">-->
+<!--									<td class="wp20 t_center" ><input type="button" id="b_AddVPN" class="button2" value="添加"></td>									-->
+<!--								</tr>	-->
+<!--							</table>-->
+
+
+
+<!--							<table class="table3 pt80 mt80 border_top">-->
+<!--								<tr>-->
+<!--									<th  class="table_title1_th2 wp30" >智能VPN分流</th>-->
+<!--									<th  class="table_title1_th2 wp30 t_left" >-->
+<!--										<ul class="Switch">-->
+<!--											<li>-->
+<!--												<input type="checkbox" name="intellectVPN" id="intellectVPN" checked />-->
+<!--												<label for="intellectVPN"><em></em></label>-->
+<!--											</li>-->
+<!--										</ul>-->
+<!--									</th>-->
+<!--									<th  class="table_title1_td t_right wp40" >-->
+<!--													<input type="button" id="vpnByService" name="addvpnmode"  class="intellect_VPN button3_gray" value="按服务地址分流">-->
+<!--													<input type="button" id="vpnByMAC" name="addvpnmode" class="intellect_VPN button3" value="按设备地址分流">-->
+<!--									</th>-->
+<!--								</tr>-->
+<!--								<tr class="intellect_VPN">-->
+<!--									<td  class="table_title1_td wp30 t_gray" colspan=3>可以通过添加设备来确定那些设备可以使用VPN流量。</td>									-->
+<!--								</tr>-->
+<!--								<tr class="intellect_VPN table_title1_td  t_gray">-->
+<!--									<td class="wp30">名称</td>-->
+<!--									<td class="wp30 t_center">MAC</td>-->
+<!--									<td class="wp30 t_right">操作</td>-->
+<!--								</tr>	-->
+<!--								<tr class="intellect_VPN table_title1_td  t_gray">-->
+<!--									<td class="wp30"><input type="button" id="b_addVPNByList" class="button3_gray" value="设备列表添加"></td>-->
+<!--									<td class="wp30 t_center"><input type="button" id="b_addVPNByMAC" class="button3_gray" value="MAC地址添加"></td>-->
+<!--									<td class="wp30 t_right"></td>-->
+<!--								</tr>-->
+<!--							</table>-->
+<!--							<table class="table3 intellect_VPN">-->
+<!--								<tr id="tr_ivpnmac1" class="table_title1_td ">-->
+<!--									<td class="wp30">sssss</td>-->
+<!--									<td id="ivpnmac1" class="wp30 t_center">11:22:33:44:55:66</td>-->
+<!--									<td class="wp30 t_right"><input type="button" name="delIVPN" id="del_ivpnmac1" class="button_white_tred" value="移除"></td>-->
+<!--								</tr>-->
+<!--							</table>-->
+<!--							-->
+<!--							<table class="table3 mt80">-->
+<!--								<tr class="table_title1_td ">-->
+<!--									<td class="wp20 t_center" ><input type="button" id="saveIntellectVPN" class="button2" value="应用"></td>									-->
+<!--								</tr>	-->
+<!--							</table>-->
+
+
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="./ujs/adv_nat.js"></script>
+<!-----------popup start--------------->
+<a id="a_addNat" rel="leanModal" class="hidden"  name="d_addNat" href="#d_addNat"></a>
+	<div id="d_addNat" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th colspan=2 class="t_center border_bottom dialog_th">添加端口转发规则</th></tr>
+			<tr>
+				<td class="t_center dialog_td">名称</td>
+				<!--
+				<td class="t_center dialog_td" id="VirtualServer_blank_1_table">
+					<select class="select1" name="dstWanIf" id="WANselect_select" onchange="dstWanIfChange()">
+					</select>
+				</td>
+				-->
+				<td class="t_center dialog_td"><input type="text" class="input_text1" id="forward_description" name="Description"></td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td">外部端口</td>
+				<td class="t_center dialog_td"><input type="text" class="input_text1" id="out_port" name="ExternalPort"></td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td">协议</td>
+				<td class="t_center dialog_td">
+					<select class="select1" id="nat_protocol" name="PortMappingProtocol">
+						<option value="UDP">UDP</option>
+						<option value="TCP">TCP</option>
+<!--						<option value="udp_tcp">TCP or UDP</option>	-->
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td">内部IP地址</td>
+				<td class="t_center dialog_td"><input type="text" class="input_text1" id="in_ip" name="InternalClient"></td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td">内部端口</td>
+				<td class="t_center dialog_td"><input type="text" class="input_text1" id="in_port" name="InternalPort"></td>
+			</tr>
+			<tr>
+				<td class="t_center dialog_td" colspan=2>
+					<input type="button" value="添加" id="add_nat" class="button7">
+				</td>
+			</tr>
+		</table>
+	</div>
+
+<!--<a id="a_AddVPN" rel="leanModal" class="hidden"  name="d_AddVPN" href="#d_AddVPN"></a>-->
+<!--	<div id="d_AddVPN" class="dialog" >							-->
+<!--		<table class="dialogbox" >-->
+<!--			<tr><th colspan=2 class="t_center border_bottom dialog_th">添加端VPN规则</th></tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td">名称</td>-->
+<!--				<td class="t_center dialog_td">-->
+<!--					<input type="text" class="input_text1" id="vpn_name" >-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td">协议</td>-->
+<!--				<td class="t_center dialog_td">-->
+<!--					<select class="select1" id="vpn_protocol" >-->
+<!--						<option value="pptp">PPTP</option>	-->
+<!--						<option value="l2tp">L2TP</option>	-->
+<!--					</select>-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td">服务器地址</td>-->
+<!--				<td class="t_center dialog_td"><input type="text" class="input_text1" id="vpn_server" ></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td">用户名</td>-->
+<!--				<td class="t_center dialog_td"><input type="text" class="input_text1" id="vpn_username" ></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td">密码</td>-->
+<!--				<td class="t_center dialog_td"><input type="text" class="input_text1" id="vpn_passqord" ></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td" colspan=2>-->
+<!--					<input type="button" value="添加" id="add_vpn" class="button7">-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--		</table>-->
+<!--	</div>-->
+
+<!--<a id="a_addVPNByList" rel="leanModal" class="hidden"  name="d_addVPNByList" href="#d_addVPNByList"></a>-->
+<!--	<div id="d_addVPNByList" class="dialog" >							-->
+<!--		<table class="dialogbox" >-->
+<!--			<tr><th colspan=2 class="t_center border_bottom dialog_th">请选择需要使用VPN的设备</th></tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center">-->
+<!--					<table class="table3" id="deviceListForVPN">-->
+<!--						<tr class="dialog_th border_bottom">-->
+<!--							<td class="wp25">设备名称</td>-->
+<!--							<td class="wp25">状态</td>-->
+<!--							<td class="wp25">MAC地址</td>-->
+<!--							<td class="wp25">操作</td>-->
+<!--						</tr>-->
+<!--						<tr class="dialog_td" >-->
+<!--							<td class="wp25">AAAA</td>-->
+<!--							<td class="wp25">已连接</td>-->
+<!--							<td class="wp25" id="list_mac1">11:22:33:44:55:66</td>-->
+<!--							<td class="wp25"><input type="checkbox" class="button_white_tred" name="devices4VPN" id="mac1"></td>-->
+<!--						</tr>-->
+<!--						<tr class="dialog_td" >-->
+<!--							<td class="wp25">BBB</td>-->
+<!--							<td class="wp25">已连接</td>-->
+<!--							<td class="wp25" id="list_mac2">55:22:33:44:55:66</td>-->
+<!--							<td class="wp25"><input type="checkbox" class="button_white_tred" name="devices4VPN" id="mac2"></td>-->
+<!--						</tr>-->
+<!--					</table>-->
+<!--				</td>				-->
+<!--			</tr>			-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td">-->
+<!--					<input type="button" value="添加" id="addVpnByList" class="button7">-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--		</table>-->
+<!--	</div>-->
+
+<!--<a id="a_addVPNByMAC" rel="leanModal" class="hidden"  name="d_addVPNByMAC" href="#d_addVPNByMAC"></a>-->
+<!--	<div id="d_addVPNByMAC" class="dialog" >							-->
+<!--		<table class="dialogbox" >-->
+<!--			<tr><th colspan=2 class="t_center border_bottom dialog_th">通过MAC地址添加要使用VPN的设备</th></tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td"></td>-->
+<!--				<td class="t_center dialog_td">-->
+<!--					-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td">请输入设备的MAC地址</td>-->
+<!--				<td class="t_center dialog_td"><input type="text" class="input_text1" id="macaddress"></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td"></td>-->
+<!--				<td class="t_center dialog_td">					-->
+<!--				</td>-->
+<!--			</tr>			-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td" colspan=2>-->
+<!--					<input type="button" value="确认" id="addVpnByMAC" class="button7"><input type="button" name="cancel" value="取消" id="cancel_vpn_mac" class=" ml30 button7_gray">-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--		</table>-->
+<!--	</div>-->
+
+<!--<a id="a_notice" rel="leanModal" class="hidden"  name="d_notice" href="#d_notice"></a>-->
+<!--	<div id="d_notice" class="dialog" >							-->
+<!--		<table class="dialogbox" >-->
+<!--			<tr><th class="t_center border_bottom dialog_th">确认信息</th></tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td"></td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td">重新连接VPN后该设置将生效</td>-->
+<!--			</tr>-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td"></td>-->
+<!--			</tr>			-->
+<!--			<tr>-->
+<!--				<td class="t_center dialog_td" >-->
+<!--					<input type="button" value="确认" id="addVpnByMAC" class="button7">-->
+<!--				</td>-->
+<!--			</tr>-->
+<!--		</table>-->
+<!--	</div>-->
+<!-----------popup end--------------->
+</body>
+</html>

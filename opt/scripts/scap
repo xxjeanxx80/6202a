@@ -1,0 +1,114 @@
+#!/bin/sh
+
+CTL_FILE=/proc/capture_serial
+CTL_FILE_SZ=/proc/capture_serial_sz
+BOOTCAP_FLAG=/data/_bootcap_
+SYS_FS_DIR=/sys/block
+MNT_POINT=
+
+#1: sys block dir 2: block name
+check_block()
+{
+    local part part_name
+
+    for part in $1/$2*;do
+        if [ -f $part/partition -o -f $part/start ];then
+            part_name=${part##${1}/}
+            size=$(cat $part/size)
+            size=$(($size/2/1024))
+            echo "found partition: $part_name size:${size}M"
+            if [ $size -gt 1024 ];then
+                MNT_POINT=`cat /proc/mounts | grep -w $part_name | awk '{print $2}'`
+                if [ -n "$MNT_POINT" ];then
+                    break
+                fi
+            fi
+        fi
+    done
+
+    #try to find mount point by disk name
+    if [ -z "$MNT_POINT" ];then
+        MNT_POINT=`cat /proc/mounts | grep -w $2 | awk '{print $2}'`
+    fi
+}
+
+scan_disks()
+{
+    local b block
+
+    for b in $SYS_FS_DIR/sd*;do
+        block=${b##${SYS_FS_DIR}/}
+        echo "checking block $block"
+        check_block $b $block
+        if [ -n "$MNT_POINT" ];then
+            break
+        fi
+    done
+}
+
+usage()
+{
+    echo "Usage: $0 info|size|stop|start|start2|bootcap "
+    echo "  info                    show capture config & status"
+    echo "  size [cap_size]         get/set capture size limit(unit is KB)"
+    echo "  stop                    stop serial output capture"
+    echo "  start path              start capture serial output and save capture data to path"
+    echo "  start2 path             same as start except enable size limit"
+    echo "  auto_start              scan available mounted disk & start capture automatically if mnt point were found "
+    echo "  bootcap on|off|status   enable|disable boot log capture"
+}
+
+case $1 in
+    info)
+        cat $CTL_FILE
+        ;;
+    size)
+        if [ -z "$2" ];then
+            cat $CTL_FILE_SZ
+        else
+            echo $2 > $CTL_FILE_SZ
+        fi
+        ;;
+    start)
+        if [ -z "$2" ];then
+            usage
+            exit 1
+        fi
+        echo "1 $2" > $CTL_FILE
+        ;;
+    start2)
+        if [ -z "$2" ];then
+            usage
+            exit 1
+        fi
+        echo "2 $2" > $CTL_FILE
+        ;;
+    auto_start)
+        scan_disks
+        if [ -n "$MNT_POINT" ];then
+            echo "found disk mnt point:$MNT_POINT"
+            echo "1 $MNT_POINT/$(date +%Y%m%d-%H%M%S.log)" > $CTL_FILE
+        fi
+        ;;
+    stop)
+        echo 0 > $CTL_FILE
+        ;;
+    bootcap)
+        if [ "$2" = "on" ];then
+            echo "" > $BOOTCAP_FLAG
+        elif [ "$2" = "off" ];then
+            rm -f $BOOTCAP_FLAG 
+        elif [ "$2" = "status" ];then
+            if [ -e $BOOTCAP_FLAG ];then
+                echo "bootcap is On"
+            else
+                echo "bootcap is Off"
+            fi
+        else
+            usage
+        fi
+        ;;
+    *)
+        usage
+        ;;
+esac

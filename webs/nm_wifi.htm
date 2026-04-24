@@ -1,0 +1,589 @@
+<%ejGetOther(htmlElementNew, html_meta_css)%>
+</head>
+<body>
+	<%ejGetOther(htmlElementNew, bodyStart2)%>
+	<!------- content start --------->
+						<table class="table_title1">
+								<tr>
+									<th colspan="3" class="table_title1_th"><font id="nm_wifi_dualfrequency">Wi-Fi双频合一</font></th>
+									<th class="table_title1_th">
+										<ul class="Switch right">
+											<li>
+												<input type="checkbox" name="enableSameSSID" id="enableSameSSID" />
+												<label for="enableSameSSID"><em></em></label>
+											</li>
+										</ul>
+									</th>
+								</tr>
+								<tr id="wuxianmanyou">
+									<th colspan="3" class="table_title1_th"><font id="nm_wifi_manyou">无线漫游开关</font></th>
+									<th class="table_title1_th">
+										<ul class="Switch right">
+											<li>
+												<input type="checkbox" name="enablemanyou" id="enablemanyou" disabled/>
+												<label for="enablemanyou"><em></em></label>
+											</li>
+										</ul>
+									</th>
+								</tr>
+						</table>
+						<table class="table1">
+							<tr><td class="t_gray"><font id="nm_wifi_dualfrequency_desc">开启后，2.4G和5G会使用同一名称，路由器会自动为终端选择最佳WiFi网络。如离路由器较近，会切换至5G网络，反之会切换至2.4G网络。但由于终端设备存在差异，可能存在：自动切换信号源时网络会短暂中断，甚至频繁掉线等问题。</font></td></tr>
+						</table>
+						<!--<div  class="table3 border_top pt80">-->
+							<!--<p class="table_title1_th2 wifiMainbtn">启用 WiFi</p>-->
+							<!--<ul class="Switch left wifiMains">-->
+								<!--<li>-->
+									<!--<input type="checkbox" name="enablewifiMain" id="enablewifiMain"  />-->
+									<!--<label for="enablewifiMain"><em></em></label>-->
+								<!--</li>-->
+							<!--</ul>-->
+						<!--</div>-->
+						<table class="table3 dualfclose " id="singleset">
+							<tr>
+								<td class="table3_tr2_td1 border_right">
+									<table class="table3">
+										<tr>
+											<th  class="table_title1_th2" style="font-size: 17px;">启用 2.4G WiFi</th>
+											<th>
+												<ul class="Switch right">
+													<li>
+														<input type="checkbox" name="enable2g" id="enable2g"  />
+														<label for="enable2g"><em></em></label>
+													</li>
+												</ul>
+											</th>
+										</tr>
+										<tr id="24manyoufz">
+											<td class="table_title1_th2">2.4G漫游阈值</td>
+											<td><input type="text" AUTOCOMPLETE="off" id="enablemenxian2" class="input_text1" disabled></td>
+										</tr>
+										<tr>
+											<th  class="table_title1_th2" style="font-size: 17px;">2.4G WPS</th>
+											<th>
+												<ul class="Switch right">
+													<li>
+														<input type="checkbox" name="enablewifiMps2g" id="enablewifiMps2g"  />
+														<label for="enablewifiMps2g"><em></em></label>
+													</li>
+												</ul>
+											</th>
+										</tr>
+										<tr>
+											<th  class="table_title1_th2"></th>
+											<th>
+												<!--<ul class="Switch right">-->
+													<!--<li>-->
+														<!--<input type="checkbox" name="enablewifiPush2g" id="enablewifiPush2g"  />-->
+														<!--<label for="enablewifiPush2g"><em></em></label>-->
+													<!--</li>-->
+												<!--</ul>-->
+												<input id="enablewifiPush2g" type="button" class="button7_gray widthcenter" value="触发WPS" style="float: right; width:115px;height:40px;margin-top:0px;">
+											</th>
+										</tr>
+										<tr>
+											<td class="table_title1_td wp30">2.4G 无线名称</td>
+											<td><input type="text" AUTOCOMPLETE="off" id="ssid1" class="input_text1"></td>
+										</tr>
+										<tr>
+											<td class="table_title1_td wp30">2.4G SSID列表</td>
+											<td>
+												<select class="select1" id="SSIDList" onchange='change_SSIDList2g(this.id)'>
+													<option value="1" >1</option>
+													<option value="2" >2</option>
+													<option value="3" >3</option>
+													<option value="4" >4</option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td wp30">SSID启用</td>
+											<td>
+												<div class="password">
+													<ul class="Switch left">
+														<li>
+															<input type="checkbox" name="enabelSSID2g" id="enabelSSID2g"  />
+															<label for="enabelSSID2g"><em></em></label>
+														</li>
+													</ul>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td wp30">隐藏网络</td>
+											<td>
+												<div class="password">
+													<ul class="Switch left">
+														<li>
+															<input type="checkbox" name="hide2g" id="hide2g"  />
+															<label for="hide2g"><em></em></label>
+														</li>
+													</ul>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td">安全性</td>
+											<td>
+												<select class="select1 encriptionMode" id="encryption2g" onchange='change_encryption2g(this.id)'>
+													<!--<option value="psk psk2 " >WPA-PSK/WPA2-PSK</option>-->
+													<!--<option value="psk2 " >WPA2-PSK</option>-->
+													<!--<option value="psk " >WPA-PSK</option>													-->
+													<!--<option value="none">不加密</option>-->
+													<option value="WEP-64" >WEP-64</option>
+													<option value="WEP-128" >WEP-128</option>
+													<option value="WPA-Personal" >WPA-Personal</option>
+													<option value="WPA2-Personal" >WPA2-Personal</option>
+													<!--<option value="MIXED-WPAPSK2" >MIXED-WPAPSK2</option>-->
+													<option value="WPA-WPA2-Personal" >WPA-WPA2-Personal</option>
+													<option value="WPA3-SAE" >WPA3-SAE</option>
+													<option value="None">不加密</option>
+												</select>
+											</td>
+										</tr>
+										<tr id="jiami2gdiv">
+											<td class="table_title1_td">加密方式</td>
+											<td><input type="text" AUTOCOMPLETE="off" id="jiami2g" class="input_text1"></td>
+										</tr>
+										<tr id="jiami2gdiv1">
+											<td class="table_title1_td">加密方式</td>
+											<td>
+												<select class="select1 encriptionMode" id="jiami2g1">
+													<option value="tkip" >TKIP</option>
+													<option value="aes" >AES</option>
+													<option value="tkip+aes" >TKIP+AES</option>
+												</select>
+											</td>
+										</tr>
+										<tr class="pw_2g">
+											<td class="table_title1_td"><font class="pw_2g">密码</font></td>
+											<td>
+												<!--密码框1-->
+													<div class="pw_2g">
+														<div class="password" id="password2gshow">
+															<input type="password" id="password2g" class="input_text1">
+															<img src="uimage/close-eye.png" id="showpassword" for="#password5sg">
+														</div>
+													</div>	
+												<!--密码框1-->
+											</td>
+										</tr>
+										<tr>
+											<td  class="table_title1_td">发射功率</td>
+											<td>
+												<select class="select1" id="power2" >
+													<option value="100" >穿墙</option>
+													<option value="60">标准</option>
+													<option value="40">节能</option>
+												</select>
+											</td>
+										</tr>
+										<tr id="WlanMode">
+											<td class="table_title1_td" id="_L_WlanMode_mode">工作模式</td>
+											<td>
+												<select id="WlanMode_select" name="wlMode" class="select1 encriptionMode" size="1" >
+													<option value="3">802.11 b/g/n/ax</option>
+													<option value="0">802.11b/g/n</option>
+													<option value="1">802.11b/g</option>
+													<option value="2">802.11b</option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td">信道</td>
+											<td>
+												<select class="select1" id="channel2g" name="channel_2g">
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td">频宽</td>
+											<td>
+												<select class="select1" id="bandwidth2g" size="1" onchange='change_bandwidth2g(this.id)'>
+													<option value="0">20MHz</option>
+													<option value="1">40MHz</option>
+													<option value="2">20MHz/40MHz</option>
+												</select>														
+											</td>
+										</tr>
+									</table>	
+								
+								</td>
+								<td class="table3_tr2_td1">
+									<table  class="table3">
+										<tr>
+											<th  class="table_title1_th2" style="font-size: 17px;">启用 5G WiFi</th>
+											<th>
+												<ul class="Switch right">
+													<li>
+														<input type="checkbox" name="enable5g" id="enable5g"  />
+														<label for="enable5g"><em></em></label>
+													</li>
+												</ul>
+											</th>
+										</tr>
+										<tr id="5manyoufz">
+											<td class="table_title1_th2">5G漫游阈值</td>
+											<td><input type="text" AUTOCOMPLETE="off" id="enablemenxian5" class="input_text1" disabled></td>
+										</tr>
+										<tr>
+											<th  class="table_title1_th2" style="font-size: 17px;">5G WPS</th>
+											<th>
+												<ul class="Switch right">
+													<li>
+														<input type="checkbox" name="enablewifiMps5g" id="enablewifiMps5g"  />
+														<label for="enablewifiMps5g"><em></em></label>
+													</li>
+												</ul>
+											</th>
+										</tr>
+										<tr>
+											<th  class="table_title1_th2"></th>
+											<th>
+												<!--<ul class="Switch right">-->
+													<!--<li>-->
+														<!--<input type="checkbox" name="enablewifiPush5g" id="enablewifiPush5g"  />-->
+														<!--<label for="enablewifiPush5g"><em></em></label>-->
+													<!--</li>-->
+												<!--</ul>-->
+												<input id="enablewifiPush5g" type="button" class="button7_gray widthcenter" value="触发WPS" style="float: right; width:115px;height:40px;margin-top:0px;">
+											</th>
+										</tr>
+										<tr>
+											<td class="table_title1_td wp30">5G 无线名称</td>
+											<td><input type="text" AUTOCOMPLETE="off" id="ssid5" class="input_text1"></td>
+										</tr>
+										<tr>
+											<td class="table_title1_td wp30">5G SSID列表</td>
+											<td>
+												<select class="select1" id="SSIDList5G" onchange='change_SSIDList5g(this.id)'>
+													<option value="5" >5</option>
+													<option value="6" >6</option>
+													<option value="7" >7</option>
+													<option value="8" >8</option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td wp30">SSID启用</td>
+											<td>
+												<div class="password">
+													<ul class="Switch left">
+														<li>
+															<input type="checkbox" name="enabelSSID5g" id="enabelSSID5g"  />
+															<label for="enabelSSID5g"><em></em></label>
+														</li>
+													</ul>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td  wp30">隐藏网络</td>
+											<td>
+												<div class="password">
+													<ul class="Switch left">
+														<li>
+															<input type="checkbox" name="hide5g" id="hide5g"  />
+															<label for="hide5g"><em></em></label>
+														</li>
+													</ul>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td">安全性</td>
+											<td>
+												<select class="select1 encriptionMode" id="encryption5g" onchange='change_encryption5g(this.id)'>
+													<!--<option value="psk psk2 " >WPA-PSK/WPA2-PSK</option>-->
+													<!--<option value="psk2 " >WPA2-PSK</option>-->
+													<!--<option value="psk " >WPA-PSK</option>													-->
+													<!--<option value="none">不加密</option>-->
+													<option value="WEP-64" >WEP-64</option>
+													<option value="WEP-128" >WEP-128</option>
+													<option value="WPA-Personal" >WPA-Personal</option>
+													<option value="WPA2-Personal" >WPA2-Personal</option>
+													<!--<option value="MIXED-WPAPSK2" >MIXED-WPAPSK2</option>-->
+													<option value="WPA-WPA2-Personal" >WPA-WPA2-Personal</option>
+													<option value="WPA3-SAE" >WPA3-SAE</option>
+													<option value="None">不加密</option>
+												</select>
+											</td>
+										</tr>
+										<tr id="jiami5gdiv">
+											<td class="table_title1_td">加密方式</td>
+											<td><input type="text" AUTOCOMPLETE="off" id="jiami5g" class="input_text1"></td>
+										</tr>
+										<tr id="jiami5gdiv1">
+											<td class="table_title1_td">加密方式</td>
+											<td>
+												<select class="select1 encriptionMode" id="jiami5g1">
+													<option value="tkip" >TKIP</option>
+													<option value="aes" >AES</option>
+													<option value="tkip+aes" >TKIP+AES</option>
+												</select>
+											</td>
+										</tr>
+										<tr class="pw_5g">
+											<td class="table_title1_td"><font class="pw_5g">密码</font></td>
+											<td>
+												<!--密码框1-->
+													<div class="pw_5g">
+														<div class="password" id="password5gshow">
+															<input type="password" id="password5g" class="input_text1">
+															<img src="uimage/close-eye.png" id="showpassword5g" for="#password5sg">
+														</div>
+													</div>	
+												<!--密码框1-->
+											</td>
+										</tr>
+										<tr>
+											<td  class="table_title1_td">发射功率</td>
+											<td>
+												<select class="select1" id="power5" >
+													<option value="100" >穿墙</option>
+													<option value="60">标准</option>
+													<option value="40">节能</option>
+												</select>
+											</td>
+										</tr>
+										<tr id="WlanMode_5g">
+											<td class="table_title1_td" id="_L_WlanMode_mode">工作模式</td>
+											<td>
+												<select id="WlanMode_select_5g" name="wlMode_5g" class="select1 encriptionMode" size="1" >
+													<option value="0">802.11n/ac/ax</option>
+													<option value="1">802.11a</option>
+													<option value="2">802.11n/ac</option>
+												</select>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td">信道</td>
+											<td>
+												<select class="select1" id="channel5g"></select>
+											</td>
+										</tr>
+										<tr>
+											<td class="table_title1_td">频宽</td>
+											<td>
+												<select class="select1" id="bandwidth5g" size="1" onchange='change_bandwidth5g(this.id)'>
+													<option value="0">20MHz</option>
+													<option value="1">40MHz</option>
+													<!--<option value="2">20MHz/40MHz/80MHz</option>-->
+													<option value="3">80MHz</option>
+												</select>																
+											</td>
+										</tr>
+											
+									</table>	
+								</td>
+							</tr>
+						</table>
+
+						<!-- 屏蔽双频合一的页面部分 -->
+						<!--<table class="table3 dualfclose pt80 border_top hidden" id="dualset">-->
+							<!--<tr class="table3 dualfopen pt80 border_top ">-->
+								<!--<td class="table3_tr2_td1 border_right">-->
+									<!--<table  class="table3">-->
+										<!--<tr>-->
+											<!--<th class="table_title1_th2">开关</th>-->
+											<!--<th>-->
+												<!--<ul class="Switch right">-->
+													<!--<li>-->
+														<!--<input type="checkbox" name="enablewifi" id="enablewifi"  />-->
+														<!--<label for="enablewifi"><em></em></label>-->
+													<!--</li>-->
+												<!--</ul>-->
+											<!--</th>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg">-->
+											<!--<td class="table_title1_td wp30">无线名称</td>-->
+											<!--<td><input type="text" AUTOCOMPLETE="off" id="ssid" class="input_text1"></td>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg">-->
+											<!--<td class="table_title1_td wp30"></td>-->
+											<!--<td>-->
+												<!--<div class="password">-->
+													<!--<font>隐藏网络</font>-->
+													<!--<ul class="Switch left">-->
+														<!--<li>-->
+															<!--<input type="checkbox" name="hide" id="hide"  />-->
+															<!--<label for="hide"><em></em></label>-->
+														<!--</li>-->
+													<!--</ul>-->
+												<!--</div>-->
+											<!--</td>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg">-->
+											<!--<td class="table_title1_td wp30">加密方式</td>-->
+											<!--<td>-->
+												<!--<select class="select1 encriptionMode" id="encryption">													-->
+													<!--<option value="psk psk2 " >WPA-PSK/WPA2-PSK</option>-->
+													<!--<option value="psk2 " >WPA2-PSK</option>-->
+													<!--<option value="psk " >WPA-PSK</option>													-->
+													<!--<option value="none">不加密</option>-->
+												<!--</select>-->
+											<!--</td>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg pw_common">-->
+											<!--<td  class="table_title1_td wp30"><font class="pw_common">密码</font></td>-->
+											<!--<td>-->
+												<!--&lt;!&ndash;密码框1&ndash;&gt;-->
+													<!--<div  class="pw_common">-->
+														<!--<div class="password">-->
+															<!--<input type="password" id="password" class="input_text1">-->
+															<!--<img src="uimage/eye.png" id="showpassword" for="#password">-->
+														<!--</div>-->
+													<!--</div>	-->
+												<!--&lt;!&ndash;密码框1&ndash;&gt;-->
+											<!--</td>-->
+										<!--</tr>		-->
+										<!-- -->
+
+									<!--</table>-->
+								<!--</td>-->
+								<!--<td class="table3_tr2_td1">-->
+									<!--<table  class="table3">-->
+										<!--<tr class="dualcfg">-->
+											<!--<th class="table_title1_th2">2.4G 选项</th>-->
+											<!--<th>-->
+											<!--</th>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg">-->
+											<!--<td class="table_title1_td">工作模式</td>-->
+											<!--<td>-->
+												<!--<select class="select1" id="standard2g_" size="1">-->
+													<!--<option value="b/g/n">802.11b/g/n</option>-->
+													<!--<option value="b/g">802.11b/g</option>-->
+													<!--<option value="g/n">802.11g/n</option>-->
+													<!--<option value="n">802.11n</option>-->
+													<!--<option value="g">802.11g</option>-->
+													<!--<option value="b">802.11b</option>-->
+												<!--</select>					-->
+											<!--</td>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg">-->
+											<!--<td class="table_title1_td">频宽</td>-->
+											<!--<td>-->
+												<!--<select class="select1" id="bandwidth2g_" size="1">-->
+													<!--<option value="0">20MHz</option>-->
+													<!--<option value="1">40MHz</option>-->
+													<!--<option value="2">20Mhz/40MHz</option>-->
+												<!--</select>														-->
+											<!--</td>-->
+										<!--</tr>-->
+
+
+										<!--<tr class="dualcfg">-->
+											<!--<td class="table_title1_td wp30">信道</td>-->
+											<!--<td>-->
+												<!--<select class="select1" id="channel2g_" name="channel_2g">-->
+													<!--<option value="0">自动</option>-->
+													<!--<option value="1">1</option>-->
+													<!--<option value="2">2</option>-->
+													<!--<option value="3">3</option>-->
+													<!--<option value="4">4</option>-->
+													<!--<option value="5">5</option>-->
+													<!--<option value="6">6</option>-->
+													<!--<option value="7">7</option>-->
+													<!--<option value="8">8</option>-->
+													<!--<option value="9">9</option>-->
+													<!--<option value="10">10</option>-->
+													<!--<option value="11">11</option>-->
+												<!--</select>-->
+											<!--</td>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg">-->
+											<!--<td  class="table_title1_td">信号强度</td>-->
+											<!--<td>-->
+												<!--<select class="select1" id="power2_" >-->
+													<!--<option value="100" >穿墙</option>-->
+													<!--<option value="80">标准</option>-->
+													<!--<option value="60">节能</option>-->
+												<!--</select>-->
+											<!--</td>-->
+										<!--</tr>	-->
+										<!--<tr class="dualcfg">-->
+											<!--<th class="table_title1_th2">5G 选项</th>-->
+											<!--<th></th>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg">-->
+											<!--<td class="table_title1_td">工作模式</td>-->
+											<!--<td>-->
+												<!--<select class="select1" id="standard5g_" size="1">-->
+													<!--<option value="a/n/ac/ax">802.11a/n/ac/ax</option>  -->
+													<!--<option value="a/n/ac">802.11a/n/ac</option>-->
+													<!--<option value="a/n">802.11a/n</option>-->
+													<!--<option value="ac">802.11ac</option>-->
+													<!--<option value="n">802.11n</option>-->
+													<!--<option value="a" style="display:none">802.11a</option>-->
+												<!--</select>												-->
+											<!--</td>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg">-->
+											<!--<td class="table_title1_td">频宽</td>-->
+											<!--<td>-->
+												<!--<select class="select1" id="bandwidth5g_" size="1" >-->
+													<!--<option value="0">20MHz</option>-->
+													<!--<option value="1">40MHz</option>-->
+													<!--<option value="2">20MHz/40MHz/80MHz</option>-->
+													<!--<option value="3">80MHz</option>-->
+												<!--</select>																-->
+											<!--</td>-->
+										<!--</tr>-->
+										<!--<tr class="dualcfg">-->
+											<!--<td  class="table_title1_td">信道</td>-->
+											<!--<td>-->
+												<!--<select class="select1" id="channel5g_" ></select>-->
+											<!--</td>-->
+										<!--</tr>		-->
+										<!--<tr class="dualcfg">-->
+											<!--<td  class="table_title1_td">信号强度</td>-->
+											<!--<td>-->
+												<!--<select class="select1" id="power5_" >-->
+													<!--<option value="100" >穿墙</option>-->
+													<!--<option value="80">标准</option>-->
+													<!--<option value="60">节能</option>-->
+												<!--</select>-->
+											<!--</td>-->
+										<!--</tr>		-->
+									<!--</table>-->
+								<!--</td>-->
+							<!--</tr>-->
+						<!--</table>-->
+						<table class="table1">	
+							<tr><td class="center">
+								<input id="saveValues" type="button" class="button2" value="保存" href="#configuring">
+							</td></tr>					
+						</table>
+<!------------content end-------------->
+<%ejGetOther(htmlElementNew, body_end)%>
+<%ejGetOther(htmlElementNew, lang_js)%>
+<script type="text/javascript" src="ujs/nm_wifi.js"></script>
+<!-----------popup start--------------->
+<a id="notice_disconnect" rel="leanModal" class="hidden" name="d_notice1" href="#d_notice1"></a>
+	<div id="d_notice1" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><td colspan=2  class="t_center border_bottom dialog_th">提示信息</td></tr>
+			<tr><td colspan=2 class="t_center dialog_td ">该操作将重启Wi-Fi，并导致Wi-Fi下所有设备暂时失去连接，是否确认修改?</td></tr>
+			<tr>
+				<td class="center"><input id="commit" type="button" class="button2" value="确认" ></td>
+				<td class="center"><input id="cancel" type="button" class="button2" value="取消" ></td>
+			</tr>
+		</table>
+	</div>
+
+<a id="notice_close_dual" rel="leanModal" class="hidden" name="d_notice2" href="#d_notice2"></a>
+	<div id="d_notice2" class="dialog" >							
+		<table class="dialogbox" >
+			<tr><th class="t_center border_bottom dialog_th">提示信息</th></tr>
+			<tr><td class="t_center dialog_td">Wi-Fi双频合一关闭，5G名称默认为2.4G名称加后缀_5G，并且密码与2.4G密码相同,如需设成不一样，<br>请进行修改。</td></tr>
+			<tr><td class="center">
+				<input id="unifyssid" type="button" class="button2 mt80" value="确认" >
+			</td></tr>
+		</table>
+	</div>
+
+
+<!-----------popup end--------------->
+</body>
+</html>
